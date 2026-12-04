@@ -143,7 +143,7 @@ const students = [
     name: "Kifarayyan Aryabisena",
     nim: "2603015070",
     photo: "images/Kifarayyan.jpg",
-    link: "Data_Kelas/biodata-kifarayyan/index.html"
+    link: "https://biodata-abi.vercel.app"
   },
   {
     name: "Mahatir Abdurrahman Saleh",
