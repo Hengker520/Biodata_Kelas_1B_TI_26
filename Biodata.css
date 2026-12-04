@@ -919,5 +919,27 @@ input {
     transform: scale(0.4);
     animation: fotoPopUp 0.7s ease forwards;
 }
+/* ANIMASI POP UP FOTO */
+.Mahasiswa li img {
+    opacity: 0;
+    transform: scale(0.4);
+    animation: fotoPopUp 0.7s ease forwards;
+}
 
+@keyframes fotoPopUp {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
 
