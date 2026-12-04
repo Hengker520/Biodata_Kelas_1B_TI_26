@@ -942,21 +942,18 @@ input {
         transform: scale(1);
     }
 }
-/* ANIMASI FOTO KELAS MENGAMBANG */
-.hero-image {
-    animation: floating 4s ease-in-out infinite;
+/* FLOATING ANIMATION FOTO KELAS */
+.class-image {
+    animation: floatingPhoto 4s ease-in-out infinite;
+    will-change: transform;
 }
 
-@keyframes floating {
-    0% {
-        transform: translateY(0px);
+@keyframes floatingPhoto {
+    0%, 100% {
+        transform: translateY(0);
     }
 
     50% {
         transform: translateY(-15px);
-    }
-
-    100% {
-        transform: translateY(0px);
     }
 }
