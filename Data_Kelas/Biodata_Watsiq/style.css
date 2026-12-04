@@ -187,3 +187,27 @@ footer {
     font-size: 20px;
   }
 }
+
+.tombol{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px;
+}
+.kembali{
+    padding: 10px 100px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background-color: navy;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+}
+.kembali:hover{
+    opacity: 0.88;
+    transform: translateY(-2px);
+}

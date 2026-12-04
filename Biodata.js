@@ -113,7 +113,7 @@ const students = [
     name: "Ibrahim Gathan Ramadhan",
     nim: "2603015058",
     photo: "images/Gathan.jpeg",
-    link: "profil.html?id=10"
+    link: "https://ibrahimgathanramdhan06-collab.github.io/biodata-ibrahim/"
   },
   {
     name: "Nadia Salsabilla Arsa Putri",
@@ -136,8 +136,8 @@ const students = [
   {
     name: "Muhammad Alfa Reza",
     nim: "2603015068",
-    photo: "Data_Kelas/Biodata_/WhatsApp Image 2026-12-03 at 12.33.16.jpeg",
-    link: "Data_Kelas/Biodata_/eja.html"
+    photo: "Data_Kelas/Biodata_Reza/WhatsApp Image 2026-12-03 at 12.33.16.jpeg",
+    link: "Data_Kelas/Biodata_Reza/eja.html"
   },
   {
     name: "Kifarayyan Aryabisena",
@@ -178,8 +178,8 @@ const students = [
   {
     name: "Fardhan Firmansyah",
     nim: "2603015084",
-    photo: "images/Fardhan.jpg",
-    link: "profil.html?id=2"
+    photo: "Data_Kelas/Biodata_Fardhan/foto fardhan.jpg.jpeg",
+    link: "Data_Kelas/Biodata_Fardhan/index.html"
   },
   {
     name: "Salwa Nurul Triyani",

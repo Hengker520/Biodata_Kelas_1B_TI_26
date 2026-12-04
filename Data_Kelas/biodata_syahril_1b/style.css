@@ -80,6 +80,13 @@ body {
     background: var(--white);
     color: var(--ink);
 }
+.kembali{
+    text-decoration: none;
+    color: #000;
+}
+.kembali:hover{
+    color: #FFFFFF;
+}
 
 .sheet {
     width: 100%;
