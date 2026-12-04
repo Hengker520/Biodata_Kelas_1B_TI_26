@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa — Gilang Arya Saputra | 1B Teknik Informatika</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Editorial Serif), Inter (Clean Sans), JetBrains Mono (Technical Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,500;1,700&display=swap" rel="stylesheet" />
+  <!-- Tone.js untuk efek suara santai / lo-fi ambient tanpa file eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ink: '#0A0A0A',
+            paper: '#FFFFFF',
+            offpaper: '#FAFAFA',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya cetak agar saat klik Unduh / Cetak PDF hasilnya persis kertas A4 bersih */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .dossier-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 12mm 14mm !important;
+        margin: 0 !important;
+      }
+    }
+
+    /* Animasi visualizer gelombang musik monokrom */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 18px; }
+    }
+    .eq-playing .eq-bar-1 { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-playing .eq-bar-2 { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+    .eq-playing .eq-bar-3 { animation: eqBar 0.85s ease-in-out infinite 0.3s; }
+    .eq-playing .eq-bar-4 { animation: eqBar 0.6s ease-in-out infinite 0.1s; }
+
+    /* Transisi halus untuk filter foto */
+    .photo-bw {
+      filter: grayscale(100%) contrast(112%);
+    }
+    .photo-color {
+      filter: grayscale(0%) contrast(102%);
+    }
+  </style>
+</head>
+<body class="bg-[#F2F2F2] text-ink font-sans antialiased selection:bg-ink selection:text-paper min-h-screen py-4 sm:py-8 px-3 sm:px-6">
+
+  <!-- Lembar Utama Editorial (Menyerupai Kertas A4 Dossier) -->
+  <main class="dossier-sheet max-w-[820px] mx-auto bg-paper border border-ink shadow-[6px_6px_0px_0px_#0A0A0A] p-5 sm:p-10 md:p-12 transition-all">
+
+    <!-- 1. HEADER ATAS (MASTHEAD) -->
+    <header class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 border-b-2 border-ink pb-2.5 font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase">
+      <div class="font-bold text-ink">DIREKTORI MAHASISWA / KELAS 1B</div>
+      <div class="text-neutral-600">TEKNIK INFORMATIKA // EDITION 01</div>
+    </header>
+
+    <!-- 2. HERO / JUDUL UTAMA -->
+    <section class="pt-5 pb-6 border-b border-neutral-300">
+      <p class="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-neutral-600 mb-2">
+        STUDENT DOSSIER &amp; PROFILE
+      </p>
+      <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.1] mb-4">
+        Gilang Arya Saputra
+      </h1>
+
+      <!-- Badge / Sub-info Interaktif -->
+      <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+        <button
+          id="copyNimBtn"
+          type="button"
+          title="Klik untuk menyalin NIM"
+          class="group inline-flex items-center gap-2 bg-ink text-paper px-3 py-1.5 border border-ink hover:bg-paper hover:text-ink transition-colors cursor-pointer rounded-sm active:translate-y-0.5"
+        >
+          <span class="font-bold tracking-wider">NIM. 2603015002</span>
+          <span class="text-[10px] opacity-75 group-hover:opacity-100 border-l border-current pl-2">SALIN</span>
+        </button>
+
+        <span class="inline-flex items-center px-3 py-1.5 border border-ink bg-offpaper text-ink font-semibold tracking-wider">
+          KELAS 1B TEKNIK INFORMATIKA
+        </span>
+
+        <!-- Badge Instagram Interaktif (Bisa diklik untuk membuka profil / mengatur link) -->
+        <button
+          id="heroIgBadge"
+          type="button"
+          title="Klik untuk buka / atur link Instagram"
+          class="group inline-flex items-center gap-1.5 px-3 py-1.5 border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer rounded-sm active:translate-y-0.5"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+          <span id="heroIgLabel" class="font-semibold tracking-wider">+ INSTAGRAM</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. BAGIAN UTAMA: GRID 2 KOLOM (FOTO 4:5 & SIGNATURE MOTTO) -->
+    <section class="py-6 grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Kolom Kiri: Bingkai Foto Interaktif Rasio 4:5 -->
+      <div class="md:col-span-5 flex flex-col">
+        <input type="file" id="photoInput" accept="image/*" class="hidden" />
+
+        <div
+          id="photoFrame"
+          role="button"
+          tabindex="0"
+          aria-label="Unggah foto profil"
+          class="relative w-full aspect-[4/5] border-2 border-ink bg-offpaper hover:bg-neutral-100 transition-colors cursor-pointer flex flex-col items-center justify-center p-5 text-center overflow-hidden group select-none"
+        >
+          <!-- Placeholder sebelum foto diunggah -->
+          <div id="photoPlaceholder" class="flex flex-col items-center justify-center space-y-3">
+            <div class="w-10 h-10 border border-ink flex items-center justify-center font-mono text-lg group-hover:bg-ink group-hover:text-paper transition-colors">
+              +
+            </div>
+            <span class="font-mono text-xs font-bold tracking-[0.1em] uppercase text-ink">
+              [ FOTO PROFIL ]
+            </span>
+            <p class="text-xs text-neutral-600 leading-relaxed max-w-[200px]">
+              Klik untuk unggah foto terbaik Anda (otomatis filter hitam-putih / monokrom)
+            </p>
+          </div>
+
+          <!-- Foto profil terpasang langsung dari folder -->
+          <img
+            id="uploadedPhoto"
+            src="1000418638.jpg"
+            alt="Foto Profil Gilang Arya Saputra"
+            class="absolute inset-0 w-full h-full object-cover photo-bw transition-all duration-300"
+          />
+
+          <!-- Overlay hover saat foto sudah terpasang -->
+          <div
+            id="photoHoverOverlay"
+            class="hidden no-print absolute inset-0 bg-ink/70 text-paper opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center p-4"
+          >
+            <span class="font-mono text-xs font-bold tracking-widest uppercase border border-paper px-3 py-1.5">
+              GANTI FOTO
+            </span>
+          </div>
+        </div>
+
+        <!-- Kontrol kecil di bawah bingkai foto (muncul setelah foto diunggah) -->
+        <div id="photoControls" class="hidden no-print mt-2 flex items-center justify-between gap-2 font-mono text-[11px]">
+          <button
+            id="toggleFilterBtn"
+            type="button"
+            class="flex-1 py-1.5 px-2 border border-ink bg-paper hover:bg-ink hover:text-paper transition-colors cursor-pointer uppercase font-semibold"
+          >
+            Mode: B&amp;W
+          </button>
+          <button
+            id="changePhotoBtn"
+            type="button"
+            class="py-1.5 px-2.5 border border-ink bg-offpaper hover:bg-ink hover:text-paper transition-colors cursor-pointer uppercase"
+          >
+            Ubah
+          </button>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Signature Motto & Kontrol Interaktif -->
+      <div class="md:col-span-7 border-l-0 md:border-l-[3px] border-t-[3px] md:border-t-0 border-ink pt-5 md:pt-1 md:pl-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-[11px] font-bold tracking-[0.14em] uppercase text-neutral-600">
+              SIGNATURE MOTTO // AFTER HOURS
+            </span>
+            <span id="coffeeCounterBadge" class="font-mono text-[11px] px-2 py-0.5 border border-ink bg-offpaper">
+              ☕ 1 CUP
+            </span>
+          </div>
+
+          <blockquote class="font-serif italic text-2xl sm:text-3xl font-bold text-ink leading-snug my-3">
+            “A Cup of Coffee After Coding”
+          </blockquote>
+
+          <p class="text-sm text-neutral-700 leading-relaxed">
+            Menyeimbangkan logika baris kode dengan suasana santai, alunan musik, dan diskusi ringan bersama rekan satu angkatan.
+          </p>
+        </div>
+
+        <!-- Panel Interaktif Editorial (Kopi, Vibes Lo-Fi, Cetak PDF) -->
+        <div class="no-print mt-6 pt-4 border-t border-neutral-300 space-y-2.5">
+          <div class="flex flex-wrap gap-2">
+            <!-- Tombol Seduh Kopi Virtual -->
+            <button
+              id="brewCoffeeBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-3 py-2 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-mono font-medium transition-colors cursor-pointer rounded-sm active:translate-y-0.5"
+            >
+              <span>Seduh Kopi Virtual ☕</span>
+            </button>
+
+            <!-- Tombol Putar Vibes Lo-Fi / Santai -->
+            <button
+              id="lofiToggleBtn"
+              type="button"
+              class="inline-flex items-center gap-2.5 px-3 py-2 border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-mono font-medium transition-colors cursor-pointer rounded-sm active:translate-y-0.5"
+            >
+              <span id="eqVisualizer" class="inline-flex items-end gap-[2px] h-4 w-4 justify-center">
+                <span class="eq-bar-1 w-[2px] h-1.5 bg-current"></span>
+                <span class="eq-bar-2 w-[2px] h-3 bg-current"></span>
+                <span class="eq-bar-3 w-[2px] h-2 bg-current"></span>
+                <span class="eq-bar-4 w-[2px] h-3.5 bg-current"></span>
+              </span>
+              <span id="lofiBtnText">Putar Vibes Lo-Fi</span>
+            </button>
+          </div>
+
+          <div>
+            <!-- Tombol Unduh / Cetak PDF -->
+            <button
+              id="printPdfBtn"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 border border-ink bg-ink text-paper hover:bg-paper hover:text-ink text-xs font-mono font-bold tracking-wider uppercase transition-colors cursor-pointer rounded-sm"
+            >
+              <span>⎙ Unduh / Cetak PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. SECTION 01: IDENTITAS & BIODATA PERSONAL -->
+    <section class="mt-2">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-1.5 mb-3">
+        <h2 class="font-mono text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-ink">
+          01 // IDENTITAS &amp; BIODATA PERSONAL
+        </h2>
+        <span class="no-print font-mono text-[10px] text-neutral-500 hidden sm:inline">
+          [KLIK BARIS UNTUK MENYALIN]
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="bg-ink text-paper font-mono text-[11px] uppercase tracking-[0.1em]">
+              <th scope="col" class="py-2 px-3 w-[42%] sm:w-[38%]">Atribut</th>
+              <th scope="col" class="py-2 px-3">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-300 border-b-2 border-ink">
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Gilang Arya Saputra" data-label="Nama Lengkap">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Nama Lengkap</td>
+              <td class="py-2.5 px-3 font-semibold text-ink flex items-center justify-between">
+                <span>Gilang Arya Saputra</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="2603015002" data-label="NIM">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Nomor Induk Mahasiswa</td>
+              <td class="py-2.5 px-3 font-mono text-ink flex items-center justify-between">
+                <span>2603015002</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Teknik Informatika - Kelas 1B" data-label="Program Studi / Kelas">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Program Studi / Kelas</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>Teknik Informatika - Kelas 1B</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Jakarta, 14 September 2005" data-label="Tempat, Tanggal Lahir">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Tempat, Tanggal Lahir</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>Jakarta, 14 September 2005</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Laki-laki" data-label="Jenis Kelamin">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Jenis Kelamin</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>Laki-laki</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Islam" data-label="Agama">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Agama</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>Islam</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. SECTION 02: MINAT, GAYA HIDUP & AFILIASI -->
+    <section class="mt-7">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-1.5 mb-3">
+        <h2 class="font-mono text-xs sm:text-sm font-bold tracking-[0.14em] uppercase text-ink">
+          02 // MINAT, GAYA HIDUP &amp; AFILIASI
+        </h2>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="bg-ink text-paper font-mono text-[11px] uppercase tracking-[0.1em]">
+              <th scope="col" class="py-2 px-3 w-[42%] sm:w-[38%]">Kategori</th>
+              <th scope="col" class="py-2 px-3">Detail</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-300 border-b-2 border-ink">
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="Musik, Santai" data-label="Hobi & Aktivitas">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Hobi &amp; Aktivitas</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>Musik, Santai</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <!-- Baris Interaktif Madrid -->
+            <tr id="madridRow" class="group hover:bg-neutral-100 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Klub Kebanggaan</td>
+              <td class="py-2.5 px-3 text-ink flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold">Madrid</span> <span class="text-neutral-600">(Hala Madrid)</span>
+                </div>
+                <span id="madridBadge" class="inline-flex items-center gap-1 font-mono text-[11px] font-bold px-2.5 py-0.5 border border-ink bg-paper group-hover:bg-ink group-hover:text-paper transition-all">
+                  Hala Madrid! 🏆
+                </span>
+              </td>
+            </tr>
+            <tr class="copy-row group hover:bg-neutral-100 transition-colors cursor-pointer" data-copy="A Cup of Coffee After Coding" data-label="Ritual Favorit">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Ritual Favorit</td>
+              <td class="py-2.5 px-3 text-ink flex items-center justify-between">
+                <span>A Cup of Coffee After Coding</span>
+                <span class="no-print font-mono text-[10px] text-neutral-400 opacity-0 group-hover:opacity-100 transition-opacity">SALIN</span>
+              </td>
+            </tr>
+            <!-- Baris Interaktif Instagram -->
+            <tr id="igTableRow" class="group hover:bg-neutral-100 transition-colors cursor-pointer">
+              <td class="py-2.5 px-3 font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">Instagram</td>
+              <td class="py-2.5 px-3 text-ink flex flex-wrap items-center justify-between gap-2">
+                <div id="igTableDisplay" class="font-mono text-xs">
+                  <span class="text-neutral-500 italic">Belum diatur — klik untuk tambah</span>
+                </div>
+                <div class="no-print flex items-center gap-1.5">
+                  <a
+                    id="igOpenLinkBtn"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hidden font-mono text-[11px] font-bold px-2.5 py-0.5 border border-ink bg-ink text-paper hover:bg-paper hover:text-ink transition-colors"
+                  >
+                    BUKA ↗
+                  </a>
+                  <button
+                    id="igEditRowBtn"
+                    type="button"
+                    class="font-mono text-[11px] font-bold px-2.5 py-0.5 border border-ink bg-paper group-hover:bg-ink group-hover:text-paper transition-colors cursor-pointer"
+                  >
+                    + ATUR LINK
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. SECTION 03: CATATAN KELAS & KOLABORASI -->
+    <section class="mt-7 border border-ink bg-offpaper p-4 sm:p-5">
+      <h2 class="font-mono text-xs font-bold tracking-[0.14em] uppercase text-ink mb-2">
+        03 // CATATAN KELAS &amp; KOLABORASI
+      </h2>
+      <p class="text-sm text-neutral-800 leading-relaxed">
+        Terbuka untuk diskusi tugas pemrograman, ngopi bareng setelah jam kuliah selesai, maupun nonton bareng pertandingan Madrid. Silakan sapa di kelas 1B kapan saja.
+      </p>
+
+      <!-- Tombol Aksi Interaktif -->
+      <div class="no-print mt-4 pt-3 border-t border-neutral-300 flex flex-wrap items-center gap-2.5">
+        <button
+          id="openGreetModalBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper border border-ink hover:bg-paper hover:text-ink font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-sm"
+        >
+          <span>Sapa &amp; Ajak Ngopi ☕</span>
+        </button>
+
+        <button
+          id="openIgModalBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-paper text-ink border border-ink hover:bg-ink hover:text-paper font-mono text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer rounded-sm"
+        >
+          <span id="actionIgBtnText">Atur Link Instagram</span>
+        </button>
+
+        <button
+          id="saveCardBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-paper text-ink border border-ink hover:bg-ink hover:text-paper font-mono text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer rounded-sm"
+        >
+          <span>Simpan Kartu Profil (vCard)</span>
+        </button>
+
+        <button
+          id="saveCardBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-paper text-ink border border-ink hover:bg-ink hover:text-paper font-mono text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer rounded-sm"
+        >
+          <a href="../../Biodata.html">Kembali</a>
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="mt-8 pt-3 border-t-2 border-ink flex flex-col sm:flex-row items-center justify-between gap-1 font-mono text-[11px] text-neutral-600 tracking-wider uppercase">
+      <span>KELAS 1B TEKNIK INFORMATIKA // 2603015002</span>
+      <span class="font-bold text-ink">PAGE 1 OF 1</span>
+    </footer>
+
+  </main>
+
+  <!-- MODAL TAMBAH / EDIT LINK INSTAGRAM -->
+  <div
+    id="igModal"
+    class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-[1px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="igModalTitle"
+  >
+    <div class="bg-paper border-2 border-ink shadow-[8px_8px_0px_0px_#0A0A0A] max-w-md w-full p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-2.5 mb-4">
+        <h3 id="igModalTitle" class="font-mono text-xs font-bold uppercase tracking-widest text-ink">
+          TAUTAN INSTAGRAM // PROFIL 1B
+        </h3>
+        <button
+          id="closeIgModalBtn"
+          type="button"
+          class="font-mono text-xs font-bold px-2 py-0.5 border border-ink hover:bg-ink hover:text-paper cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-neutral-600 mb-3 leading-relaxed">
+        Masukkan username (contoh: <span class="font-mono font-semibold text-ink">@gilangarya</span>) atau URL lengkap profil Instagram Anda:
+      </p>
+
+      <div class="space-y-2">
+        <label for="igInputField" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-ink">
+          Username atau Link URL Instagram
+        </label>
+        <input
+          id="igInputField"
+          type="text"
+          placeholder="https://instagram.com/username atau @username"
+          class="w-full border border-ink px-3 py-2.5 text-sm font-mono bg-offpaper focus:outline-none focus:bg-paper"
+        />
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row items-center gap-2 font-mono text-xs">
+        <button
+          id="saveIgBtn"
+          type="button"
+          class="w-full py-2.5 px-4 bg-ink text-paper border border-ink hover:bg-paper hover:text-ink font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Simpan Link Instagram
+        </button>
+        <button
+          id="removeIgBtn"
+          type="button"
+          class="hidden w-full sm:w-auto py-2.5 px-3 bg-paper text-ink border border-ink hover:bg-ink hover:text-paper uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SAPA & AJAK NGOPI -->
+  <div
+    id="greetModal"
+    class="hidden fixed inset-0 z-50 bg-ink/70 backdrop-blur-[1px] flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-paper border-2 border-ink shadow-[8px_8px_0px_0px_#0A0A0A] max-w-md w-full p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b-2 border-ink pb-2.5 mb-4">
+        <h3 id="modalTitle" class="font-mono text-xs font-bold uppercase tracking-widest text-ink">
+          KIRIM SAPAAN // KELAS 1B
+        </h3>
+        <button
+          id="closeGreetModalBtn"
+          type="button"
+          class="font-mono text-xs font-bold px-2 py-0.5 border border-ink hover:bg-ink hover:text-paper cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-neutral-600 mb-3">
+        Pilih template sapaan atau edit pesan di bawah, lalu salin untuk dikirim lewat WhatsApp atau Discord kelas:
+      </p>
+
+      <!-- Pilihan Template Cepat -->
+      <div class="flex flex-wrap gap-1.5 mb-3 font-mono text-[11px]">
+        <button type="button" class="greet-preset px-2.5 py-1 border border-ink bg-offpaper hover:bg-ink hover:text-paper cursor-pointer" data-msg="Halo Gilang! Gua anak kelas 1B Informatika juga. Kapan-kapan ngopi bareng yuk habis kelas!">
+          ☕ Ajak Ngopi
+        </button>
+        <button type="button" class="greet-preset px-2.5 py-1 border border-ink bg-offpaper hover:bg-ink hover:text-paper cursor-pointer" data-msg="Halo Gilang (2603015002), diskusi tugas pemrograman 1B bareng yuk!">
+          💻 Diskusi Ngoding
+        </button>
+        <button type="button" class="greet-preset px-2.5 py-1 border border-ink bg-offpaper hover:bg-ink hover:text-paper cursor-pointer" data-msg="Hala Madrid! Halo Gilang, next match Madrid nobar bareng anak 1B gas?">
+          🏆 Nobar Madrid
+        </button>
+      </div>
+
+      <textarea
+        id="greetTextarea"
+        rows="3"
+        class="w-full border border-ink p-3 text-sm font-sans bg-offpaper focus:outline-none focus:bg-paper resize-none"
+      >Halo Gilang! Gua anak kelas 1B Informatika juga. Kapan-kapan ngopi bareng yuk habis kelas!</textarea>
+
+      <div class="mt-4 flex items-center justify-end gap-2 font-mono text-xs">
+        <button
+          id="copyGreetBtn"
+          type="button"
+          class="w-full py-2.5 px-4 bg-ink text-paper border border-ink hover:bg-paper hover:text-ink font-bold uppercase tracking-wider transition-colors cursor-pointer"
+        >
+          Salin Pesan Sapaan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST MONOKROM -->
+  <div
+    id="toastBox"
+    class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="bg-ink text-paper border border-paper px-4 py-2.5 shadow-[4px_4px_0px_0px_rgba(10,10,10,0.25)] font-mono text-xs flex items-center gap-2">
+      <span class="inline-block w-2 h-2 bg-paper"></span>
+      <span id="toastMessage">Tersalin ke clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // --- Utilitas Clipboard (menggunakan fallback execCommand agar aman di semua iframe/browser) ---
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Berhasil disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin teks');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // --- Sistem Notifikasi Toast ---
+    let toastTimeout;
+    function showToast(message) {
+      const toastBox = document.getElementById('toastBox');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toastBox.classList.remove('opacity-0', 'translate-y-2');
+      toastBox.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBox.classList.remove('opacity-100', 'translate-y-0');
+        toastBox.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // --- 1. Copy NIM & Klik Baris Tabel ---
+    document.getElementById('copyNimBtn').addEventListener('click', () => {
+      copyTextToClipboard('2603015002', 'NIM 2603015002 disalin!');
+    });
+
+    document.querySelectorAll('.copy-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        const val = row.getAttribute('data-copy');
+        const label = row.getAttribute('data-label');
+        copyTextToClipboard(val, `${label} disalin: ${val}`);
+      });
+    });
+
+    // --- 2. Fitur Tambah & Buka Link Instagram ---
+    const IG_STORAGE_KEY = 'gilang_1b_instagram_data';
+    let instagramData = null; // { handle: '@...', url: 'https://instagram.com/...' }
+
+    const igModal = document.getElementById('igModal');
+    const igInputField = document.getElementById('igInputField');
+    const saveIgBtn = document.getElementById('saveIgBtn');
+    const removeIgBtn = document.getElementById('removeIgBtn');
+    const closeIgModalBtn = document.getElementById('closeIgModalBtn');
+
+    const heroIgBadge = document.getElementById('heroIgBadge');
+    const heroIgLabel = document.getElementById('heroIgLabel');
+    const igTableRow = document.getElementById('igTableRow');
+    const igTableDisplay = document.getElementById('igTableDisplay');
+    const igOpenLinkBtn = document.getElementById('igOpenLinkBtn');
+    const igEditRowBtn = document.getElementById('igEditRowBtn');
+    const openIgModalBtn = document.getElementById('openIgModalBtn');
+    const actionIgBtnText = document.getElementById('actionIgBtnText');
+
+    function parseInstagramInput(rawInput) {
+      const trimmed = rawInput.trim();
+      if (!trimmed) return null;
+
+      let cleanHandle = '';
+      let finalUrl = '';
+
+      if (trimmed.includes('instagram.com/')) {
+        let urlPart = trimmed;
+        if (!/^https?:\/\//i.test(urlPart)) {
+          urlPart = 'https://' + urlPart;
+        }
+        try {
+          const parsedUrl = new URL(urlPart);
+          const segments = parsedUrl.pathname.split('/').filter(Boolean);
+          if (segments.length > 0) {
+            cleanHandle = '@' + segments[0].replace(/^@+/, '');
+            finalUrl = `https://www.instagram.com/${segments[0].replace(/^@+/, '')}/`;
+          } else {
+            cleanHandle = 'Instagram';
+            finalUrl = parsedUrl.href;
+          }
+        } catch (e) {
+          cleanHandle = trimmed;
+          finalUrl = urlPart;
+        }
+      } else {
+        const username = trimmed.replace(/^@+/, '').replace(/\s+/g, '');
+        if (!username) return null;
+        cleanHandle = '@' + username;
+        finalUrl = `https://www.instagram.com/${username}/`;
+      }
+
+      return { handle: cleanHandle, url: finalUrl };
+    }
+
+    function renderInstagramUI() {
+      if (instagramData && instagramData.url) {
+        heroIgLabel.textContent = instagramData.handle;
+        heroIgBadge.classList.add('bg-ink', 'text-paper');
+        heroIgBadge.classList.remove('bg-paper', 'text-ink');
+        heroIgBadge.title = `Buka Instagram (${instagramData.handle})`;
+
+        igTableDisplay.innerHTML = `<a href="${instagramData.url}" target="_blank" rel="noopener noreferrer" class="font-bold underline underline-offset-4 hover:opacity-75">${instagramData.handle}</a> <span class="text-neutral-500 hidden sm:inline">(${instagramData.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')})</span>`;
+        igOpenLinkBtn.href = instagramData.url;
+        igOpenLinkBtn.classList.remove('hidden');
+        igEditRowBtn.textContent = 'UBAH';
+        actionIgBtnText.textContent = 'Ubah Link Instagram';
+        removeIgBtn.classList.remove('hidden');
+      } else {
+        heroIgLabel.textContent = '+ INSTAGRAM';
+        heroIgBadge.classList.remove('bg-ink', 'text-paper');
+        heroIgBadge.classList.add('bg-paper', 'text-ink');
+        heroIgBadge.title = 'Klik untuk menambahkan link Instagram';
+
+        igTableDisplay.innerHTML = `<span class="text-neutral-500 italic">Belum diatur — klik untuk tambah</span>`;
+        igOpenLinkBtn.classList.add('hidden');
+        igEditRowBtn.textContent = '+ ATUR LINK';
+        actionIgBtnText.textContent = 'Atur Link Instagram';
+        removeIgBtn.classList.add('hidden');
+      }
+    }
+
+    function openIgModal() {
+      igInputField.value = instagramData ? instagramData.url : '';
+      igModal.classList.remove('hidden');
+      setTimeout(() => igInputField.focus(), 50);
+    }
+
+    function closeIgModal() {
+      igModal.classList.add('hidden');
+    }
+
+    // Muat data Instagram tersimpan dari localStorage jika ada
+    try {
+      const savedIg = localStorage.getItem(IG_STORAGE_KEY);
+      if (savedIg) {
+        instagramData = JSON.parse(savedIg);
+      }
+    } catch (e) {}
+    renderInstagramUI();
+
+    heroIgBadge.addEventListener('click', () => {
+      if (instagramData && instagramData.url) {
+        window.open(instagramData.url, '_blank', 'noopener,noreferrer');
+      } else {
+        openIgModal();
+      }
+    });
+
+    igEditRowBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openIgModal();
+    });
+
+    igTableRow.addEventListener('click', (e) => {
+      if (e.target.closest('a') || e.target.closest('button')) return;
+      if (instagramData && instagramData.url) {
+        copyTextToClipboard(instagramData.url, `Link Instagram disalin: ${instagramData.handle}`);
+      } else {
+        openIgModal();
+      }
+    });
+
+    openIgModalBtn.addEventListener('click', openIgModal);
+    closeIgModalBtn.addEventListener('click', closeIgModal);
+    igModal.addEventListener('click', (e) => {
+      if (e.target === igModal) closeIgModal();
+    });
+
+    igInputField.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveIgBtn.click();
+      }
+    });
+
+    saveIgBtn.addEventListener('click', () => {
+      const parsed = parseInstagramInput(igInputField.value);
+      if (!parsed) {
+        showToast('Masukkan username atau link Instagram terlebih dahulu');
+        igInputField.focus();
+        return;
+      }
+      instagramData = parsed;
+      try {
+        localStorage.setItem(IG_STORAGE_KEY, JSON.stringify(instagramData));
+      } catch (e) {}
+      renderInstagramUI();
+      closeIgModal();
+      showToast(`Instagram ${instagramData.handle} berhasil ditambahkan!`);
+    });
+
+    removeIgBtn.addEventListener('click', () => {
+      instagramData = null;
+      try {
+        localStorage.removeItem(IG_STORAGE_KEY);
+      } catch (e) {}
+      renderInstagramUI();
+      closeIgModal();
+      showToast('Link Instagram dihapus');
+    });
+
+    // --- 3. Bingkai Foto Interaktif (Unggah + Filter B&W / Warna) ---
+    const photoFrame = document.getElementById('photoFrame');
+    const photoInput = document.getElementById('photoInput');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+    const uploadedPhoto = document.getElementById('uploadedPhoto');
+    const photoHoverOverlay = document.getElementById('photoHoverOverlay');
+    const photoControls = document.getElementById('photoControls');
+    const toggleFilterBtn = document.getElementById('toggleFilterBtn');
+    const changePhotoBtn = document.getElementById('changePhotoBtn');
+    let isBwMode = true;
+
+    // Aktifkan tampilan foto bawaan saat halaman dibuka
+    if (uploadedPhoto.getAttribute('src')) {
+      photoPlaceholder.classList.add('hidden');
+      photoHoverOverlay.classList.remove('hidden');
+      photoControls.classList.remove('hidden');
+    }
+
+    photoFrame.addEventListener('click', () => photoInput.click());
+    photoFrame.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        photoInput.click();
+      }
+    });
+    changePhotoBtn.addEventListener('click', () => photoInput.click());
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        uploadedPhoto.src = event.target.result;
+        uploadedPhoto.classList.remove('hidden');
+        photoPlaceholder.classList.add('hidden');
+        photoHoverOverlay.classList.remove('hidden');
+        photoControls.classList.remove('hidden');
+        showToast('Foto profil terpasang dengan gaya monokrom');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    toggleFilterBtn.addEventListener('click', () => {
+      isBwMode = !isBwMode;
+      if (isBwMode) {
+        uploadedPhoto.classList.remove('photo-color');
+        uploadedPhoto.classList.add('photo-bw');
+        toggleFilterBtn.textContent = 'Mode: B&W';
+      } else {
+        uploadedPhoto.classList.remove('photo-bw');
+        uploadedPhoto.classList.add('photo-color');
+        toggleFilterBtn.textContent = 'Mode: Warna';
+      }
+    });
+
+    // --- 4. Seduh Kopi Virtual Counter ---
+    let coffeeCount = 1;
+    const brewCoffeeBtn = document.getElementById('brewCoffeeBtn');
+    const coffeeCounterBadge = document.getElementById('coffeeCounterBadge');
+
+    brewCoffeeBtn.addEventListener('click', () => {
+      coffeeCount++;
+      coffeeCounterBadge.textContent = `☕ ${coffeeCount} CUPS`;
+      coffeeCounterBadge.classList.add('bg-ink', 'text-paper');
+      setTimeout(() => {
+        coffeeCounterBadge.classList.remove('bg-ink', 'text-paper');
+      }, 300);
+      showToast(`Seduhan kopi ke-${coffeeCount} siap menemani ngoding!`);
+    });
+
+    // --- 5. Vibes Lo-Fi / Santai Audio Synthesizer (Tone.js) ---
+    let isPlayingLofi = false;
+    let lofiLoop = null;
+    let lofiSynth = null;
+    const lofiToggleBtn = document.getElementById('lofiToggleBtn');
+    const lofiBtnText = document.getElementById('lofiBtnText');
+    const eqVisualizer = document.getElementById('eqVisualizer');
+
+    lofiToggleBtn.addEventListener('click', async () => {
+      if (!isPlayingLofi) {
+        try {
+          await Tone.start();
+          if (!lofiSynth) {
+            const filter = new Tone.Filter(900, 'lowpass').toDestination();
+            lofiSynth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'triangle' },
+              envelope: { attack: 0.4, decay: 0.8, sustain: 0.4, release: 1.8 },
+              volume: -14
+            }).connect(filter);
+
+            const chords = [
+              ['F3', 'A3', 'C4', 'E4'],
+              ['E3', 'G3', 'B3', 'D4'],
+              ['D3', 'F3', 'A3', 'C4'],
+              ['C3', 'E3', 'G3', 'B3']
+            ];
+            let step = 0;
+            lofiLoop = new Tone.Loop((time) => {
+              lofiSynth.triggerAttackRelease(chords[step % chords.length], '2n', time);
+              step++;
+            }, '1m');
+          }
+          Tone.Transport.bpm.value = 72;
+          lofiLoop.start(0);
+          Tone.Transport.start();
+
+          isPlayingLofi = true;
+          lofiBtnText.textContent = 'Vibes Santai: ON';
+          lofiToggleBtn.classList.add('bg-ink', 'text-paper');
+          lofiToggleBtn.classList.remove('bg-paper', 'text-ink');
+          eqVisualizer.classList.add('eq-playing');
+          showToast('Memutar ambient chord santai...');
+        } catch (err) {
+          showToast('Audio tidak dapat diputar di browser ini');
+        }
+      } else {
+        if (lofiLoop) lofiLoop.stop();
+        Tone.Transport.stop();
+        isPlayingLofi = false;
+        lofiBtnText.textContent = 'Putar Vibes Lo-Fi';
+        lofiToggleBtn.classList.remove('bg-ink', 'text-paper');
+        lofiToggleBtn.classList.add('bg-paper', 'text-ink');
+        eqVisualizer.classList.remove('eq-playing');
+        showToast('Vibes lo-fi dijeda');
+      }
+    });
+
+    // --- 6. Unduh / Cetak PDF ---
+    document.getElementById('printPdfBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // --- 7. Interaksi Madrid Row ---
+    const madridRow = document.getElementById('madridRow');
+    const madridBadge = document.getElementById('madridBadge');
+    madridRow.addEventListener('click', () => {
+      madridBadge.classList.add('scale-110', 'bg-ink', 'text-paper');
+      setTimeout(() => {
+        madridBadge.classList.remove('scale-110');
+      }, 300);
+      showToast('¡Hala Madrid y nada más! 🏆');
+    });
+
+    // --- 8. Modal Sapa & Ajak Ngopi ---
+    const greetModal = document.getElementById('greetModal');
+    const openGreetModalBtn = document.getElementById('openGreetModalBtn');
+    const closeGreetModalBtn = document.getElementById('closeGreetModalBtn');
+    const greetTextarea = document.getElementById('greetTextarea');
+    const copyGreetBtn = document.getElementById('copyGreetBtn');
+
+    openGreetModalBtn.addEventListener('click', () => {
+      greetModal.classList.remove('hidden');
+    });
+
+    closeGreetModalBtn.addEventListener('click', () => {
+      greetModal.classList.add('hidden');
+    });
+
+    greetModal.addEventListener('click', (e) => {
+      if (e.target === greetModal) {
+        greetModal.classList.add('hidden');
+      }
+    });
+
+    document.querySelectorAll('.greet-preset').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        greetTextarea.value = btn.getAttribute('data-msg');
+      });
+    });
+
+    copyGreetBtn.addEventListener('click', () => {
+      copyTextToClipboard(greetTextarea.value, 'Pesan sapaan disalin! Siap paste ke chat');
+      greetModal.classList.add('hidden');
+    });
+
+    // --- 9. Simpan Kartu Profil (vCard .vcf) ---
+    document.getElementById('saveCardBtn').addEventListener('click', () => {
+      const igLine = instagramData && instagramData.url ? `URL:${instagramData.url}` : '';
+      const igNote = instagramData && instagramData.handle ? ` | IG: ${instagramData.handle}` : '';
+      const vcardLines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Saputra;Gilang;Arya;;',
+        'FN:Gilang Arya Saputra',
+        'ORG:Teknik Informatika - Kelas 1B',
+        'TITLE:Mahasiswa Teknik Informatika (NIM: 2603015002)',
+        `NOTE:A Cup of Coffee After Coding | Hobi: Musik, Santai | Klub: Madrid${igNote}`,
+        igLine,
+        'END:VCARD'
+      ].filter(Boolean);
+
+      const blob = new Blob([vcardLines.join('
+')], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'Gilang_Arya_Saputra_1B_TI.vcf';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Kartu kontak (.vcf) berhasil diunduh!');
+    });
+  </script>
+</body>
+</html>

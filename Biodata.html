@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#081426">
+  <title>1B Informatika | UHAMKA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="Biodata.css">
+  <script src="Biodata.js" defer></script>
+</head>
+
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span>INFORMATIKA <b>1B</b></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#home">Beranda</a>
+      <a href="#about">Tentang Kelas</a>
+      <a href="#students">Mahasiswa</a>
+    </nav>
+
+    <a class="nav-button" href="#students">Lihat Anggota <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          UHAMKA · TEKNIK INFORMATIKA
+        </div>
+
+        <p class="hero-overline">ONE CLASS. ONE FUTURE.</p>
+
+        <h1>
+          Membangun Masa Depan
+          <span>Digital</span> Bersama 1B.
+        </h1>
+
+        <p class="hero-description">
+          Tempat ide bertemu teknologi dan kreativitas menjadi karya.
+          Kenali mahasiswa di balik generasi digital berikutnya.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="primary-button" href="#students">
+            Kenali Anggota Kelas <span>→</span>
+          </a>
+          <a class="secondary-button" href="#about">
+            Tentang Kelas ↓
+          </a>
+        </div>
+
+        <div class="hero-caption">
+          <span></span>
+          LEARN · BUILD · COLLABORATE
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-card">
+          <div class="visual-top">
+            <span>CLASS ARCHIVE / 2026</span>
+            <span class="connected"><i></i> CONNECTED</span>
+          </div>
+
+          <div class="class-image">
+            <img
+              src="images/foto-kelas.jpg"
+              alt="Foto kelas 1B Informatika"
+              onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';"
+            >
+
+            <div class="photo-fallback" id="photoFallback">
+              <span>＋</span>
+              <strong>FOTO KELAS 1B</strong>
+              <small>Tambahkan foto di images/foto-kelas.jpg</small>
+            </div>
+
+            <div class="image-label">
+              <span>01 / OUR PEOPLE</span>
+              <strong>1B INFORMATIKA</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-label label-one">
+          <span>⌘</span>
+          <div>CREATIVE<br><b>THINKERS</b></div>
+        </div>
+
+        <div class="floating-label label-two">
+          <span>✳</span>
+          <div>FUTURE<br><b>BUILDERS</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-heading">
+        <span class="section-tag">WHO WE ARE</span>
+        <h2>
+          Bukan sekadar satu kelas.<br>
+          <span>Kami tumbuh bersama.</span>
+        </h2>
+      </div>
+
+      <p class="about-description">
+        Kami adalah mahasiswa Teknik Informatika yang terus belajar,
+        mengeksplorasi teknologi, dan mengembangkan kreativitas.
+        Dengan semangat kolaborasi, kami ingin menciptakan karya
+        yang bermanfaat bagi masa depan.
+      </p>
+
+      <div class="about-number">
+        <strong>35</strong>
+        <span>MAHASISWA<br>AKTIF</span>
+      </div>
+    </section>
+
+    <section class="students-section" id="students">
+      <div class="students-heading">
+        <div>
+          <span class="section-tag">MEET THE PEOPLE</span>
+          <h2>Our <span>People.</span></h2>
+          <p>Kenali setiap anggota keluarga 1B Informatika.</p>
+        </div>
+
+        <div class="student-total">
+          <strong id="totalStudents">35</strong>
+          <span>PROFIL<br>TERDAFTAR</span>
+        </div>
+      </div>
+
+      <div class="search-area">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari nama atau NIM mahasiswa..."
+            autocomplete="off"
+          >
+          <span class="search-label">SEARCH</span>
+        </div>
+
+        <p class="search-hint">PILIH KARTU UNTUK MEMBUKA BIODATA ↗</p>
+      </div>
+
+      <div class="student-grid" id="studentGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <strong>Mahasiswa tidak ditemukan.</strong>
+        <p>Coba periksa kembali nama atau NIM yang kamu masukkan.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo" href="#home">
+      <span class="logo-icon">&lt;/&gt;</span>
+      <span>INFORMATIKA <b>1B</b></span>
+    </a>
+
+    <p>© 2026 1B Informatika — UHAMKA</p>
+
+    <a href="#home">Kembali ke atas ↑</a>
+  </footer>
+</body>
+</html>

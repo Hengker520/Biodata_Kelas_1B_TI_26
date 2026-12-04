@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biodata Mahasiswa - Fiqih Danawangsa</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Toolbar Interaktif -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>📄 Biodata Interaktif</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn btn-outline" id="toggleEditBtn" onclick="toggleEditMode()">
+        ✏️ Mode Edit: OFF
+      </button>
+      <button class="btn btn-outline" onclick="copyAllBiodata()">
+        📋 Salin Semua
+      </button>
+      <button class="btn btn-primary" onclick="window.print()">
+        🖨️ Cetak / Simpan PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- Lembar Biodata -->
+  <main class="paper" id="biodataPaper">
+    <header class="doc-header">
+      <div class="header-info">
+        <div class="univ-badge">Universitas Prof. Dr. Hamka</div>
+        <h1 class="doc-title">BIODATA MAHASISWA</h1>
+        <p class="doc-subtitle">Fakultas Teknologi Industri dan Informatika &bull; Program Studi Teknik Informatika</p>
+      </div>
+
+      <div class="photo-box" onclick="openPhotoModal()" title="Klik untuk memperbesar atau mengganti foto">
+        <img id="profilePhoto" src="assets/img/foto-profil.png" alt="Foto Fiqih Danawangsa" />
+        <div class="photo-overlay">Klik untuk Perbesar / Ganti Foto</div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="changePhoto(event)" />
+    </header>
+
+    <!-- Bagian A: Identitas Akademik -->
+    <section class="section">
+      <div class="section-header">
+        <span>A. Identitas Akademik</span>
+      </div>
+      <table class="data-table">
+        <tr>
+          <td class="col-label">Nama Lengkap</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Nama">Fiqih Danawangsa</span>
+            <button class="action-chip" onclick="copyText('Fiqih Danawangsa', 'Nama')">Salin</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">NIM</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="NIM">2603015014</span>
+            <button class="action-chip" onclick="copyText('2603015014', 'NIM')">Salin</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Kelas</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Kelas">1b</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Fakultas / Perguruan Tinggi</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Perguruan Tinggi">Universitas Prof Dr. Hamka / Teknik Industri Informatika</span>
+          </td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- Bagian B: Data Pribadi & Kontak -->
+    <section class="section">
+      <div class="section-header">
+        <span>B. Data Pribadi &amp; Kontak</span>
+      </div>
+      <table class="data-table">
+        <tr>
+          <td class="col-label">Tempat, Tanggal Lahir</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="TTL">26-Juni-2008</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Jenis Kelamin</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Jenis Kelamin">Laki-laki</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Agama</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Agama">Islam</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Nomor Telepon / WhatsApp</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Nomor">085715565073</span>
+            <a class="action-chip" href="https://wa.me/6285715565073" target="_blank" rel="noopener">Chat WA</a>
+            <button class="action-chip" onclick="copyText('085715565073', 'Nomor HP')">Salin</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Alamat Email</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Email">fiqihdwangsaa@gmail.com</span>
+            <a class="action-chip" href="mailto:fiqihdwangsaa@gmail.com">Kirim Email</a>
+            <button class="action-chip" onclick="copyText('fiqihdwangsaa@gmail.com', 'Email')">Salin</button>
+          </td>
+        </tr>
+        <tr>
+          <td class="col-label">Alamat Domisili</td>
+          <td class="col-sep">:</td>
+          <td class="col-val">
+            <span class="editable" data-field="Alamat">JLN KEMANDORAN VIII, JAKARTA SELATAN, 12210</span>
+            <a class="action-chip" href="https://www.google.com/maps/search/?api=1&query=JLN+KEMANDORAN+VIII,+JAKARTA+SELATAN,+12210" target="_blank" rel="noopener">Buka Maps</a>
+          </td>
+        </tr>
+      </table>
+    </section>
+    <div class="tombol">
+      <a href="../../Biodata.html" class="kembali">Kembali</a>
+    </div>
+  </main>
+  
+  <!-- Modal Foto -->
+  <div class="modal" id="photoModal" onclick="closePhotoModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <img id="modalPhotoImg" src="assets/img/foto-profil.png" alt="Preview Foto" />
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('photoInput').click()">Ganti Foto</button>
+        <button class="btn btn-outline" onclick="document.getElementById('photoModal').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>

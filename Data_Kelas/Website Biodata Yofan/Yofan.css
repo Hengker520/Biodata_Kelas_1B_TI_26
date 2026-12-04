@@ -1,0 +1,216 @@
+
+/* PENGATURAN DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    min-height: 100vh;
+    padding: 30px 7%;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: white;
+    font-size: 35px;
+    letter-spacing: 3px;
+}
+
+header h1 span {
+    color: #35f28a;
+}
+
+header p {
+    color: #8ca99a;
+    font-size: 12px;
+    margin-top: 10px;
+    letter-spacing: 2px;
+}
+
+/* CONTAINER UTAMA */
+.container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.8fr 1.5fr;
+    gap: 30px;
+}
+
+/* PROFILE */
+.profile {
+    background: #101d1a;
+    border: 1px solid #35f28a;
+    border-radius: 15px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 0 20px #35f28a20;
+}
+
+.profile img {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #35f28a;
+    margin-bottom: 25px;
+}
+
+.profile h2 {
+    color: #35f28a;
+    font-size: 23px;
+}
+
+.status {
+    color: #35f28a;
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+.line {
+    width: 60%;
+    height: 1px;
+    background: #35f28a;
+    margin: 25px auto;
+}
+
+.description {
+    color: #a5b9ad;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* BIODATA */
+.biodata {
+    background: #101d1a;
+    border: 1px solid #35f28a;
+    border-radius: 15px;
+    padding: 35px;
+    box-shadow: 0 0 20px #35f28a20;
+}
+
+.biodata h2 {
+    color: #35f28a;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.item {
+    margin-bottom: 22px;
+    border-bottom: 1px solid #263d32;
+    padding-bottom: 15px;
+}
+
+.item label {
+    color: #35f28a;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.item p {
+    color: #e0ebe4;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* QUOTES */
+.quotes {
+    max-width: 1100px;
+    margin: 30px auto;
+    background: #101d1a;
+    border-left: 4px solid #35f28a;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.quotes h2 {
+    color: #35f28a;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.quotes p {
+    font-size: 18px;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.quotes span {
+    color: #8ca99a;
+    font-size: 13px;
+}
+
+/* TOMBOL BACK */
+.back-button {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.back-button a {
+    display: inline-block;
+    text-decoration: none;
+    color: #35f28a;
+    border: 1px solid #35f28a;
+    padding: 12px 40px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.back-button a:hover {
+    background: #35f28a;
+    color: #080f12;
+    box-shadow: 0 0 15px #35f28a;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #35f28a;
+    font-size: 12px;
+    padding: 20px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE UNTUK HP */
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .profile img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .biodata {
+        padding: 25px;
+    }
+
+    .quotes p {
+        font-size: 15px;
+    }
+}

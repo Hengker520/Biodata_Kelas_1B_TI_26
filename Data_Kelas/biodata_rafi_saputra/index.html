@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Mahasiswa — Muhammad Rafi Saputra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Top Control Bar -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <span class="pulse-dot"></span>
+        <span>DIREKTORI MAHASISWA // TEKNIK INFORMATIKA</span>
+      </div>
+      <nav class="nav-pills" aria-label="Navigasi Profil">
+        <button class="nav-btn active" data-target="all">Semua Bagian</button>
+        <button class="nav-btn" data-target="identitas">01 / Identitas</button>
+        <button class="nav-btn" data-target="sorotan">02 / Karakter</button>
+        <button class="nav-btn" data-target="kontak">03 / Sapa Rafi</button>
+      </nav>
+    </header>
+
+    <!-- Main Dossier Sheet -->
+    <main class="dossier-card">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="photo-column">
+          <div class="photo-frame has-image" id="photoFrame" title="Klik untuk mengganti foto profil">
+            <img id="profileImg" src="assets/foto-profil.jpg" alt="Foto Profil Muhammad Rafi Saputra" />
+            <div class="photo-placeholder">
+              <div class="photo-badge-title">[GANTI FOTO]</div>
+              <p class="photo-subtext">Klik untuk memilih foto baru dari perangkat</p>
+            </div>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </div>
+          <button class="id-strip" id="copyNimBtn" title="Klik untuk menyalin NIM">
+            ID: 2603015030
+          </button>
+        </div>
+
+        <div class="hero-info">
+          <div class="eyebrow">DOSSIER ANGGOTA KELAS ANGKATAN INFORMATIKA</div>
+          <h1 class="student-name">MUHAMMAD RAFI SAPUTRA</h1>
+          <div class="subtitle-row">
+            <span class="subtitle-text">Mahasiswa Teknik Informatika Kelas 1B Asal Bogor</span>
+            <span class="class-pill">KELAS 1B</span>
+          </div>
+
+          <div class="quote-box">
+            <div class="quote-label">CATATAN PERSONAL</div>
+            <p class="quote-text">
+              "Menjaga keseimbangan antara logika barisan kode, ketenangan dalam mengaji, dan loyalitas penuh untuk Manchester City."
+            </p>
+          </div>
+
+          <p class="intro-desc">
+            Halaman profil ini dibuat khusus sebagai bagian dari direktori web kelas 1B Teknik Informatika. Bukan sekadar daftar nama biasa, melainkan ruang perkenalan singkat tentang siapa saya di dalam maupun di luar ruang perkuliahan.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 01: Identitas & Biodata Lengkap -->
+      <section class="content-section" data-section="identitas">
+        <div class="section-header">
+          <h2 class="section-title">01 / IDENTITAS &amp; BIODATA LENGKAP</h2>
+          <span class="section-hint">Klik baris data untuk menyalin</span>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="bio-table">
+            <thead>
+              <tr>
+                <th>KATEGORI</th>
+                <th>KETERANGAN</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="copy-row" data-copy="Muhammad Rafi Saputra">
+                <td>NAMA LENGKAP</td>
+                <td>Muhammad Rafi Saputra</td>
+              </tr>
+              <tr class="copy-row" data-copy="2603015030">
+                <td>NOMOR INDUK (NIM)</td>
+                <td class="mono">2603015030</td>
+              </tr>
+              <tr class="copy-row" data-copy="1B - Teknik Informatika">
+                <td>KELAS / PROGRAM STUDI</td>
+                <td>1B - Teknik Informatika</td>
+              </tr>
+              <tr class="copy-row" data-copy="Bogor, 26 Agustus 2006">
+                <td>TEMPAT, TANGGAL LAHIR</td>
+                <td>Bogor, 26 Agustus 2006</td>
+              </tr>
+              <tr class="copy-row" data-copy="Laki-laki">
+                <td>JENIS KELAMIN</td>
+                <td>Laki-laki</td>
+              </tr>
+              <tr class="copy-row" data-copy="Islam">
+                <td>AGAMA</td>
+                <td>Islam</td>
+              </tr>
+              <tr class="copy-row" data-copy="Mengaji">
+                <td>HOBI UTAMA</td>
+                <td>Mengaji</td>
+              </tr>
+              <tr class="copy-row" data-copy="Manchester City (Man City)">
+                <td>KLUB SEPAK BOLA FAVORIT</td>
+                <td>Manchester City (Man City)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 02: Sorotan & Karakter -->
+      <section class="content-section" data-section="sorotan">
+        <div class="section-header">
+          <h2 class="section-title">02 / SOROTAN &amp; KARAKTER</h2>
+          <span class="section-hint">Klik kartu untuk melihat detail</span>
+        </div>
+
+        <div class="cards-grid">
+          <article class="trait-card" tabindex="0">
+            <div class="trait-badge">01 // FUNDAMENTAL</div>
+            <h3 class="trait-title">AKAR &amp; PRINSIP</h3>
+            <p class="trait-body">
+              Lahir di Bogor pada 26 Agustus 2006 dan berpegang teguh pada nilai-nilai Islam. Rutinitas mengaji menjadi ruang jeda terbaik di tengah padatnya logika algoritma dan tugas praktikum.
+            </p>
+            <div class="trait-extra">
+              Fokus menjaga ketenangan pikiran sebelum menghadapi sesi debugging dan evaluasi praktikum.
+            </div>
+          </article>
+
+          <article class="trait-card" tabindex="0">
+            <div class="trait-badge">02 // MENTALITAS</div>
+            <h3 class="trait-title">SISI LAPANGAN HIJAU</h3>
+            <p class="trait-body">
+              Pendukung setia Manchester City. Menyukai permainan yang terstruktur, taktis, dan penuh determinasi—prinsip yang juga relevan saat memecahkan masalah di dunia pemrograman.
+            </p>
+            <div class="trait-extra">
+              Menyukai pendekatan terstruktur layaknya permainan positional play di lapangan hijau.
+            </div>
+          </article>
+
+          <article class="trait-card" tabindex="0">
+            <div class="trait-badge">03 // KOLABORASI</div>
+            <h3 class="trait-title">TARGET DI KELAS 1B</h3>
+            <p class="trait-body">
+              Terbuka untuk diskusi seputar perkuliahan Teknik Informatika, kolaborasi proyek kecil-kecilan bareng teman sekelas, maupun obrolan santai seputar sepak bola.
+            </p>
+            <div class="trait-extra">
+              Siap berdiskusi tentang dasar pemrograman, struktur data, dan pengembangan web kelas 1B.
+            </div>
+          </article>
+        </div>
+
+        <!-- Status Strip -->
+        <div class="status-banner">
+          <div class="status-item">
+            <span class="status-label">STATUS:</span>
+            <span class="status-value active-green">AKTIF // TERDAFTAR DI WEB KELAS 1B</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">LOKASI ASAL:</span>
+            <span class="status-value">BOGOR, JAWA BARAT</span>
+          </div>
+          <div class="status-tag">1B INFORMATIKA</div>
+        </div>
+      </section>
+
+      <!-- Section 03: Interaksi Cepat -->
+      <section class="content-section" data-section="kontak">
+        <div class="section-header">
+          <h2 class="section-title">03 / KONEKSI &amp; KOLABORASI KELAS 1B</h2>
+          <span class="section-hint">Kirim pesan cepat</span>
+        </div>
+
+        <form class="connect-form" id="connectForm">
+          <div class="form-row">
+            <input type="text" id="senderName" placeholder="Nama kamu (misal: Teman Kelas 1B)" required />
+            <select id="topicSelect">
+              <option value="Diskusi Tugas Informatika">Diskusi Tugas Informatika</option>
+              <option value="Kolaborasi Proyek Web">Kolaborasi Proyek Web</option>
+              <option value="Nobar / Obrolan Man City">Nobar / Obrolan Man City</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="text" id="messageInput" placeholder="Tulis pesan singkat untuk Rafi..." required />
+            <button type="submit" class="submit-btn">Kirim Sapaan</button>
+          </div>
+        </form>
+        <div id="messageWall" class="message-wall"></div>
+      </section>
+      <div class="tombol">
+        <a href="../../Biodata.html" class="kembali">Kembali</a>
+      </div>
+
+      <!-- Dossier Footer -->
+      <footer class="dossier-footer">
+        <span>DIREKTORI KELAS 1B TEKNIK INFORMATIKA — MUHAMMAD RAFI SAPUTRA</span>
+        <span>ID: 2603015030 // AKTIF</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Tersalin ke clipboard!</div>
+  <script src="script.js"></script>
+</body>
+</html>

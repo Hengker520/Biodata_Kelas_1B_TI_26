@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafi Putra Riandy – Biodata</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EBEBEB;--ink:#0A0A0A;--muted:#5C5C5C;--card:#FFFFFF;--line:#CFCFCF;--accent:#0A0A0A;--accent-ink:#FFFFFF;--alt:#6F6F6F;--at:#3D3D3D;--node:#6B6B6B;--glyph:#0A0A0A;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0A0A0A;--ink:#EDEDED;--muted:#A0A0A0;--card:#171717;--line:#2E2E2E;--accent:#EDEDED;--accent-ink:#0A0A0A;--alt:#9A9A9A;--at:#B5B5B5;--node:#6E6E6E;--glyph:#A0A0A0;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0A0A0A;--ink:#EDEDED;--muted:#A0A0A0;--card:#171717;--line:#2E2E2E;--accent:#EDEDED;--accent-ink:#0A0A0A;--alt:#9A9A9A;--at:#B5B5B5;--node:#6E6E6E;--glyph:#A0A0A0;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit',system-ui,sans-serif;line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3,.pill a,.logo{font-family:'Space Grotesk',system-ui,sans-serif}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.aur{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(70vmax 45vmax at 50% -5%,color-mix(in srgb,var(--alt) 24%,transparent),transparent 70%),radial-gradient(50vmax 40vmax at 100% 100%,color-mix(in srgb,var(--alt) 12%,transparent),transparent 70%);animation:glow 8s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.55}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill,.tools,main,.hero,.mq{position:relative;z-index:1}
+:focus-visible{outline:3px solid var(--alt);outline-offset:3px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--alt);z-index:30}
+
+/* Menu */
+.pill{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);z-index:20;display:flex;gap:2px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--card) 72%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.pill a{padding:8px 16px;white-space:nowrap;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;transition:background .3s,color .3s,transform .3s}
+.pill a:hover{color:var(--ink);transform:translateY(-2px)}
+.pill a.on{background:var(--accent);color:var(--accent-ink)}
+.tools{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:21;display:flex;gap:8px}
+.logo{position:fixed;top:calc(22px + env(safe-area-inset-top,0px));left:20px;z-index:21;font-weight:700;color:var(--ink);text-decoration:none}
+.logo i{color:var(--at);font-style:normal}
+.ib{height:42px;min-width:42px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink);border:1px solid var(--line);font:500 .95rem 'Outfit',system-ui,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s}
+.ib:hover{border-color:var(--alt);transform:translateY(-2px)}
+.ib kbd{font:inherit;color:var(--muted);margin-left:6px;font-size:.8rem}
+
+/* Hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 22px 70px}
+.av{position:relative;width:230px;height:230px;margin-bottom:30px}
+.ring{position:absolute;inset:0;border:2px dashed var(--alt);border-radius:50%;animation:spin 26s linear infinite}
+.orb{position:absolute;inset:0;animation:spin 14s linear infinite}
+.orb span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;transform:rotate(var(--a)) translateY(-115px) rotate(calc(var(--a)*-1))}
+.orb i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-style:normal;font-size:1.35rem;animation:spin 14s linear infinite reverse}
+.photo{position:absolute;inset:28px;border-radius:50%;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,var(--accent),var(--alt));color:var(--accent-ink);display:grid;place-items:center;font:700 2.4rem 'Space Grotesk',system-ui,sans-serif;box-shadow:0 0 0 6px var(--bg),0 0 46px color-mix(in srgb,var(--alt) 70%,transparent);transition:transform .3s}
+.photo:hover{transform:scale(1.05)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo small{position:absolute;left:0;right:0;bottom:0;padding:8px 0 10px;font:500 .72rem 'Outfit',system-ui,sans-serif;background:rgba(0,0,0,.6);color:#fff;opacity:0;transition:opacity .3s}
+.photo:hover small,.photo:focus-visible small{opacity:1}
+h1{font-weight:700;font-size:clamp(2.6rem,9vw,6rem);line-height:1;letter-spacing:-.035em;margin:0 0 16px}
+.w{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i)*50ms);transition:transform .25s,color .25s}
+.ch:hover{transform:translateY(-10px);color:var(--at)}
+@keyframes rise{from{opacity:0;transform:translateY(.8em) rotate(8deg) scale(.7)}}
+.typed{font-size:1.25rem;color:var(--muted);min-height:2em;margin:0 0 26px}
+.typed b{color:var(--at);font-weight:500}
+.cur{display:inline-block;width:2px;height:1.1em;background:var(--alt);margin-left:3px;vertical-align:-.18em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-block;font:500 1rem 'Outfit',system-ui,sans-serif;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:999px;padding:11px 24px;margin:4px;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px -8px var(--alt)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.o:hover{border-color:var(--alt)}
+.hint{position:absolute;bottom:22px;left:50%;margin-left:-11px;width:22px;height:36px;border:2px solid var(--muted);border-radius:12px;opacity:.7}
+.hint::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;background:var(--alt);border-radius:2px;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{60%{transform:translateY(10px);opacity:0}}
+
+/* Marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;background:color-mix(in srgb,var(--card) 65%,transparent);transform:rotate(-1.6deg);margin:20px -12px}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq span{padding:0 22px;font:700 1.6rem 'Space Grotesk',system-ui,sans-serif;white-space:nowrap}
+.mq span:nth-child(even){color:var(--alt)}
+@keyframes mq{to{transform:translateX(-25%)}}
+
+/* Isi */
+main{max-width:1040px;margin:0 auto;padding:0 22px 40px}
+main section{padding:70px 0 20px}
+h2.t{font-size:clamp(1.9rem,5vw,2.8rem);letter-spacing:-.02em;margin:0 0 26px}
+h2.t::after{content:"";display:block;height:4px;width:0;background:var(--alt);border-radius:2px;margin-top:8px;transition:width .8s .3s}
+h2.t.in::after{width:64px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .7s var(--d,0s),transform .7s var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Hobi */
+.hobi{display:flex;gap:14px;height:340px}
+.hb{flex:1;min-width:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border-radius:28px;padding:26px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:flex .6s cubic-bezier(.3,.8,.3,1),background .3s,color .3s,transform .3s}
+.hb:hover{transform:translateY(-4px)}
+.hb.on{flex:2.3;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.ic{display:inline-block;font-size:2.8rem;line-height:1}
+.hb h3{margin:10px 0 0;font-size:1.3rem}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s}
+.hb.on .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more p{margin:10px 0 14px;font-size:.98rem}
+.cnt{display:inline-block;background:var(--alt);color:#0B0C0E;border-radius:999px;padding:3px 14px;font-weight:500;font-size:.9rem}
+.hb.on .ic{animation:bob .9s ease-in-out infinite}
+.hb.on .ic.pop{animation:pop .35s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes pop{50%{transform:scale(1.5)}}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:22px;margin-left:10px;vertical-align:middle}
+.eq i{width:4px;height:4px;background:var(--alt);border-radius:2px}
+.hb.on .eq i{animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s!important}.eq i:nth-child(3){animation-delay:.3s!important}.eq i:nth-child(4){animation-delay:.45s!important}
+@keyframes eq{50%{height:22px}}
+
+/* Bidang */
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;transition:border-color .25s}
+details[open]{border-color:var(--alt)}
+summary{padding:18px 22px;cursor:pointer;font:500 1.1rem 'Space Grotesk',system-ui,sans-serif;display:flex;justify-content:space-between;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--at);font-size:1.4rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 22px 20px;color:var(--muted);max-width:62ch}
+
+/* Kontak */
+.ig{position:relative;overflow:hidden;border-radius:30px;padding:3px;background:var(--line)}
+.ig::before{content:"";position:absolute;inset:-100%;background:conic-gradient(from 0deg,transparent 0 68%,var(--alt),transparent);animation:spin 5s linear infinite}
+.ig>div{position:relative;background:var(--card);border-radius:27px;padding:40px 24px;text-align:center}
+.ig p{margin:0 0 6px;color:var(--muted)}
+.ig h3{margin:0 0 20px;font-size:clamp(1.8rem,7vw,3rem);letter-spacing:-.02em}
+footer{padding:40px 0 8px;color:var(--muted);font-size:.9rem;text-align:center}
+
+/* Palet perintah */
+dialog{width:min(480px,92vw);margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+dialog[open]{animation:drop .25s ease-out}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}}
+#q{width:100%;padding:18px 22px;font:inherit;font-size:1.05rem;background:transparent;color:inherit;border:0;border-bottom:1px solid var(--line);outline:0}
+#cmds{list-style:none;margin:0;padding:8px}
+#cmds button{width:100%;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-radius:12px;padding:12px 14px;cursor:pointer}
+#cmds button:hover,#cmds button:focus-visible{background:var(--accent);color:var(--accent-ink);outline:0}
+
+@media (max-width:960px){
+  .pill{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;transform:none;width:auto;max-width:none;justify-content:space-between}
+  .pill a{flex:1;text-align:center;padding:10px 2px;font-size:.8rem}
+  .hint{display:none}
+  .logo{display:none}
+  .ib kbd{display:none}
+  .hobi{flex-direction:column;height:auto}
+  .hb.on{flex:none}
+  main{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* Monokrom */
+.ic,.orb i{filter:grayscale(1)}
+.cnt{background:var(--accent-ink);color:var(--accent)}
+.photo{cursor:default;background:var(--card)}
+.photo:hover{transform:none}
+.photo img{object-position:50% 10.6%}
+/* Layout v2: panel profil di kiri, isi di kanan */
+.hobi{flex-direction:column;height:auto;gap:10px}
+.hb,.hb.on{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:center;border-radius:18px;padding:18px 22px}
+.hb:hover{transform:translateX(4px)}
+.hb .ic{grid-row:span 2;font-size:2.2rem}
+.hb h3{margin:0}
+.hb .more{grid-column:2}
+details{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:18px 0}
+details p{padding:0 0 20px}
+.ig>div{text-align:left;padding:36px 32px}
+footer{text-align:left}
+@media (min-width:961px){
+  :root{--pw:clamp(360px,34vw,470px)}
+  .hero{position:fixed;top:0;left:0;bottom:0;width:var(--pw);min-height:0;align-items:flex-start;text-align:left;padding:84px 36px 36px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}
+  .av{margin:23px 23px 53px}
+  .photo{box-shadow:0 0 0 6px var(--card),0 0 46px color-mix(in srgb,var(--alt) 70%,transparent)}
+  h1{font-size:clamp(2.4rem,3.6vw,3.4rem)}
+  .hint{display:none}
+  .pill{top:0;left:var(--pw);right:0;transform:none;width:auto;max-width:none;justify-content:flex-start;gap:4px;padding:11px 250px 11px 28px;border-radius:0;border-width:0 0 1px}
+  .tools{top:calc(11px + env(safe-area-inset-top,0px))}
+  main{max-width:none;margin:0 0 0 var(--pw);padding:40px clamp(24px,5vw,72px) 40px}
+}
+/* Biodata: kartu mahasiswa */
+.kt{position:relative;overflow:hidden;background:var(--accent);color:var(--accent-ink);border-radius:26px;padding:46px clamp(22px,4vw,40px) 30px}
+.kt::before{content:"";position:absolute;top:14px;left:50%;width:58px;height:10px;margin-left:-29px;border-radius:6px;background:var(--bg)}
+.kt p{margin:0}
+.kt-l{font-size:.95rem;opacity:.65}
+.kt .kt-nim{font:700 clamp(2.2rem,7vw,4.2rem)/1.05 'Space Grotesk',system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:2px 0 28px}
+.kt-d{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:0 0 30px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--accent-ink) 25%,transparent)}
+.kt-d div:first-child,.kt-d div:last-child{grid-column:span 2}
+.kt-d dt{font-size:.9rem;opacity:.65}
+.kt-d dd{margin:0;font:700 1.25rem/1.25 'Space Grotesk',system-ui,sans-serif}
+.kt-bc{height:46px;opacity:.9;background:repeating-linear-gradient(90deg,var(--accent-ink) 0 2px,transparent 2px 5px,var(--accent-ink) 5px 6px,transparent 6px 10px,var(--accent-ink) 10px 13px,transparent 13px 15px,var(--accent-ink) 15px 16px,transparent 16px 20px)}
+@media (max-width:560px){.kt-d{grid-template-columns:1fr}.kt-d div:first-child,.kt-d div:last-child{grid-column:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="aur" aria-hidden="true"></div>
+<div id="bar"></div>
+
+<a class="logo" href="#beranda">&lt;<i>RPR</i>/&gt;</a>
+<nav class="pill" aria-label="Menu utama">
+  <a href="#beranda" class="on">Beranda</a><a href="#biodata">Biodata</a><a href="#hobi">Hobi</a><a href="#bidang">Bidang</a><a href="#kontak">Kontak</a>
+</nav>
+<div class="tools">
+  <button class="ib" id="open" type="button" aria-label="Buka pencarian menu">⌕ Cari<kbd>Ctrl K</kbd></button>
+  <button class="ib" id="theme" type="button" aria-label="Ganti tema">◐</button>
+</div>
+
+<section class="hero" id="beranda">
+  <div class="av">
+    <div class="ring"></div>
+    <div class="orb" aria-hidden="true"><span style="--a:0deg"><i>🏃</i></span><span style="--a:120deg"><i>🎮</i></span><span style="--a:240deg"><i>🎧</i></span></div>
+    <div class="photo" id="photo"><img src="foto.jpg" alt="Foto Rafi Putra Riandy" width="520" height="520"></div>
+  </div>
+  <h1 id="name">Rafi Putra Riandy</h1>
+  <p class="typed"><b id="typed"></b><span class="cur"></span></p>
+  <div><a class="btn" href="#hobi">Lihat hobi</a><a class="btn o" href="https://www.instagram.com/rafiptra_r/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="hint" aria-hidden="true"></div>
+</section>
+
+
+<main>
+  <section id="biodata">
+    <h2 class="t rv">Biodata</h2>
+    <div class="kt rv">
+      <p class="kt-l">NIM</p>
+      <p class="kt-nim">2603015012</p>
+      <dl class="kt-d">
+        <div><dt>Nama</dt><dd>Rafi Putra Riandy</dd></div>
+        <div><dt>Kelas</dt><dd>TI 1B</dd></div>
+        <div><dt>Program studi</dt><dd>Teknik Informatika</dd></div>
+        <div><dt>Kampus</dt><dd>Universitas Muhammadiyah Prof. DR. Hamka</dd></div>
+      </dl>
+      <div class="kt-bc" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="hobi">
+    <h2 class="t rv">Hobi</h2>
+    <div class="hobi rv">
+      <button class="hb on" type="button" aria-pressed="true" data-unit="set" data-step="1">
+        <span class="ic">🏃</span><h3>Berolahraga</h3>
+        <div class="more"><div><p>Menjaga badan tetap bugar dan pikiran segar setelah lama di depan layar. Ketuk lagi untuk menambah set.</p><span class="cnt">0 set</span></div></div>
+      </button>
+      <button class="hb" type="button" aria-pressed="false" data-unit="XP" data-step="10">
+        <span class="ic">🎮</span><h3>Bermain game</h3>
+        <div class="more"><div><p>Cara santai melepas penat sambil melatih strategi dan kerja sama tim. Ketuk lagi untuk menambah XP.</p><span class="cnt">0 XP</span></div></div>
+      </button>
+      <button class="hb" type="button" aria-pressed="false" data-unit="lagu" data-step="1">
+        <span class="ic">🎧</span><h3>Mendengarkan musik<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></h3>
+        <div class="more"><div><p>Teman setia saat belajar, ngoding, atau bersantai. Ketuk lagi untuk memutar lagu berikutnya.</p><span class="cnt">0 lagu</span></div></div>
+      </button>
+    </div>
+  </section>
+
+  <section id="bidang">
+    <h2 class="t rv">Bidang di Teknik Informatika</h2>
+    <div class="rv">
+      <details name="b" open><summary>Pemrograman</summary><p>Menulis instruksi agar komputer bisa menyelesaikan masalah, mulai dari algoritma dan struktur data hingga bahasa seperti Python, Java, dan JavaScript.</p></details>
+      <details name="b"><summary>Jaringan komputer</summary><p>Mempelajari cara perangkat saling terhubung dan bertukar data, dari Wi-Fi di rumah sampai internet.</p></details>
+      <details name="b"><summary>Basis data</summary><p>Menyimpan, mengatur, dan mengambil data secara efisien, biasanya memakai bahasa SQL.</p></details>
+      <details name="b"><summary>Kecerdasan buatan</summary><p>Membuat sistem yang belajar dari data untuk mengenali pola dan membantu mengambil keputusan.</p></details>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <h2 class="t rv">Kontak</h2>
+    <div class="ig rv"><div>
+      <p>Sapa aku di Instagram</p>
+      <h3>@rafiptra_r</h3>
+      <a class="btn" href="https://www.instagram.com/rafiptra_r/" target="_blank" rel="noopener">Buka Instagram</a>
+    </div></div>
+  </section>
+  <div class="tombol">
+    <a href="../../Biodata.html" class="kembali">Sudah Akhir, Ayo Kembali</a>
+  </div>
+  <style>
+    .tombol{
+      display: flex;
+      justify-content: flex-end;
+    }
+    .kembali{
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding-bottom: 6px;
+      padding-top: 6px;
+      padding-left: 3px;
+      padding-right: 3px;
+      border: 2px solid #EDEDED;
+      border-radius: 8px;
+      color: #EDEDED;
+    }
+    .kembali:hover{
+      background-color: #EDEDED;
+      outline: #EDEDED;
+      color: #171717;
+    }
+  </style>
+  <footer>Dibuat oleh Rafi Putra Riandy, TI 1B, Universitas Muhammadiyah Prof. DR. Hamka.</footer>
+</main>
+
+<dialog id="dlg" aria-label="Pencarian menu">
+  <input id="q" type="text" placeholder="Ketik perintah, misalnya hobi" autocomplete="off" aria-label="Cari perintah">
+  <ul id="cmds"></ul>
+</dialog>
+
+<script>
+var root=document.documentElement,$=function(i){return document.getElementById(i)};root.classList.add("js");
+var mq=matchMedia("(prefers-color-scheme:dark)"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Tema */
+function toggleTheme(){var a=root.dataset.theme,d=a?a==="dark":mq.matches;root.dataset.theme=d?"light":"dark";colors()}
+$("theme").onclick=toggleTheme;mq.addEventListener("change",function(){colors()});
+
+
+/* Nama muncul huruf per huruf */
+(function(){
+  var h=$("name"),txt=h.textContent.trim(),i=0;h.setAttribute("aria-label",txt);h.textContent="";
+  txt.split(" ").forEach(function(w,k,a){
+    var s=document.createElement("span");s.className="w";s.setAttribute("aria-hidden","true");
+    Array.from(w).forEach(function(c){var e=document.createElement("span");e.className="ch";e.style.setProperty("--i",i++);e.textContent=c;s.appendChild(e)});
+    h.appendChild(s);if(k<a.length-1)h.appendChild(document.createTextNode(" "));
+  });
+})();
+
+/* Teks mengetik */
+(function(){
+  var words=["Mahasiswa Teknik Informatika","Suka berolahraga","Suka bermain game","Suka mendengarkan musik"],el=$("typed"),wi=0,ci=0,del=false;
+  if(reduce){el.textContent=words[0];return}
+  (function tick(){
+    var w=words[wi],d=del?35:70;ci+=del?-1:1;el.textContent=w.slice(0,ci);
+    if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=350}
+    setTimeout(tick,d);
+  })();
+})();
+
+
+/* Menu aktif + progres scroll */
+var links=[].slice.call(document.querySelectorAll(".pill a"));
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(function(s){spy.observe(s)});
+document.querySelectorAll('a[href="#beranda"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();go("beranda")})});
+addEventListener("scroll",function(){var m=root.scrollHeight-innerHeight;if(scrollY<80)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#beranda")});$("bar").style.width=(m>0?scrollY/m*100:0)+"%";if(m>0&&scrollY>=m-4)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#kontak")})},{passive:true});
+
+/* Muncul bertahap saat di-scroll */
+var rv=[].slice.call(document.querySelectorAll(".rv"));
+document.querySelectorAll(".grid").forEach(function(g){[].slice.call(g.children).forEach(function(c,i){c.style.setProperty("--d",i*.12+"s")})});
+if(reduce||!("IntersectionObserver" in window)){rv.forEach(function(e){e.classList.add("in")})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+
+/* Cahaya mengikuti kursor di kartu */
+document.querySelectorAll(".sp").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")})});
+
+/* Kartu hobi */
+var hbs=[].slice.call(document.querySelectorAll(".hb"));
+hbs.forEach(function(b){
+  var n=0;
+  b.addEventListener("click",function(){
+    var ic=b.querySelector(".ic");
+    if(b.classList.contains("on")){
+      n+=+b.dataset.step;b.querySelector(".cnt").textContent=n+" "+b.dataset.unit;
+      ic.classList.remove("pop");void ic.offsetWidth;ic.classList.add("pop");
+    }else{
+      hbs.forEach(function(x){x.classList.remove("on");x.setAttribute("aria-pressed","false")});
+      b.classList.add("on");b.setAttribute("aria-pressed","true");
+    }
+  });
+});
+
+/* Palet perintah (Ctrl+K atau tombol Cari) */
+var dlg=$("dlg"),q=$("q"),list=$("cmds");
+function go(id){if(id==="beranda")return scrollTo({top:0,behavior:reduce?"auto":"smooth"});$(id).scrollIntoView({behavior:reduce?"auto":"smooth"})}
+var cmds=[
+  {n:"Ke Beranda",f:function(){go("beranda")}},
+  {n:"Ke Biodata",f:function(){go("biodata")}},
+  {n:"Ke Hobi",f:function(){go("hobi")}},
+  {n:"Ke Bidang informatika",f:function(){go("bidang")}},
+  {n:"Ke Kontak",f:function(){go("kontak")}},
+  {n:"Buka Instagram @rafiptra_r",f:function(){window.open("https://www.instagram.com/rafiptra_r/","_blank","noopener")}},
+  {n:"Ganti tema terang atau gelap",f:toggleTheme}
+];
+function render(){
+  var s=q.value.trim().toLowerCase();list.innerHTML="";
+  cmds.filter(function(c){return c.n.toLowerCase().indexOf(s)>-1}).forEach(function(c){
+    var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.textContent=c.n;
+    b.onclick=function(){dlg.close();c.f()};li.appendChild(b);list.appendChild(li);
+  });
+  if(!list.children.length)list.innerHTML="<li style='padding:12px 14px;color:var(--muted)'>Tidak ada perintah yang cocok</li>";
+}
+function openPal(){q.value="";render();dlg.showModal();q.focus()}
+$("open").onclick=openPal;
+q.addEventListener("input",render);
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){var b=list.querySelector("button");if(b)b.click()}});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();dlg.open?dlg.close():openPal()}});
+
+/* Background papan sirkuit: jalur tipis dengan pulsa cahaya yang berjalan */
+var cv=$("bg"),cx=cv.getContext("2d"),W,H,tr=[],col={};
+function colors(){var s=getComputedStyle(root);col.node=s.getPropertyValue("--node").trim();col.acc=s.getPropertyValue("--alt").trim();col.glyph=s.getPropertyValue("--glyph").trim()}
+function size(){
+  var d=devicePixelRatio||1,G=44,dirs=[[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]];
+  W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  tr=[];var n=Math.min(70,Math.floor(W*H/14000));
+  for(var i=0;i<n;i++){
+    var x=Math.round(Math.random()*W/G)*G,y=Math.round(Math.random()*H/G)*G,k=Math.random()*8|0,pts=[[x,y]],len=[0],L=0,steps=4+Math.random()*7|0;
+    for(var s=0;s<steps;s++){
+      if(Math.random()<.45)k=(k+(Math.random()<.5?1:7))%8;
+      var m=1+Math.random()*3|0;x+=dirs[k][0]*G*m;y+=dirs[k][1]*G*m;
+      var p=pts[pts.length-1];L+=Math.hypot(x-p[0],y-p[1]);pts.push([x,y]);len.push(L);
+    }
+    tr.push({pts:pts,len:len,L:L,t:-Math.random()*L,v:.6+Math.random()*1.1});
+  }
+}
+function at(o,t){var i=1;while(i<o.len.length-1&&o.len[i]<t)i++;var a=o.pts[i-1],b=o.pts[i],f=(t-o.len[i-1])/(o.len[i]-o.len[i-1]);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function frame(){
+  cx.clearRect(0,0,W,H);cx.lineJoin="round";
+  tr.forEach(function(o){
+    cx.strokeStyle=col.node;cx.fillStyle=col.node;cx.lineWidth=1.5;cx.globalAlpha=.22;cx.beginPath();
+    o.pts.forEach(function(p,i){i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])});cx.stroke();
+    var s=o.pts[0],e=o.pts[o.pts.length-1];
+    cx.globalAlpha=.4;cx.beginPath();cx.arc(s[0],s[1],3.5,0,6.283);cx.fill();
+    cx.globalAlpha=.55;cx.lineWidth=2;cx.beginPath();cx.arc(e[0],e[1],4.5,0,6.283);cx.stroke();
+    if(!reduce){o.t+=o.v;if(o.t>o.L+40)o.t=-Math.random()*300}
+    if(o.t>0){cx.fillStyle=col.acc;for(var j=0;j<7;j++){var tt=o.t-j*6;if(tt<=0||tt>o.L)continue;var q=at(o,tt);cx.globalAlpha=(1-j/7)*.9;cx.beginPath();cx.arc(q[0],q[1],3.2-j*.3,0,6.283);cx.fill()}}
+  });
+  if(!reduce)requestAnimationFrame(frame);
+}
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){size();if(reduce)frame()},150)});
+colors();size();frame();
+</script>
+</body>
+</html>

@@ -1,0 +1,1305 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIMINAL DATABASE // CASE #2603015018 // ALIF FARANDHIYA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Variabel tema gelap monokrom brutalist */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --border-color: #2e2e2e;
+            --text-main: #f5f5f5;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'JetBrains Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Overlay garis scan CRT retro */
+        .crt-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.28) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 50;
+            pointer-events: none;
+            opacity: 0.42;
+        }
+
+        /* Animasi marquee ticker peringatan langsung */
+        @keyframes tickerScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 26s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Efek strobo monokrom saat mode lockdown aktif */
+        @keyframes lockdownFlash {
+            0%, 100% { filter: invert(0); }
+            50% { filter: invert(1); }
+        }
+        .lockdown-active {
+            animation: lockdownFlash 0.35s steps(1) 6;
+        }
+
+        /* Getaran layar saat EVOS ROARRRRRRR!!! ditekan */
+        @keyframes roarShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            15% { transform: translate(-5px, 3px) rotate(-0.4deg); }
+            30% { transform: translate(5px, -3px) rotate(0.4deg); }
+            45% { transform: translate(-4px, -2px) rotate(-0.3deg); }
+            60% { transform: translate(4px, 3px) rotate(0.3deg); }
+            75% { transform: translate(-3px, 2px) rotate(-0.2deg); }
+        }
+        .roar-shake {
+            animation: roarShake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        /* Animasi bar equalizer audio */
+        @keyframes eqBounce {
+            0%, 100% { transform: scaleY(0.25); }
+            50% { transform: scaleY(1); }
+        }
+        .eq-active span {
+            animation: eqBounce 0.25s ease-in-out infinite alternate;
+        }
+        .eq-active span:nth-child(2) { animation-delay: 0.08s; }
+        .eq-active span:nth-child(3) { animation-delay: 0.16s; }
+        .eq-active span:nth-child(4) { animation-delay: 0.05s; }
+        .eq-active span:nth-child(5) { animation-delay: 0.12s; }
+
+        /* Efek kilatan flash kamera forensik */
+        @keyframes cameraFlash {
+            0% { opacity: 0.95; }
+            100% { opacity: 0; }
+        }
+        .flash-trigger {
+            animation: cameraFlash 0.45s ease-out forwards;
+        }
+
+        /* Animasi stempel menghantam arsip */
+        @keyframes stampSlam {
+            0% { transform: scale(3) rotate(-22deg); opacity: 0; }
+            60% { transform: scale(0.92) rotate(-10deg); opacity: 1; }
+            80% { transform: scale(1.04) rotate(-13deg); }
+            100% { transform: scale(1) rotate(-11deg); opacity: 0.95; }
+        }
+        .stamp-animate {
+            animation: stampSlam 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Sinar laser pemindaian biometrik */
+        @keyframes scanLine {
+            0%, 100% { top: 0%; }
+            50% { top: 95%; }
+        }
+        .scanning-beam {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ffffff;
+            box-shadow: 0 0 12px #ffffff, 0 0 22px #ffffff;
+            animation: scanLine 1.1s ease-in-out infinite;
+        }
+
+        /* Bilah teks tersensor (.redacted-bar) yang bisa diklik */
+        .redacted-bar {
+            background-color: #ffffff;
+            color: #ffffff;
+            padding: 1px 6px;
+            border-radius: 2px;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: inline-block;
+            user-select: none;
+        }
+        .redacted-bar:hover {
+            background-color: #d4d4d8;
+            color: #d4d4d8;
+        }
+        .redacted-bar.declassified {
+            background-color: #1f1f22;
+            color: #ffffff;
+            border-bottom: 1px dashed #a1a1aa;
+            user-select: text;
+        }
+
+        /* Mode filter monokrom pada foto / visual tersangka */
+        .filter-raw {
+            filter: grayscale(100%) contrast(125%);
+        }
+        .filter-contrast {
+            filter: grayscale(100%) contrast(215%) brightness(90%);
+        }
+        .filter-xray {
+            filter: grayscale(100%) invert(100%) contrast(155%);
+        }
+        .filter-cctv {
+            filter: grayscale(100%) contrast(165%) brightness(85%);
+        }
+
+        /* Zoom kamera 1.4x */
+        .cam-zoomed {
+            transform: scale(1.42);
+        }
+
+        /* Slider monokrom kustom */
+        input[type=range].mono-slider {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range].mono-slider::-webkit-slider-runnable-track {
+            height: 6px;
+            background: #18181b;
+            border: 1px solid #52525b;
+        }
+        input[type=range].mono-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 10px;
+            background: #ffffff;
+            border: 1px solid #000000;
+            margin-top: -6px;
+            cursor: pointer;
+        }
+
+        /* Scrollbar kustom */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ffffff; }
+
+        /* Mode cetak surat perintah / warrant */
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .crt-overlay, .no-print { display: none !important; }
+            .print-box { border-color: #000000 !important; background: #ffffff !important; color: #000000 !important; }
+            .redacted-bar { background: transparent !important; color: #000000 !important; border-bottom: 1px solid #000000 !important; }
+        }
+    </style>
+</head>
+<body id="mainBody" class="min-h-screen flex flex-col justify-between selection:bg-white selection:text-black">
+
+    <!-- 1. Top Live Alert Ticker Marquee -->
+    <div class="w-full bg-white text-black border-b border-black py-1 overflow-hidden text-[10px] font-bold tracking-widest uppercase no-print">
+        <div class="ticker-track">
+            <span class="mx-6">/// APB ALERT: CASE #2603015018 — ALIF FARANDHIYA NAUFAL ABYAN (AKA: BILLY O' TEA / BILLYZESYAZEOVIENNAZABRIZKIE / FARANDH1ONE)</span>
+            <span class="mx-6">/// SYNDICATE: FTII UHAMKA • TEKNIK INFORMATIKA '26 (ZENITHISEIS) • CLASS 1B (1B.KODOKODING)</span>
+            <span class="mx-6">/// CAUTION: ARMED WITH C++ &amp; 538 MLBB SKINS • CREED: "TRIAL, ERROR, CONQUER" • WAR CRY: "EVOS ROARRR"</span>
+            <span class="mx-6">/// APB ALERT: CASE #2603015018 — ALIF FARANDHIYA NAUFAL ABYAN (AKA: BILLY O' TEA / BILLYZESYAZEOVIENNAZABRIZKIE / FARANDH1ONE)</span>
+            <span class="mx-6">/// SYNDICATE: FTII UHAMKA • TEKNIK INFORMATIKA '26 (ZENITHISEIS) • CLASS 1B (1B.KODOKODING)</span>
+            <span class="mx-6">/// CAUTION: ARMED WITH C++ &amp; 538 MLBB SKINS • CREED: "TRIAL, ERROR, CONQUER" • WAR CRY: "EVOS ROARRR"</span>
+        </div>
+    </div>
+
+    <!-- 2. Dismissible APB Broadcast Banner -->
+    <div id="apbBanner" class="hidden w-full bg-zinc-900 border-b-2 border-white px-4 py-2 text-xs text-white flex items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2 font-bold">
+            <span class="bg-white text-black px-1.5 py-0.5 text-[10px] animate-pulse shrink-0">LIVE APB</span>
+            <span id="apbBannerText">ALL UNITS: SUBJECT ALIF FARANDHIYA (CASE #2603015018) LAST TRACKED AT BASECAMP TI 26.</span>
+        </div>
+        <button type="button" onclick="dismissApbBanner()" aria-label="Tutup APB Banner" class="text-zinc-400 hover:text-white px-2 py-1 cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- CRT Scanline Overlay -->
+    <div id="crtOverlay" class="crt-overlay"></div>
+
+    <!-- Camera Flash Effect Layer -->
+    <div id="cameraFlashLayer" class="fixed inset-0 bg-white opacity-0 pointer-events-none z-50"></div>
+
+    <!-- Evidence Forensic Inspection Modal -->
+    <div id="evidenceModal" class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4 no-print" onclick="closeEvidenceModal()">
+        <div class="max-w-lg w-full bg-[#0a0a0a] border-2 border-white p-5 rounded-sm shadow-2xl space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span id="modalCode" class="text-[10px] bg-white text-black font-bold px-2 py-0.5 uppercase">EVIDENCE</span>
+                    <h3 id="modalTitle" class="font-display text-lg font-bold text-white mt-1 uppercase">ITEM TITLE</h3>
+                </div>
+                <button type="button" onclick="closeEvidenceModal()" class="w-9 h-9 border border-zinc-700 hover:border-white hover:bg-white hover:text-black flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="bg-[#141414] border border-zinc-800 p-3.5 text-xs text-zinc-300 leading-relaxed space-y-2.5">
+                <p id="modalDesc"></p>
+                <div id="modalArtifactBox" class="p-2.5 bg-black border border-zinc-700 font-mono text-[11px] text-zinc-200 whitespace-pre-wrap"></div>
+            </div>
+            <div class="flex justify-end">
+                <button type="button" onclick="closeEvidenceModal()" class="px-4 py-2 text-xs font-bold bg-white text-black hover:bg-zinc-200 transition uppercase cursor-pointer">
+                    TUTUP INSPEKSI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Stack (Pengganti alert()) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <div class="p-3 sm:p-6 md:p-8 flex-grow flex flex-col justify-between">
+        <!-- 3. Header Utama & Kontrol Interaktif -->
+        <header class="max-w-7xl w-full mx-auto border-b-2 border-zinc-800 pb-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400 tracking-widest uppercase mb-1">
+                    <span class="inline-block w-2 h-2 bg-white animate-pulse rounded-full"></span>
+                    <span>FTII UHAMKA // INTEL ARCHIVE // CASE #2603015018 // DIVISION 1B.KODOKODING</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight uppercase leading-none">
+                    ALIF FARANDHIYA NAUFAL ABYAN
+                </h1>
+                <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px]">
+                    <span class="bg-white text-black font-bold px-2 py-0.5 rounded-sm">ID: 2603015018</span>
+                    <span class="text-zinc-400 font-bold ml-1">AKA:</span>
+                    <span class="border border-white bg-[#141414] px-2 py-0.5 text-white font-bold">Billy O' Tea</span>
+                    <span class="border border-white bg-[#141414] px-2 py-0.5 text-white font-bold">BillyZesyazeoviennazabrizkie</span>
+                    <span class="border border-white bg-[#141414] px-2 py-0.5 text-white font-bold">Farandh1one</span>
+                </div>
+            </div>
+
+            <!-- Tombol Kontrol Global -->
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <button type="button" onclick="triggerEvosRoar()" id="evosRoarBtn" class="px-3.5 py-2 text-xs font-extrabold border-2 border-white bg-white text-black hover:bg-zinc-200 active:scale-95 rounded-sm transition flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.25)] cursor-pointer">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>EVOS ROARRRRRRR!!!</span>
+                    <span id="roarEqualizer" class="inline-flex items-end gap-[2px] h-3 ml-0.5">
+                        <span class="w-[2px] h-full bg-black origin-bottom scale-y-50"></span>
+                        <span class="w-[2px] h-full bg-black origin-bottom scale-y-75"></span>
+                        <span class="w-[2px] h-full bg-black origin-bottom scale-y-50"></span>
+                        <span class="w-[2px] h-full bg-black origin-bottom scale-y-90"></span>
+                        <span class="w-[2px] h-full bg-black origin-bottom scale-y-50"></span>
+                    </span>
+                </button>
+                <button type="button" onclick="toggleSound()" id="soundBtn" class="px-3 py-2 text-xs border border-zinc-700 hover:border-white bg-[#141414] rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+                    <span id="soundLabel">SFX: ON</span>
+                </button>
+                <button type="button" onclick="toggleCRT()" id="crtBtn" class="px-3 py-2 text-xs border border-zinc-700 hover:border-white bg-[#141414] rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-tv"></i>
+                    <span>SCANLINES</span>
+                </button>
+                <button type="button" onclick="toggleDeclassifyAll()" id="declassifyAllBtn" class="px-3 py-2 text-xs font-bold border border-white bg-white text-black hover:bg-zinc-200 rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-unlock-keyhole" id="declassifyIcon"></i>
+                    <span id="declassifyText">DECLASSIFY ALL</span>
+                </button>
+                <button type="button" onclick="copyDossierSummary()" class="px-3 py-2 text-xs border border-zinc-700 hover:border-white bg-[#141414] rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>COPY INTEL</span>
+                </button>
+                <button type="button" onclick="printPoster()" class="px-3 py-2 text-xs border border-zinc-700 hover:border-white bg-[#141414] rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>PRINT WARRANT</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main 12-Column Tactical Grid -->
+        <main class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+           
+            <!-- 4. LEFT COLUMN (5 Cols): Mugshot Camera, Status Stamper, Biometric Hold Scanner -->
+            <section class="lg:col-span-5 flex flex-col gap-5">
+               
+                <!-- Mugshot Booking Frame -->
+                <div class="border border-zinc-800 bg-[#141414] p-4 rounded-sm relative print-box">
+                    <div class="flex justify-between items-center text-[11px] text-zinc-400 mb-2 border-b border-zinc-800 pb-2">
+                        <div class="flex items-center gap-2">
+                            <span>BOOKING: <strong class="text-white">#2603015018</strong></span>
+                            <span id="camFeedBadge" class="text-[9px] bg-white text-black px-1.5 py-0.5 font-bold uppercase">
+                                CAM 01 // MIRROR
+                            </span>
+                        </div>
+                        <span id="liveClock">00:00:00 WIB</span>
+                    </div>
+
+                    <!-- Camera Feed Switcher & Zoom Controls -->
+                    <div class="grid grid-cols-4 gap-1.5 mb-2.5 no-print">
+                        <button type="button" onclick="switchCameraFeed('cam1')" id="cam-btn-cam1" class="cam-feed-btn py-1.5 px-1 text-[9px] font-bold border border-white bg-white text-black rounded-sm transition cursor-pointer">
+                            CAM 01 [MIRROR]
+                        </button>
+                        <button type="button" onclick="switchCameraFeed('cam2')" id="cam-btn-cam2" class="cam-feed-btn py-1.5 px-1 text-[9px] font-bold border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">
+                            CAM 02 [FIELD]
+                        </button>
+                        <button type="button" onclick="switchCameraFeed('sketch')" id="cam-btn-sketch" class="cam-feed-btn py-1.5 px-1 text-[9px] font-bold border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">
+                            SKETCH // 00°
+                        </button>
+                        <button type="button" onclick="toggleCamZoom()" id="camZoomBtn" class="py-1.5 px-1 text-[9px] font-bold border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-0.5"></i> ZOOM 1.4X
+                        </button>
+                    </div>
+
+                    <!-- Mugshot Viewport with Height Ruler, Tactical Grid & CCTV Overlay -->
+                    <div class="relative w-full aspect-square bg-[#0a0a0a] border border-zinc-700 rounded-sm overflow-hidden flex items-center justify-center">
+                       
+                        <!-- REC & Surveillance Telemetry Top Left -->
+                        <div class="absolute top-3 left-3 z-20 pointer-events-none flex flex-col gap-1">
+                            <div class="flex items-center gap-1.5 bg-black/80 border border-zinc-700 px-2 py-0.5 text-[9px] font-bold text-white">
+                                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                                <span id="recCamLabel">REC // CAM-01-MIRROR.RAW</span>
+                            </div>
+                            <span id="camSectorTag" class="bg-black/75 px-1.5 py-0.5 text-[8px] text-zinc-300 border border-zinc-800">
+                                SECTOR: MIRROR SURVEILLANCE — 1B.KODOKODING
+                            </span>
+                        </div>
+
+                        <!-- Tactical Grid Overlay -->
+                        <div id="mugshotTacticalGrid" class="hidden absolute inset-0 z-10 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+                        <!-- CCTV Scanline Local Overlay -->
+                        <div id="cctvLocalOverlay" class="hidden absolute inset-0 z-10 pointer-events-none opacity-45" style="background: repeating-linear-gradient(0deg, rgba(0,0,0,0.65) 0px, rgba(0,0,0,0.65) 2px, transparent 2px, transparent 5px);"></div>
+
+                        <!-- Height Ruler Markings (185cm to 155cm) -->
+                        <div class="absolute inset-y-0 right-0 w-14 border-l border-zinc-700/80 bg-black/75 flex flex-col justify-between py-3 px-1.5 text-[9px] text-zinc-300 pointer-events-none z-20 select-none">
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">185cm</span>
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">180cm</span>
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">175cm</span>
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">170cm</span>
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">165cm</span>
+                            <span class="border-b border-zinc-600 w-full text-right pb-0.5">160cm</span>
+                            <span class="w-full text-right">155cm</span>
+                        </div>
+
+                        <!-- SVG Visual Switcher: CAM 01 (Mirror), CAM 02 (Field), SKETCH // 00° -->
+                        <div id="mugshotVisualWrapper" class="w-full h-full transition-transform duration-300 filter-raw flex items-center justify-center pr-14">
+                            <!-- Feed 1: CAM 01 [MIRROR] -->
+                            <svg id="svg-cam1" viewBox="0 0 360 360" class="w-full h-full">
+                                <rect width="360" height="360" fill="#111111" />
+                                <rect x="24" y="24" width="312" height="312" fill="none" stroke="#2a2a2a" stroke-width="2" stroke-dasharray="6 4" />
+                                <circle cx="180" cy="126" r="46" fill="#262626" stroke="#ffffff" stroke-width="2" />
+                                <path d="M134 114 Q180 68 226 114 Q218 82 180 76 Q142 82 134 114 Z" fill="#ffffff" />
+                                <circle cx="164" cy="128" r="3.5" fill="#ffffff" />
+                                <circle cx="196" cy="128" r="3.5" fill="#ffffff" />
+                                <path d="M168 148 Q180 155 192 148" fill="none" stroke="#d4d4d8" stroke-width="2" />
+                                <path d="M92 315 C92 215, 268 215, 268 315 Z" fill="#1d1d1d" stroke="#ffffff" stroke-width="2" />
+                                <polygon points="180,174 168,196 180,285 192,196" fill="#0a0a0a" stroke="#ffffff" stroke-width="1.5" />
+                                <rect x="105" y="256" width="150" height="44" fill="#ffffff" stroke="#000000" stroke-width="2" />
+                                <text x="180" y="274" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#000000">CASE #2603015018</text>
+                                <text x="180" y="291" font-family="monospace" font-size="11" font-weight="bold" text-anchor="middle" fill="#000000">BILLY O' TEA // 1B-TI</text>
+                            </svg>
+
+                            <!-- Feed 2: CAM 02 [FIELD] -->
+                            <svg id="svg-cam2" viewBox="0 0 360 360" class="w-full h-full hidden">
+                                <rect width="360" height="360" fill="#0e0e0e" />
+                                <rect x="22" y="28" width="110" height="82" fill="#1a1a1a" stroke="#a1a1aa" stroke-width="1.5" />
+                                <text x="77" y="52" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">BASECAMP TI 26</text>
+                                <text x="77" y="68" font-family="monospace" font-size="8" text-anchor="middle" fill="#d4d4d8">ESPRESSO &amp; C++</text>
+                                <text x="77" y="84" font-family="monospace" font-size="8" font-weight="bold" text-anchor="middle" fill="#ffffff">ZENITHISEIS '26</text>
+                                <circle cx="215" cy="142" r="34" fill="#27272a" stroke="#ffffff" stroke-width="2" />
+                                <path d="M181 132 Q215 92 249 132 Q242 104 215 98 Q188 104 181 132 Z" fill="#e4e4e7" />
+                                <path d="M150 310 C150 210, 280 210, 280 310 Z" fill="#18181b" stroke="#ffffff" stroke-width="2" />
+                                <rect x="40" y="242" width="105" height="62" fill="#141414" stroke="#71717a" stroke-width="1.5" />
+                                <text x="92" y="268" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">538 SKINS MLBB</text>
+                                <text x="92" y="284" font-family="monospace" font-size="8" text-anchor="middle" fill="#a1a1aa">EVOS ROARRR</text>
+                            </svg>
+
+                            <!-- Feed 3: SKETCH // 00° -->
+                            <svg id="svg-sketch" viewBox="0 0 360 360" class="w-full h-full hidden">
+                                <rect width="360" height="360" fill="#121212" />
+                                <line x1="180" y1="20" x2="180" y2="340" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4" />
+                                <line x1="20" y1="140" x2="340" y2="140" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4" />
+                                <ellipse cx="180" cy="138" rx="44" ry="52" fill="none" stroke="#ffffff" stroke-width="2" />
+                                <path d="M136 122 L180 76 L224 122" fill="none" stroke="#ffffff" stroke-width="2" />
+                                <circle cx="163" cy="135" r="3" fill="#ffffff" />
+                                <circle cx="197" cy="135" r="3" fill="#ffffff" />
+                                <line x1="180" y1="132" x2="176" y2="152" stroke="#d4d4d8" stroke-width="1.5" />
+                                <line x1="168" y1="165" x2="192" y2="165" stroke="#ffffff" stroke-width="2" />
+                                <path d="M100 315 L136 225 L224 225 L260 315" fill="none" stroke="#ffffff" stroke-width="2" />
+                                <text x="180" y="335" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#d4d4d8">FORENSIC SKETCH // 00° FRONTAL</text>
+                            </svg>
+                        </div>
+
+                        <!-- Status Stamp Overlay (Slam Animation) -->
+                        <div id="statusStamp" onclick="cycleStamp()" title="Klik untuk ganti status stempel" class="stamp-animate cursor-pointer absolute bottom-4 left-4 z-20 border-2 border-white bg-black/90 text-white px-3 py-1 font-display font-extrabold text-sm sm:text-base tracking-widest uppercase select-none shadow-lg">
+                            MOST WANTED
+                        </div>
+                    </div>
+
+                    <!-- Stamper & Camera Overlay Controls -->
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+                        <button type="button" onclick="cycleStamp()" class="px-3 py-1.5 border border-zinc-700 hover:border-white bg-[#0a0a0a] font-bold rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-stamp"></i>
+                            <span>STAMP STATUS</span>
+                        </button>
+                        <button type="button" onclick="toggleTacticalGrid()" id="gridToggleBtn" class="px-3 py-1.5 border border-zinc-700 hover:border-white bg-[#0a0a0a] font-bold rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-border-all"></i>
+                            <span>GRID: OFF</span>
+                        </button>
+                        <button type="button" onclick="triggerCameraFlash()" class="px-3 py-1.5 border border-zinc-700 hover:border-white bg-[#0a0a0a] font-bold rounded-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-camera"></i>
+                            <span>FLASH</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hold-to-Scan Biometric Scanner & Monochrome Filter Selector -->
+                <div class="border border-zinc-800 bg-[#141414] p-4 rounded-sm space-y-4 print-box">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+                        <h2 class="font-display text-sm font-bold tracking-wider uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-fingerprint"></i>
+                            <span>BIOMETRIC HOLD SCANNER</span>
+                        </h2>
+                        <span id="bioStatusBadge" class="text-[10px] px-2 py-0.5 border border-zinc-600 text-zinc-300 uppercase">
+                            STANDBY
+                        </span>
+                    </div>
+
+                    <!-- Hold-to-Scan Pad + Progress Slider -->
+                    <div class="relative border border-zinc-700 bg-[#0a0a0a] p-3 rounded-sm overflow-hidden select-none">
+                        <div id="bioLaserBeam" class="hidden scanning-beam z-10"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 relative z-20">
+                            <button type="button"
+                                    id="holdScanBtn"
+                                    onmousedown="startHoldScan()"
+                                    onmouseup="stopHoldScan()"
+                                    onmouseleave="stopHoldScan()"
+                                    ontouchstart="event.preventDefault(); startHoldScan()"
+                                    ontouchend="stopHoldScan()"
+                                    ontouchcancel="stopHoldScan()"
+                                    class="px-4 py-2.5 text-xs font-extrabold border-2 border-white bg-white text-black hover:bg-zinc-200 active:scale-95 rounded-sm transition flex items-center justify-center gap-2 shrink-0 cursor-pointer">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <span>HOLD TO SCAN</span>
+                            </button>
+
+                            <div class="flex-grow space-y-1">
+                                <div class="flex justify-between text-[10px] text-zinc-400 font-bold">
+                                    <span id="bioReadoutText">HOLD PAD OR DRAG SLIDER TO VERIFY</span>
+                                    <span id="bioPercentText">0%</span>
+                                </div>
+                                <input type="range"
+                                       id="bioSlider"
+                                       min="0"
+                                       max="100"
+                                       value="0"
+                                       oninput="onBioSliderInput(this.value)"
+                                       class="w-full mono-slider">
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="w-full h-1.5 bg-zinc-800 mt-3 overflow-hidden rounded-xs">
+                            <div id="bioProgressBar" class="h-full bg-white transition-all duration-75" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Monochrome Filter Switcher -->
+                    <div class="space-y-1.5 no-print">
+                        <div class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">
+                            OPTICAL FILTER MODE
+                        </div>
+                        <div class="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
+                            <button type="button" onclick="setOpticalFilter('raw')" id="flt-raw" class="flt-btn py-1.5 border border-white bg-white text-black rounded-sm transition cursor-pointer">RAW</button>
+                            <button type="button" onclick="setOpticalFilter('contrast')" id="flt-contrast" class="flt-btn py-1.5 border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">CONTRAST</button>
+                            <button type="button" onclick="setOpticalFilter('xray')" id="flt-xray" class="flt-btn py-1.5 border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">X-RAY</button>
+                            <button type="button" onclick="setOpticalFilter('cctv')" id="flt-cctv" class="flt-btn py-1.5 border border-zinc-700 bg-[#0a0a0a] text-zinc-300 hover:border-white rounded-sm transition cursor-pointer">CCTV</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. RIGHT COLUMN (7 Cols): Classified Dossier, Evidence Locker & Lockdown Dispatch -->
+            <section class="lg:col-span-7 flex flex-col gap-5">
+
+                <!-- Classified Dossier & Suspect Profile -->
+                <div class="border border-zinc-800 bg-[#141414] p-5 rounded-sm space-y-4 print-box">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                        <h2 class="font-display text-lg font-bold tracking-wider uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-file-shield"></i>
+                            <span>CLASSIFIED DOSSIER // SUSPECT PROFILE</span>
+                        </h2>
+                        <span class="text-[10px] text-zinc-400">
+                            CLICK ANY <span class="bg-white text-black px-1 font-bold">WHITE BAR</span> TO DECLASSIFY
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">LEGAL NAME &amp; NIM</div>
+                            <div class="font-bold text-white">Alif Farandhiya Naufal Abyan</div>
+                            <div class="text-zinc-400 mt-0.5">NIM: <span class="text-white font-bold">2603015018</span></div>
+                        </div>
+
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">SYNDICATE &amp; COHORT</div>
+                            <div class="font-bold text-white">FTII UHAMKA • Teknik Informatika '26</div>
+                            <div class="text-zinc-400 mt-0.5">Class 1B (<span class="text-white">1b.kodokoding</span>) • <span class="text-white">ZENITHISEIS</span></div>
+                        </div>
+
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">OPERATIONAL CREED</div>
+                            <div class="font-bold text-white italic">"Trial, Error, Conquer"</div>
+                            <div class="text-zinc-400 mt-0.5">Battle Cry: <span class="text-white font-bold">EVOS ROARRR</span></div>
+                        </div>
+
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">KNOWN SAFEHAVEN &amp; FACTION</div>
+                            <div class="font-bold text-white">Basecamp TI 26</div>
+                            <div class="text-zinc-400 mt-0.5">Esports Affiliation: <span class="text-white font-bold">EVOS Esports</span></div>
+                        </div>
+
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">ENCRYPTED HANDLE // COMMS</div>
+                            <span onclick="toggleSingleRedaction(this)" class="redacted-bar font-bold">@billy.otea // DISCORD-UNIT-1B</span>
+                        </div>
+
+                        <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm">
+                            <div class="text-[10px] text-zinc-400 uppercase mb-1">THREAT ASSESSMENT</div>
+                            <span onclick="toggleSingleRedaction(this)" class="redacted-bar font-bold">LEVEL-04: HIGH LOGIC &amp; MLBB ARSENAL (538 SKINS)</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-[#0a0a0a] border border-zinc-800 rounded-sm text-xs leading-relaxed text-zinc-300">
+                        <span class="text-white font-bold uppercase">[FIELD BRIEFING]:</span>
+                        Subject operates across academic terminals at <strong class="text-white">FTII UHAMKA</strong> and gathering nodes at <strong class="text-white">Basecamp TI 26</strong>. Known for rapid iterative debugging under the creed <span class="underline text-white">"Trial, Error, Conquer"</span> and rallying squad morale with <span class="font-bold text-white">"EVOS ROARRR"</span>.
+                        <span onclick="toggleSingleRedaction(this)" class="redacted-bar ml-1">Secondary stash confirmed inside Class 1B repository.</span>
+                    </div>
+
+                    <!-- Digital Footprint & Socials (Working Links + Basecamp Copy + Signature Quote) -->
+                    <div class="p-3.5 bg-[#0a0a0a] border border-zinc-800 rounded-sm space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between border-b border-zinc-800 pb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-300">
+                                <i class="fa-solid fa-satellite-dish mr-1 text-white"></i> DIGITAL FOOTPRINT &amp; SOCIALS
+                            </span>
+                            <span class="text-[10px] text-zinc-400">VERIFIED CHANNELS</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Instagram Link -->
+                            <div class="flex items-center justify-between gap-2 p-2.5 bg-[#141414] border border-zinc-800 rounded-sm">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-zinc-400 font-bold uppercase">INSTAGRAM</div>
+                                    <div class="font-bold text-white truncate">@alifarandhiya</div>
+                                </div>
+                                <a href="https://www.instagram.com/alifarandhiya?fqnt=aWZnOGd5aHZ0ZzRn" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-[10px] font-bold bg-white text-black hover:bg-zinc-200 rounded-sm transition shrink-0">
+                                    BUKA IG ↗
+                                </a>
+                            </div>
+
+                            <!-- Discord Server Link -->
+                            <div class="flex items-center justify-between gap-2 p-2.5 bg-[#141414] border border-zinc-800 rounded-sm">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-zinc-400 font-bold uppercase">DISCORD SERVER</div>
+                                    <div class="font-bold text-white truncate">discord.gg/ksPVzCDx</div>
+                                </div>
+                                <a href="https://discord.gg/ksPVzCDx" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-[10px] font-bold bg-white text-black hover:bg-zinc-200 rounded-sm transition shrink-0">
+                                    JOIN ↗
+                                </a>
+                            </div>
+
+                            <!-- Basecamp TI 26 Spot + Copy Location -->
+                            <div class="flex items-center justify-between gap-2 p-2.5 bg-[#141414] border border-zinc-800 rounded-sm">
+                                <div class="min-w-0">
+                                    <div class="text-[10px] text-zinc-400 font-bold uppercase">SPOT NONGS FAVORIT</div>
+                                    <div class="font-bold text-white underline truncate">Basecamp TI 26</div>
+                                </div>
+                                <button type="button" onclick="copyBasecampLocation()" class="px-2.5 py-1.5 text-[10px] font-bold border border-white bg-[#0a0a0a] text-white hover:bg-white hover:text-black rounded-sm transition shrink-0 cursor-pointer">
+                                    <i class="fa-solid fa-location-dot mr-0.5"></i> COPY LOKASI
+                                </button>
+                            </div>
+
+                            <!-- Pesan Singkat / Signature Quote -->
+                            <div class="p-2.5 bg-[#141414] border border-zinc-800 rounded-sm flex flex-col justify-center">
+                                <div class="text-[10px] text-zinc-400 font-bold uppercase">PESAN SINGKAT TERSANGKA</div>
+                                <div class="font-bold text-white italic mt-0.5">“Evos tim terbaik”</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Evidence Locker -->
+                <div class="border border-zinc-800 bg-[#141414] p-5 rounded-sm space-y-3 print-box">
+                    <div class="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                        <h2 class="font-display text-lg font-bold tracking-wider uppercase flex items-center gap-2">
+                            <i class="fa-solid fa-box-archive"></i>
+                            <span>EVIDENCE LOCKER // FORENSIC EXHIBITS</span>
+                        </h2>
+                        <span class="text-[10px] text-zinc-400 uppercase">CLICK EXHIBIT TO INSPECT</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- Exhibit 01 -->
+                        <button type="button" onclick="openEvidenceModal('ex-01')" class="text-left p-3.5 bg-[#0a0a0a] border border-zinc-800 hover:border-white rounded-sm transition group cursor-pointer flex flex-col justify-between gap-2">
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] text-zinc-400 mb-1">
+                                    <span class="font-bold text-white">EX-01 // CODE</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square group-hover:text-white transition"></i>
+                                </div>
+                                <div class="font-bold text-xs text-white uppercase">C++ Trial Engine</div>
+                                <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2">Iterative compiler log from Class 1B (1b.kodokoding).</p>
+                            </div>
+                            <span class="text-[10px] underline text-zinc-300">INSPECT ARTIFACT</span>
+                        </button>
+
+                        <!-- Exhibit 02 -->
+                        <button type="button" onclick="openEvidenceModal('ex-02')" class="text-left p-3.5 bg-[#0a0a0a] border border-zinc-800 hover:border-white rounded-sm transition group cursor-pointer flex flex-col justify-between gap-2">
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] text-zinc-400 mb-1">
+                                    <span class="font-bold text-white">EX-02 // ARMORY</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square group-hover:text-white transition"></i>
+                                </div>
+                                <div class="font-bold text-xs text-white uppercase">538 MLBB Skins Vault</div>
+                                <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2">Digital inventory &amp; EVOS Roar battle chant log.</p>
+                            </div>
+                            <span class="text-[10px] underline text-zinc-300">INSPECT ARTIFACT</span>
+                        </button>
+
+                        <!-- Exhibit 03 -->
+                        <button type="button" onclick="openEvidenceModal('ex-03')" class="text-left p-3.5 bg-[#0a0a0a] border border-zinc-800 hover:border-white rounded-sm transition group cursor-pointer flex flex-col justify-between gap-2">
+                            <div>
+                                <div class="flex items-center justify-between text-[10px] text-zinc-400 mb-1">
+                                    <span class="font-bold text-white">EX-03 // LOCUS</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square group-hover:text-white transition"></i>
+                                </div>
+                                <div class="font-bold text-xs text-white uppercase">Basecamp TI 26 Map</div>
+                                <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2">Surveillance coordinate &amp; alias cross-match report.</p>
+                            </div>
+                            <span class="text-[10px] underline text-zinc-300">INSPECT ARTIFACT</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lockdown & APB Dispatch Trigger -->
+                <div class="border border-zinc-800 bg-[#141414] p-4 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                    <div>
+                        <div class="text-[10px] text-zinc-400 uppercase tracking-widest font-bold">TACTICAL RESPONSE DISPATCH</div>
+                        <div class="text-xs text-zinc-200 mt-0.5">Trigger monochrome lockdown strobe &amp; broadcast live APB alert.</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="triggerApbBroadcast()" class="px-3.5 py-2 text-xs font-bold border border-white bg-[#0a0a0a] text-white hover:bg-white hover:text-black rounded-sm transition cursor-pointer">
+                            <i class="fa-solid fa-tower-broadcast mr-1"></i> BROADCAST APB
+                        </button>
+                        <button type="button" onclick="triggerLockdown()" id="lockdownBtn" class="px-4 py-2 text-xs font-extrabold border-2 border-white bg-white text-black hover:bg-zinc-200 active:scale-95 rounded-sm transition cursor-pointer">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> LOCKDOWN
+                        </button>
+                    </div>
+                </div>
+                <div class="tombol">
+                    <a href="../../Biodata.html" class="kembali">Target Tertangkap, Segera Kembali</a>
+                </div>
+                <style>
+                    .tombol{
+                        display: flex;
+                        justify-content: auto;
+                        text-align: center;
+                    }
+                    .kembali{
+                        display: inline-block;
+                        text-decoration: none;
+                        text-align: center;
+                        border: 2px solid white;
+                        width: 50%;
+                        height: 50%;
+                        padding: auto;
+                        margin: 15px;
+                    }
+                    .kembali:hover{
+                        background-color: white;
+                        color: black;
+                    }
+                </style>
+            </section>
+        </main>
+
+        <!-- 6. Clean Footer -->
+        <footer class="max-w-7xl w-full mx-auto border-t border-zinc-800 pt-4 mt-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-zinc-400">
+            <div>
+                ARCHIVE REF: <strong class="text-white">CASE #2603015018</strong> // ALIF FARANDHIYA NAUFAL ABYAN // FTII UHAMKA (1B)
+            </div>
+            <div class="uppercase tracking-wider">
+                SATIRICAL STUDENT DOSSIER • MONOCHROME TERMINAL v2.6
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // --- State Aplikasi ---
+        let soundEnabled = true;
+        let crtEnabled = true;
+        let camZoomed = false;
+        let tacticalGridOn = false;
+        let currentCamFeed = 'cam1';
+        let currentOpticalFilter = 'raw';
+        let stampIndex = 0;
+        let bioProgress = 0;
+        let holdInterval = null;
+        let audioCtx = null;
+
+        const stampOptions = [
+            "MOST WANTED",
+            "WANTED // 1B",
+            "LOCKDOWN",
+            "CLASSIFIED"
+        ];
+
+        const cameraMeta = {
+            cam1: {
+                badge: "CAM 01 // MIRROR",
+                rec: "REC // CAM-01-MIRROR.RAW",
+                sector: "SECTOR: MIRROR SURVEILLANCE — 1B.KODOKODING",
+                svgId: "svg-cam1"
+            },
+            cam2: {
+                badge: "CAM 02 // FIELD",
+                rec: "REC // CAM-02-BASECAMP.MP4",
+                sector: "SECTOR: BASECAMP TI 26 — ZENITHISEIS '26",
+                svgId: "svg-cam2"
+            },
+            sketch: {
+                badge: "SKETCH // 00°",
+                rec: "FORENSIC // COMPOSITE-00DEG.VEC",
+                sector: "SECTOR: FRONTAL FACIAL & POSTURE MATRIX",
+                svgId: "svg-sketch"
+            }
+        };
+
+        const evidenceDatabase = {
+            "ex-01": {
+                code: "EX-01 // CODE",
+                title: "C++ TRIAL ENGINE — CLASS 1B LOG",
+                desc: "Snippet terminal hasil eksperimen berulang milik Alif Farandhiya Naufal Abyan (2603015018) di lingkungan 1b.kodokoding.",
+                artifact: `[BUILD #2603015018] g++ -std=c++20 main.cpp -o conquer
+> Trial 01: Segmentation fault (core dumped)
+> Error patch: Bounds check verified
+> Conquer: Exit code 0 // "Trial, Error, Conquer"`
+            },
+            "ex-02": {
+                code: "EX-02 // ARMORY",
+                title: "538 MLBB SKINS VAULT & WAR CRY",
+                desc: "Inventaris kosmetik digital terdeteksi pada akun yang terhubung dengan alias Farandh1one & Billy O' Tea.",
+                artifact: `INVENTORY AUDIT: 538 SKINS VERIFIED
+ALIAS MATCH  : Billy O' Tea / BillyZesyazeoviennazabrizkie / Farandh1one
+AUDIO TRIGGER: "EVOS ROARRR"`
+            },
+            "ex-03": {
+                code: "EX-03 // LOCUS",
+                title: "BASECAMP TI 26 & SYNDICATE NODE",
+                desc: "Titik kumpul utama mahasiswa Teknik Informatika '26 (ZENITHISEIS) & FTII UHAMKA.",
+                artifact: `NODE ID    : BASECAMP-TI-26
+AFFILIATION: FTII UHAMKA // TEKNIK INFORMATIKA '26 // ZENITHISEIS
+STATUS     : ACTIVE SURVEILLANCE`
+            }
+        };
+
+        // --- Jam WIB Real-time ---
+        function updateLiveClock() {
+            try {
+                const now = new Date();
+                const wibTime = new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).format(now);
+                const el = document.getElementById('liveClock');
+                if (el) el.textContent = `${wibTime} WIB`;
+            } catch (err) {
+                const el = document.getElementById('liveClock');
+                if (el) el.textContent = "WIB LIVE";
+            }
+        }
+
+        // --- Web Audio Synthesizer (SFX & EVOS ROARRRRRRR!!!) ---
+        function getAudioContext() {
+            if (!soundEnabled) return null;
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return null;
+                if (!audioCtx) {
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function playTone(freq = 440, duration = 0.1, type = 'square', gainVal = 0.05) {
+            const ctx = getAudioContext();
+            if (!ctx) return;
+            try {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (err) {
+                // Abaikan jika audio diblokir browser
+            }
+        }
+
+        function triggerEvosRoar() {
+            const body = document.getElementById('mainBody');
+            const eq = document.getElementById('roarEqualizer');
+            const btn = document.getElementById('evosRoarBtn');
+
+            if (body) {
+                body.classList.remove('roar-shake');
+                void body.offsetWidth;
+                body.classList.add('roar-shake');
+            }
+            if (eq) {
+                eq.classList.add('eq-active');
+                setTimeout(() => eq.classList.remove('eq-active'), 850);
+            }
+            if (btn) {
+                btn.classList.add('ring-2', 'ring-white');
+                setTimeout(() => btn.classList.remove('ring-2', 'ring-white'), 500);
+            }
+
+            // Suara roar sintetis berlapis (sawtooth growl + sub drop)
+            const ctx = getAudioContext();
+            if (ctx) {
+                try {
+                    const now = ctx.currentTime;
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const filter = ctx.createBiquadFilter();
+                    const gain = ctx.createGain();
+
+                    osc1.type = 'sawtooth';
+                    osc2.type = 'square';
+                    osc1.frequency.setValueAtTime(155, now);
+                    osc1.frequency.exponentialRampToValueAtTime(58, now + 0.65);
+
+                    osc2.frequency.setValueAtTime(98, now);
+                    osc2.frequency.exponentialRampToValueAtTime(42, now + 0.65);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(900, now);
+                    filter.frequency.exponentialRampToValueAtTime(180, now + 0.65);
+
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+
+                    osc1.connect(filter);
+                    osc2.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + 0.72);
+                    osc2.stop(now + 0.72);
+                } catch (err) {
+                    // Abaikan error audio
+                }
+            }
+
+            showApbBanner("WAR CRY DETECTED: EVOS ROARRRRRRR!!! — SUBJECT ALIF FARANDHIYA RALLYING DIVISION 1B.");
+            showToast("EVOS ROARRRRRRR!!! — BATTLE CRY DISPATCHED");
+        }
+
+        // --- Toast Notification Stack ---
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            toast.className = 'bg-[#0a0a0a] text-white border border-white px-3.5 py-2.5 text-xs font-bold shadow-xl rounded-sm pointer-events-auto transition-all duration-200';
+            toast.innerHTML = `<div class="flex items-center gap-2"><span class="w-2 h-2 bg-white inline-block shrink-0"></span><span>${message}</span></div>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 220);
+            }, 3000);
+        }
+
+        // --- APB Banner & Lockdown Controls ---
+        function showApbBanner(text) {
+            const banner = document.getElementById('apbBanner');
+            const bannerText = document.getElementById('apbBannerText');
+            if (bannerText && text) bannerText.textContent = text;
+            if (banner) banner.classList.remove('hidden');
+        }
+
+        function dismissApbBanner() {
+            const banner = document.getElementById('apbBanner');
+            if (banner) banner.classList.add('hidden');
+            playTone(320, 0.08, 'triangle', 0.04);
+        }
+
+        function triggerApbBroadcast() {
+            playTone(660, 0.12, 'square', 0.05);
+            setTimeout(() => playTone(880, 0.14, 'square', 0.05), 130);
+            showApbBanner("APB DISPATCH: ALL UNITS MONITOR BASECAMP TI 26 & CLASS 1B FOR CASE #2603015018.");
+            showToast("LIVE APB BROADCAST TRANSMITTED");
+        }
+
+        function triggerLockdown() {
+            const body = document.getElementById('mainBody');
+            playTone(220, 0.25, 'sawtooth', 0.08);
+            if (body) {
+                body.classList.remove('lockdown-active');
+                void body.offsetWidth;
+                body.classList.add('lockdown-active');
+            }
+            setStampByLabel("LOCKDOWN");
+            showApbBanner("LOCKDOWN PROTOCOL ACTIVE: CASE #2603015018 SEALED ACROSS FTII UHAMKA TERMINALS.");
+            showToast("MONOCHROME LOCKDOWN TRIGGERED");
+        }
+
+        // --- Global Toggles ---
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const label = document.getElementById('soundLabel');
+            const icon = document.getElementById('soundIcon');
+            if (label) label.textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
+            if (icon) {
+                icon.className = soundEnabled ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
+            }
+            if (soundEnabled) playTone(520, 0.08, 'sine', 0.05);
+            showToast(soundEnabled ? "SOUND EFFECTS ENABLED" : "SOUND EFFECTS MUTED");
+        }
+
+        function toggleCRT() {
+            crtEnabled = !crtEnabled;
+            const crt = document.getElementById('crtOverlay');
+            if (crt) {
+                crt.style.display = crtEnabled ? 'block' : 'none';
+            }
+            playTone(480, 0.07, 'square', 0.04);
+            showToast(crtEnabled ? "CRT SCANLINES: ON" : "CRT SCANLINES: OFF");
+        }
+
+        function toggleSingleRedaction(el) {
+            if (!el) return;
+            el.classList.toggle('declassified');
+            playTone(720, 0.06, 'sine', 0.04);
+        }
+
+        function toggleDeclassifyAll() {
+            const bars = document.querySelectorAll('.redacted-bar');
+            const textEl = document.getElementById('declassifyText');
+            const iconEl = document.getElementById('declassifyIcon');
+            if (!bars.length) return;
+
+            const allRevealed = Array.from(bars).every(b => b.classList.contains('declassified'));
+            bars.forEach(b => {
+                if (allRevealed) {
+                    b.classList.remove('declassified');
+                } else {
+                    b.classList.add('declassified');
+                }
+            });
+
+            if (allRevealed) {
+                if (textEl) textEl.textContent = "DECLASSIFY ALL";
+                if (iconEl) iconEl.className = "fa-solid fa-unlock-keyhole";
+                showToast("ALL CLASSIFIED FIELDS RE-REDACTED");
+            } else {
+                if (textEl) textEl.textContent = "REDACT ALL";
+                if (iconEl) iconEl.className = "fa-solid fa-lock";
+                showToast("ALL CLASSIFIED FIELDS DECLASSIFIED");
+            }
+            playTone(600, 0.1, 'triangle', 0.05);
+        }
+
+        function copyDossierSummary() {
+            const summary = `CRIMINAL DATABASE // CASE #2603015018
+Subject: Alif Farandhiya Naufal Abyan
+Aliases: Billy O' Tea, BillyZesyazeoviennazabrizkie, Farandh1one
+Affiliation: FTII UHAMKA • Teknik Informatika '26 (ZENITHISEIS) • Class 1B (1b.kodokoding)
+Creed: "Trial, Error, Conquer"
+Battle Cry: EVOS ROARRR
+Quote: "Evos tim terbaik"
+Instagram: https://www.instagram.com/alifarandhiya?fqnt=aWZnOGd5aHZ0ZzRn
+Discord: https://discord.gg/ksPVzCDx
+Safehaven: Basecamp TI 26`;
+
+            const area = document.createElement('textarea');
+            area.value = summary;
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            try {
+                document.execCommand('copy');
+                playTone(780, 0.08, 'sine', 0.05);
+                showToast("CASE #2603015018 INTEL COPIED TO CLIPBOARD");
+            } catch (err) {
+                showToast("FAILED TO COPY INTEL");
+            }
+            document.body.removeChild(area);
+        }
+
+        function copyBasecampLocation() {
+            const locText = "Basecamp TI 26 — Spot Nongs Favorit Alif Farandhiya (Case #2603015018)";
+            const area = document.createElement('textarea');
+            area.value = locText;
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.focus();
+            area.select();
+            try {
+                document.execCommand('copy');
+                playTone(740, 0.08, 'sine', 0.05);
+                showToast('KOORDINAT "Basecamp TI 26" DISALIN');
+            } catch (err) {
+                showToast("GAGAL MENYALIN LOKASI");
+            }
+            document.body.removeChild(area);
+        }
+
+        function printPoster() {
+            playTone(540, 0.08, 'sine', 0.04);
+            showToast("PREPARING WARRANT PRINT VIEW...");
+            setTimeout(() => window.print(), 200);
+        }
+
+        // --- Camera, Zoom, Grid, Flash & Stamper Controls ---
+        function switchCameraFeed(feedKey) {
+            const meta = cameraMeta[feedKey];
+            if (!meta) return;
+            currentCamFeed = feedKey;
+
+            Object.values(cameraMeta).forEach(item => {
+                const svg = document.getElementById(item.svgId);
+                if (svg) svg.classList.add('hidden');
+            });
+            const activeSvg = document.getElementById(meta.svgId);
+            if (activeSvg) activeSvg.classList.remove('hidden');
+
+            document.querySelectorAll('.cam-feed-btn').forEach(btn => {
+                btn.classList.remove('border-white', 'bg-white', 'text-black');
+                btn.classList.add('border-zinc-700', 'bg-[#0a0a0a]', 'text-zinc-300');
+            });
+            const activeBtn = document.getElementById(`cam-btn-${feedKey}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-zinc-700', 'bg-[#0a0a0a]', 'text-zinc-300');
+                activeBtn.classList.add('border-white', 'bg-white', 'text-black');
+            }
+
+            const badge = document.getElementById('camFeedBadge');
+            const rec = document.getElementById('recCamLabel');
+            const sector = document.getElementById('camSectorTag');
+            if (badge) badge.textContent = meta.badge;
+            if (rec) rec.textContent = meta.rec;
+            if (sector) sector.textContent = meta.sector;
+
+            playTone(460, 0.06, 'square', 0.04);
+        }
+
+        function toggleCamZoom() {
+            camZoomed = !camZoomed;
+            const wrapper = document.getElementById('mugshotVisualWrapper');
+            const btn = document.getElementById('camZoomBtn');
+            if (wrapper) {
+                wrapper.classList.toggle('cam-zoomed', camZoomed);
+            }
+            if (btn) {
+                btn.innerHTML = camZoomed
+                    ? '<i class="fa-solid fa-magnifying-glass-minus mr-0.5"></i> RESET 1.0X'
+                    : '<i class="fa-solid fa-magnifying-glass-plus mr-0.5"></i> ZOOM 1.4X';
+            }
+            playTone(camZoomed ? 620 : 420, 0.07, 'sine', 0.04);
+        }
+
+        function toggleTacticalGrid() {
+            tacticalGridOn = !tacticalGridOn;
+            const grid = document.getElementById('mugshotTacticalGrid');
+            const btn = document.getElementById('gridToggleBtn');
+            if (grid) grid.classList.toggle('hidden', !tacticalGridOn);
+            if (btn) {
+                btn.innerHTML = `<i class="fa-solid fa-border-all"></i><span>GRID: ${tacticalGridOn ? 'ON' : 'OFF'}</span>`;
+            }
+            playTone(500, 0.06, 'sine', 0.04);
+        }
+
+        function triggerCameraFlash() {
+            const flash = document.getElementById('cameraFlashLayer');
+            if (flash) {
+                flash.classList.remove('flash-trigger');
+                void flash.offsetWidth;
+                flash.classList.add('flash-trigger');
+            }
+            playTone(920, 0.09, 'sawtooth', 0.05);
+            showToast("SURVEILLANCE SNAP CAPTURED // CASE #2603015018");
+        }
+
+        function setStampByLabel(label) {
+            const idx = stampOptions.indexOf(label);
+            if (idx !== -1) stampIndex = idx;
+            const stampEl = document.getElementById('statusStamp');
+            if (!stampEl) return;
+            stampEl.textContent = label;
+            stampEl.classList.remove('stamp-animate');
+            void stampEl.offsetWidth;
+            stampEl.classList.add('stamp-animate');
+        }
+
+        function cycleStamp() {
+            stampIndex = (stampIndex + 1) % stampOptions.length;
+            const nextLabel = stampOptions[stampIndex];
+            setStampByLabel(nextLabel);
+            playTone(360 + stampIndex * 90, 0.1, 'triangle', 0.05);
+            showToast(`STAMP UPDATED: ${nextLabel}`);
+        }
+
+        // --- Biometric Hold-to-Scan & Filter Controls ---
+        function applyBioProgress(val) {
+            const clamped = Math.max(0, Math.min(100, Number(val) || 0));
+            bioProgress = clamped;
+
+            const bar = document.getElementById('bioProgressBar');
+            const slider = document.getElementById('bioSlider');
+            const pctText = document.getElementById('bioPercentText');
+            const readout = document.getElementById('bioReadoutText');
+            const badge = document.getElementById('bioStatusBadge');
+
+            if (bar) bar.style.width = `${clamped}%`;
+            if (slider && Number(slider.value) !== clamped) slider.value = clamped;
+            if (pctText) pctText.textContent = `${clamped}%`;
+
+            if (clamped >= 100) {
+                if (readout) readout.textContent = "MATCH CONFIRMED: ALIF FARANDHIYA (2603015018)";
+                if (badge) {
+                    badge.textContent = "VERIFIED";
+                    badge.className = "text-[10px] px-2 py-0.5 bg-white text-black font-bold uppercase";
+                }
+            } else if (clamped > 0) {
+                if (readout) readout.textContent = "SCANNING BIOMETRIC SIGNATURE...";
+                if (badge) {
+                    badge.textContent = "SCANNING";
+                    badge.className = "text-[10px] px-2 py-0.5 border border-white text-white uppercase";
+                }
+            } else {
+                if (readout) readout.textContent = "HOLD PAD OR DRAG SLIDER TO VERIFY";
+                if (badge) {
+                    badge.textContent = "STANDBY";
+                    badge.className = "text-[10px] px-2 py-0.5 border border-zinc-600 text-zinc-300 uppercase";
+                }
+            }
+        }
+
+        function startHoldScan() {
+            const laser = document.getElementById('bioLaserBeam');
+            if (laser) laser.classList.remove('hidden');
+            if (bioProgress >= 100) applyBioProgress(0);
+
+            clearInterval(holdInterval);
+            holdInterval = setInterval(() => {
+                const nextVal = Math.min(100, bioProgress + 4);
+                applyBioProgress(nextVal);
+                if (nextVal % 12 === 0) playTone(550 + nextVal * 3, 0.04, 'sine', 0.03);
+                if (nextVal >= 100) {
+                    stopHoldScan();
+                    playTone(880, 0.16, 'triangle', 0.06);
+                    showToast("BIOMETRIC VERIFIED: CASE #2603015018");
+                }
+            }, 45);
+        }
+
+        function stopHoldScan() {
+            clearInterval(holdInterval);
+            holdInterval = null;
+            const laser = document.getElementById('bioLaserBeam');
+            if (laser) laser.classList.add('hidden');
+        }
+
+        function onBioSliderInput(val) {
+            stopHoldScan();
+            applyBioProgress(val);
+            if (Number(val) === 100) {
+                playTone(880, 0.15, 'triangle', 0.06);
+                showToast("BIOMETRIC VERIFIED VIA SLIDER: 2603015018");
+            }
+        }
+
+        function setOpticalFilter(mode) {
+            currentOpticalFilter = mode;
+            const wrapper = document.getElementById('mugshotVisualWrapper');
+            const cctvOverlay = document.getElementById('cctvLocalOverlay');
+
+            if (wrapper) {
+                wrapper.classList.remove('filter-raw', 'filter-contrast', 'filter-xray', 'filter-cctv');
+                wrapper.classList.add(`filter-${mode}`);
+            }
+            if (cctvOverlay) {
+                cctvOverlay.classList.toggle('hidden', mode !== 'cctv');
+            }
+
+            document.querySelectorAll('.flt-btn').forEach(btn => {
+                btn.classList.remove('border-white', 'bg-white', 'text-black');
+                btn.classList.add('border-zinc-700', 'bg-[#0a0a0a]', 'text-zinc-300');
+            });
+            const activeBtn = document.getElementById(`flt-${mode}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-zinc-700', 'bg-[#0a0a0a]', 'text-zinc-300');
+                activeBtn.classList.add('border-white', 'bg-white', 'text-black');
+            }
+            playTone(430, 0.06, 'square', 0.035);
+        }
+
+        // --- Evidence Locker Modal ---
+        function openEvidenceModal(exId) {
+            const item = evidenceDatabase[exId];
+            const modal = document.getElementById('evidenceModal');
+            if (!item || !modal) return;
+
+            document.getElementById('modalCode').textContent = item.code;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+            document.getElementById('modalArtifactBox').textContent = item.artifact;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playTone(640, 0.07, 'sine', 0.04);
+        }
+
+        function closeEvidenceModal() {
+            const modal = document.getElementById('evidenceModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Inisialisasi ---
+        window.addEventListener('DOMContentLoaded', () => {
+            updateLiveClock();
+            setInterval(updateLiveClock, 1000);
+            setStampByLabel(stampOptions[0]);
+        });
+    </script>
+</body>
+</html>
+```

@@ -1,0 +1,335 @@
+
+const students = [
+
+  {
+    name: "Gilang Arya Saputra",
+    nim: "2603015002",
+    photo: "Data_Kelas/profil-gilang-1b-informatika/Gilang.jpg",
+    link: "Data_Kelas/profil-gilang-1b-informatika/index.html"
+  },
+  {
+    name: "Farel Fadillah",
+    nim: "2603015008",
+    photo: "Data_Kelas/biodata-farel/assets/farel.jpg",
+    link: "Data_Kelas/biodata-farel/index.html"
+  },
+  {
+    name: "Rafi Putra Riandy",
+    nim: "2603015012",
+    photo: "Data_Kelas/biodata-rafi/foto.jpg",
+    link: "Data_Kelas/biodata-rafi/index.html"
+  },
+  {
+    name: "Fiqih Danawangsa",
+    nim: "2603015014",
+    photo: "Data_Kelas/biodata_fiqih_danawangsa/assets/img/foto-profil.png",
+    link: "Data_Kelas/biodata_fiqih_danawangsa/index.html"
+  },
+  {
+    name: "Fahri Wijayana",
+    nim: "2603015016",
+    photo: "Data_Kelas/poster_buronan_project/12730.jpg",
+    link: "Data_Kelas/poster_buronan_project/index.html"
+  },
+  {
+    name: "Alif Farandhiya Naufal Abyan",
+    nim: "2603015018",
+    photo: "Data_Kelas/AlifFarandhione/image1alif.jpeg",
+    link: "Data_Kelas/AlifFarandhione/AlifFarandh1one.html"
+  },
+  {
+    name: "Muhammad Dzikran El Shirazy",
+    nim: "2603015020",
+    photo: "images/Dzikran.jpg",
+    link: "Data_Kelas/biodata-dzikran/index.html"
+  },
+  {
+    name: "Ibnu Haidar Jiyad",
+    nim: "2603015026",
+    photo: "Data_Kelas/Biodata_Ibnu/Ibnu.jpg",
+    link: "Data_Kelas/Biodata_Ibnu/profil.html?id=7"
+  },
+  {
+    name: "Muhammad Rafi Saputra",
+    nim: "2603015030",
+    photo: "Data_Kelas/biodata_rafi_saputra/assets/foto-profil.jpg",
+    link: "Data_Kelas/biodata_rafi_saputra/index.html"
+  },
+  {
+    name: "Sulthan Fathir Affandi",
+    nim: "2603015036",
+    photo: "images/Sulthan.jpg",
+    link: "Data_Kelas/biodata-sulthan/index.html"
+  },
+  {
+    name: "Ahnaf Habibi",
+    nim: "2603015038",
+    photo: "Data_Kelas/biodata-ahnaf/assets/foto.png",
+    link: "Data_Kelas/biodata-ahnaf/index.html"
+  },
+  {
+    name: "Muhammad Hadi",
+    nim: "2603015040",
+    photo: "Data_Kelas/biodata_Hadi/profil.jpeg",
+    link: "Data_Kelas/biodata_Hadi/index.html"
+  },
+  {
+    name: "Ragil Prasetyo",
+    nim: "2603015042",
+    photo: "Data_Kelas/biodata-ragil/img/foto-profil.jpeg",
+    link: "Data_Kelas/biodata-ragil/index.html"
+  },
+  {
+    name: "Yusuf Yudhistira",
+    nim: "2603015044",
+    photo: "Data_Kelas/Biodata_Yudhis/foto.jpg",
+    link: "Data_Kelas/Biodata_Yudhis/Yudhis.html"
+  },
+  {
+    name: "Nafisha Desty Arafah Pasaribu",
+    nim: "2603015048",
+    photo: "images/Nafisha.jpg",
+    link: "Data_Kelas/biodata-nafisha/index.html"
+  },
+  {
+    name: "Haikal Al Farizy",
+    nim: "2603015052",
+    photo: "images/Haikal.jpg",
+    link: "Data_Kelas/biodata-haikal/index.html"
+  },
+  {
+    name: "Duta Eka Maulana",
+    nim: "2603015054",
+    photo: "images/Duta.jpg",
+    link: "Data_Kelas/biodata-duta/index.html"
+  },
+  {
+    name: "Panca Restu Surahman",
+    nim: "2603015056",
+    photo: "images/Panca.jpg",
+    link: "Data_Kelas/biodata-panca/index.html"
+  },
+  {
+    name: "Ibrahim Gathan Ramadhan",
+    nim: "2603015058",
+    photo: "images/Gathan.jpeg",
+    link: "profil.html?id=10"
+  },
+  {
+    name: "Nadia Salsabilla Arsa Putri",
+    nim: "2603015060",
+    photo: "images/Nadia.jpg",
+    link: "Data_Kelas/biodata-nadia/index.html"
+  },
+  {
+    name: "Yofan Pratama Debi",
+    nim: "2603015062",
+    photo: "Data_Kelas/Website Biodata Yofan/YofanImage.jpeg",
+    link: "Data_Kelas/Website Biodata Yofan/Yofan.html"
+  },
+  {
+    name: "Radit Mulya Saputra",
+    nim: "2603015066",
+    photo: "images/foto-radit.jpg",
+    link: "https://raditt-gamma.vercel.app/"
+  },
+  {
+    name: "Muhammad Alfa Reza",
+    nim: "2603015068",
+    photo: "Data_Kelas/Biodata_/WhatsApp Image 2026-12-03 at 12.33.16.jpeg",
+    link: "Data_Kelas/Biodata_/eja.html"
+  },
+  {
+    name: "Kifarayyan Aryabisena",
+    nim: "2603015070",
+    photo: "images/Kifarayyan.jpg",
+    link: "Data_Kelas/biodata-kifarayyan/index.html"
+  },
+  {
+    name: "Mahatir Abdurrahman Saleh",
+    nim: "2603015072",
+    photo: "Data_Kelas/Biodata_Mahatir/Mahatir.jpeg",
+    link: "Data_Kelas/Biodata_Mahatir/Mah.html"
+  },
+  {
+    name: "Ahmad Waatsiq Addaulah",
+    nim: "2603015074",
+    photo: "Data_Kelas/Biodata_Watsiq/foto-profil.jpg",
+    link: "Data_Kelas/Biodata_Watsiq/Watsiq.html"
+  },
+  {
+    name: "Muhammad Enggal Zidni",
+    nim: "2603015076",
+    photo: "images/Enggal.jpg",
+    link: "Data_Kelas/biodata-enggal/index.html"
+  },
+  {
+    name: "Alifa Nabila Meyzahra",
+    nim: "2603015078",
+    photo: "images/Alifa.jpg",
+    link: "Data_Kelas/biodata-alifa/index.html"
+  },
+  {
+    name: "Fasha Anugrah Pratama",
+    nim: "2603015080",
+    photo: "Data_Kelas/biodata-fasha-final/foto-fasha.jpg",
+    link: "Data_Kelas/biodata-fasha-final/Biodata-Fasha index.html"
+  },
+  {
+    name: "Fardhan Firmansyah",
+    nim: "2603015084",
+    photo: "images/Fardhan.jpg",
+    link: "profil.html?id=2"
+  },
+  {
+    name: "Salwa Nurul Triyani",
+    nim: "2603015086",
+    photo: "images/Salwa.jpg",
+    link: "Data_Kelas/biodata-salwa/index.html"
+  },
+  {
+    name: "Muhammad Al-Aqso Panglia",
+    nim: "2603015088",
+    photo: "Data_Kelas/Biodata Aqso/foto.jpg",
+    link: "Data_Kelas/Biodata Aqso/Biodata.html"
+  },
+  {
+    name: "Syahril Ardiansyah",
+    nim: "2603015090",
+    photo: "Data_Kelas/biodata_syahril_1b/assets/foto.jpg",
+    link: "Data_Kelas/biodata_syahril_1b/index.html"
+  },
+  {
+    name: "Pahwilul Ustadi",
+    nim: "2603015092",
+    photo: "images/Ustadi.jpg",
+    link: "profil.html?id=3"
+  },
+  {
+    name: "Hanan Samudra Riyadi",
+    nim: "2603015094",
+    photo: "images/Hanan.jpg",
+    link: "https://biodata-uhamka1b.vercel.app/"
+  }
+];
+
+
+// Mengambil elemen HTML
+const studentGrid = document.getElementById("studentGrid");
+const searchInput = document.getElementById("searchInput");
+const emptyState = document.getElementById("emptyState");
+const totalStudents = document.getElementById("totalStudents");
+
+// Membuat inisial nama
+function getInitials(name) {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map(word => word.charAt(0))
+    .join("")
+    .toUpperCase();
+}
+
+// Membuat satu kartu mahasiswa
+function createStudentCard(student) {
+  const card = document.createElement("article");
+  card.className = "student-card";
+
+  const link = document.createElement("a");
+  link.className = "student-link";
+  link.href = student.link || "#students";
+
+  const photoWrap = document.createElement("div");
+  photoWrap.className = "student-photo-wrap";
+
+  const initials = document.createElement("span");
+  initials.className = "photo-fallback";
+  initials.textContent = getInitials(student.name);
+
+  if (student.photo) {
+    const image = document.createElement("img");
+    image.className = "student-photo";
+    image.src = student.photo;
+    image.alt = "Foto " + student.name;
+    image.loading = "lazy";
+
+    image.addEventListener("error", function () {
+      image.style.display = "none";
+      initials.style.display = "grid";
+    });
+
+    photoWrap.appendChild(image);
+    initials.style.display = "none";
+  } else {
+    initials.style.display = "grid";
+  }
+
+  const arrow = document.createElement("span");
+  arrow.className = "card-arrow";
+  arrow.textContent = "↗";
+
+  photoWrap.appendChild(initials);
+  photoWrap.appendChild(arrow);
+
+  const info = document.createElement("div");
+  info.className = "student-info";
+
+  const tag = document.createElement("span");
+  tag.className = "student-tag";
+  tag.textContent = "INFORMATIKA STUDENT";
+
+  const name = document.createElement("h3");
+  name.textContent = student.name;
+
+  const nim = document.createElement("p");
+  nim.textContent = student.nim;
+
+  const status = document.createElement("span");
+  status.className = "open-profile";
+  status.textContent = student.link
+    ? "Lihat biodata →"
+    : "Biodata segera ditambahkan";
+
+  info.appendChild(tag);
+  info.appendChild(name);
+  info.appendChild(nim);
+  info.appendChild(status);
+
+  link.appendChild(photoWrap);
+  link.appendChild(info);
+  card.appendChild(link);
+
+  return card;
+}
+
+// Menampilkan daftar mahasiswa
+function displayStudents(data) {
+  studentGrid.innerHTML = "";
+
+  data.forEach(student => {
+    const card = createStudentCard(student);
+    studentGrid.appendChild(card);
+  });
+
+  emptyState.hidden = data.length !== 0;
+}
+
+// Menampilkan seluruh mahasiswa saat halaman dibuka
+displayStudents(students);
+
+// Menampilkan jumlah mahasiswa
+totalStudents.textContent = students.length;
+
+// Fitur pencarian nama dan NIM
+searchInput.addEventListener("input", function () {
+  const keyword = this.value.trim().toLowerCase();
+
+  const filteredStudents = students.filter(student => {
+    return (
+      student.name.toLowerCase().includes(keyword) ||
+      student.nim.includes(keyword)
+    );
+  });
+
+  displayStudents(filteredStudents);
+});

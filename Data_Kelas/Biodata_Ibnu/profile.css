@@ -1,0 +1,123 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    background:linear-gradient(to top left,#E9D5FF,#C7D2FE,#BAE6FD);
+}
+header{
+    background-color:#1e3a8a;
+    padding: 20px;
+    color: white;
+    text-align: center;
+}
+ul{
+    list-style: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+li{
+    width: 300px;
+    min-height: 300px;
+    padding: 15px;
+    border: 2px black solid;
+    text-align: center;
+    margin: 12px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 8px black;
+    background-color: white;
+    background: linear-gradient(to top left, #0284C7,#A5F3FC,#F8FAFC);
+}
+.detail-biodata{
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    width: 300px;
+    border-color: 12px;
+    box-shadow: 2px 2px 8px black;
+    text-align: left;
+    border-radius: 12px;
+}
+.detail-biodata p{
+    margin: 12px 0;
+}
+#pdf{
+    display: inline-block;
+    background-color: navy;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 12px;
+    margin: 15px;
+    transition: 0.3s;
+}
+#pdf:hover{
+    background-color: #1053b9;
+    transform: scale(1.05) translateY(-5px);
+    transition: 0.3s;
+}
+img{
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+a{
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 20px;
+    background-color: navy;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+.tombol-kembali{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: navy;
+    color: white;
+    margin: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s; 
+}
+.tombol-kembali:hover{
+    background-color: #1053b9;
+    transform: scale(1.05) translateY(-5px);
+    transition: 0.3s;
+}
+footer{
+    background-color:#1e3a8a;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+.popup-foto{
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+
+    justify-content:center ;
+    align-items: center;
+}
+.popup-foto img{
+    width: 80vw;
+    height: 80vh;
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+}
+#tutup-popup{
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}

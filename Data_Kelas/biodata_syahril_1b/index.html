@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDISI KELAS 1B // SYAHRIL ARDIANSYAH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bar">
+    <span>[ WEB ZINE // KELAS 1B INFORMATIKA ]</span>
+    <div class="btn-group">
+        <button class="btn" onclick="document.getElementById('fileIn').click()">GANTI FOTO</button>
+        <button class="btn" onclick="copyBio()">SALIN BIODATA</button>
+        <button class="btn" onclick="window.print()">CETAK / PDF</button>
+    </div>
+</div>
+
+<main class="sheet">
+    <div class="meta">
+        <span>EDISI KELAS 1B // INFORMATIKA</span>
+        <span class="copy-tag" onclick="salin('2603015090', 'NIM 2603015090 disalin!')" title="Klik untuk salin NIM">NO. 2603015090</span>
+        <span>JAKARTA 2007</span>
+    </div>
+
+    <div class="tag">SPOTLIGHT ANAK KELAS 1B</div>
+    <h1>SYAHRIL<br>ARDIANSYAH</h1>
+    <p class="lead">Anak Teknik Informatika yang hidup di antara baris kode, playlist musik nonstop, seporsi ayam gepuk, dan teriakan dukungan buat RRQ.</p>
+
+    <div class="grid">
+        <div class="portrait">
+            <div class="p-head">
+                <span>PORTRAIT // 01B</span>
+                <button class="btn-mini" id="bwBtn" onclick="toggleBW(event)">B&W ON</button>
+            </div>
+            <div class="frame" id="frame" onclick="document.getElementById('fileIn').click()" title="Klik untuk ganti foto">
+                <img src="assets/foto.jpg" alt="Syahril Ardiansyah">
+            </div>
+            <input type="file" id="fileIn" accept="image/*" hidden onchange="loadFoto(event)">
+            <div class="p-foot">
+                <span>JKT / 12.10.07</span>
+                <span class="link-btn" onclick="document.getElementById('fileIn').click()">GANTI</span>
+            </div>
+        </div>
+
+        <div class="bio">
+            <p>Lahir di Jakarta pada 12 Oktober 2007, Syahril bukan tipe mahasiswa kaku yang cuma berkutat di depan layar. Buatnya, <strong>ngoding dan nongkrong</strong> adalah dua hal yang saling melengkapi: logika diasah di kelas 1B Teknik Informatika, sementara ide segar justru sering muncul pas lagi santai bareng tongkrongan ditemani musik.</p>
+            <div class="specs">
+                <div class="row" onclick="salin('Syahril | 2603015090', 'Nama & NIM disalin!')">
+                    <span><b>PANGGILAN:</b> Syahril</span>
+                    <span><b>NIM:</b> 2603015090</span>
+                </div>
+                <div class="row" onclick="salin('Kelas 1B Teknik Informatika', 'Kelas disalin!')">
+                    <span><b>BASIS:</b> Kelas 1B Teknik Informatika</span>
+                </div>
+                <div class="row" onclick="salin('Jakarta, 12 Oktober 2007', 'TTL disalin!')">
+                    <span><b>ORIGIN:</b> Jakarta, 12 Oktober 2007</span>
+                </div>
+                <div class="row" onclick="salin('Laki-laki | Islam', 'Identitas disalin!')">
+                    <span><b>IDENTITAS:</b> Laki-laki</span>
+                    <span><b>KEYAKINAN:</b> Islam</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sec-head">
+        <span>THE STARTER PACK // HAL-HAL WAJIB</span>
+        <span class="hint">[KLIK BARIS]</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width:32%">KATEGORI</th>
+                <th>PILIHAN UTAMA</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="click" onclick="toggleVibe()">
+                <td><b>ZONA NYAMAN</b></td>
+                <td class="val">
+                    <span>Dengerin musik &amp; nongkrong santai tanpa buru-buru</span>
+                    <span class="pill" id="vibePill">▶ VIBE</span>
+                </td>
+            </tr>
+            <tr class="click" onclick="gantiCabe()">
+                <td><b>BAHAN BAKAR UTAMA</b></td>
+                <td class="val">
+                    <span>Ayam gepuk — pedasnya pas buat balikin mood abis ngoding</span>
+                    <span class="pill" id="cabePill">CABE: 10</span>
+                </td>
+            </tr>
+            <tr class="click" onclick="klikRRQ()">
+                <td><b>TIM KEBANGGAAN</b></td>
+                <td class="val">
+                    <span>RRQ (Rex Regum Qeon) — viva RRQ garis keras</span>
+                    <span class="pill" id="rrqPill">VIVA RRQ!</span>
+                </td>
+            </tr>
+            <tr class="click" onclick="gantiStatus()">
+                <td><b>STATUS &amp; PERAN</b></td>
+                <td class="val">
+                    <span id="statTxt">Mahasiswa Teknik Informatika 1B</span>
+                    <span class="pill" id="statPill">ONLINE</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="quote" onclick="gantiQuote()" title="Klik untuk ganti quote">
+        <p class="q-text" id="qTxt">"Error di terminal bisa di-debug pelan-pelan, tapi urusan nongkrong sama ayam gepuk nggak boleh di-skip."</p>
+        <div class="q-sub">
+            <span>CATATAN PINGGIR SYAHRIL ARDIANSYAH (1B INFORMATIKA)</span>
+            <span>[KLIK GANTI ↻]</span>
+        </div>
+    </div>
+
+    <footer>
+        <span>PROFIL KELAS 1B TEKNIK INFORMATIKA — SYAHRIL ARDIANSYAH</span>
+        <span>PAGE 01 / 01</span>
+    </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

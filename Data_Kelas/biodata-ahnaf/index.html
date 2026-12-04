@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Diri — Ahnaf Habibi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="navbar">
+            <div class="brand">Profil Mahasiswa</div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-btn active">Biodata</a>
+                <a href="minat.html" class="nav-btn">Minat & Cita-cita</a>
+                <a href="kartu.html" class="nav-btn">Kartu Identitas</a>
+            </nav>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="profile-grid">
+                <aside class="photo-section">
+                    <div class="photo-frame">
+                        <img src="assets/foto.png" alt="Foto Profil Ahnaf Habibi">
+                    </div>
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        <span>Mahasiswa Aktif</span>
+                    </div>
+                </aside>
+
+                <section class="info-section">
+                    <div class="info-header">
+                        <div class="subtitle">Curriculum Vitae / Biodata</div>
+                        <h1 class="name-title">Ahnaf Habibi</h1>
+                        <p class="role-tag">1B Teknik Informatika</p>
+                    </div>
+
+                    <div class="data-list">
+                        <div class="data-item">
+                            <span class="data-label">Nama Lengkap</span>
+                            <span class="data-value">Ahnaf Habibi</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">NIM</span>
+                            <span class="data-value">2603015038</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Kelas</span>
+                            <span class="data-value">1B Teknik Informatika</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Tempat, Tanggal Lahir</span>
+                            <span class="data-value">Bekasi, 10 Februari 2008</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">No. HP / WhatsApp</span>
+                            <span class="data-value">085935265355</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Hobi</span>
+                            <span class="data-value">Bermain gitar</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">Cita-cita</span>
+                            <span class="data-value">Rockstar</span>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <a href="minat.html" class="btn btn-primary">Halaman Berikutnya &rarr;</a>
+                        <button onclick="copyBiodata()" class="btn btn-secondary" id="copyBtn">Salin Biodata</button>
+                        <button onclick="window.print()" class="btn btn-secondary">Cetak PDF</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <span>NIM: 2603015038</span>
+            <span>Teknik Informatika • 2026</span>
+        </footer>
+    </div>
+
+    <script>
+        function copyBiodata() {
+            const text = `BIODATA DIRI
+Nama: Ahnaf Habibi
+NIM: 2603015038
+Kelas: 1B Teknik Informatika
+TTL: Bekasi, 10 Februari 2008
+No. HP / WA: 085935265355
+Hobi: Bermain gitar
+Cita-cita: Rockstar`;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.textContent = 'Tersalin!';
+                setTimeout(() => btn.textContent = 'Salin Biodata', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

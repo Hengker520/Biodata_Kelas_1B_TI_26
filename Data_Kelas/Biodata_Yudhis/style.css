@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #173b67;
+    --blue: #2c5d91;
+    --background: #edf2f8;
+    --text: #263445;
+    --muted: #718096;
+}
+
+body {
+    min-height: 100vh;
+    padding: 32px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, #e5edf7, #f7f9fc);
+}
+
+.container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(23, 59, 103, 0.12);
+}
+
+.header {
+    padding: 26px 20px;
+    text-align: center;
+    color: white;
+    background: var(--navy);
+    border-radius: 14px;
+}
+
+.eyebrow {
+    margin-bottom: 9px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.header h1 {
+    font-size: clamp(23px, 5vw, 30px);
+}
+
+.subtitle {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #dce8f5;
+}
+
+.profile {
+    padding: 28px 0 24px;
+    text-align: center;
+}
+
+.profile-photo {
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 16px;
+    object-fit: cover;
+    object-position: center 35%;
+    border: 5px solid #e5edf7;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(23, 59, 103, 0.16);
+}
+
+.profile h2 {
+    color: var(--navy);
+    font-size: 24px;
+}
+
+.class-label {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.biodata {
+    border-top: 1px solid #e7edf4;
+}
+
+.data-row {
+    display: grid;
+    grid-template-columns: minmax(145px, 0.9fr) 1.3fr;
+    gap: 16px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #e7edf4;
+}
+
+.data-row span {
+    color: var(--blue);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.data-row strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.motto {
+    margin-top: 25px;
+    padding: 22px;
+    text-align: center;
+    background: var(--background);
+    border-left: 5px solid var(--navy);
+    border-radius: 10px;
+}
+
+.motto-title {
+    margin-bottom: 10px;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.motto blockquote {
+    color: #34465b;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+footer {
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .container {
+        padding: 18px;
+        border-radius: 15px;
+    }
+
+    .profile-photo {
+        width: 145px;
+        height: 145px;
+    }
+
+    .data-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 13px 6px;
+    }
+
+    .motto {
+        padding: 18px 14px;
+    }
+}
+
+
+/* Tombol interaktif dari JavaScript */
+.greeting {
+    margin-top: 12px;
+    color: var(--blue);
+    font-size: 13px;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 22px;
+}
+
+.actions button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.actions button:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+}
+
+body.dark-mode {
+    --background: #172334;
+    --text: #e8eef6;
+    --muted: #aab8c9;
+    background: #101927;
+}
+
+body.dark-mode .container {
+    background: #1d2b3d;
+}
+
+body.dark-mode .data-row {
+    border-bottom-color: #34465b;
+}
+
+body.dark-mode .data-row strong,
+body.dark-mode .motto blockquote {
+    color: #e8eef6;
+}
+
+body.dark-mode .motto {
+    background: #26384e;
+}
+
+body.dark-mode .greeting {
+    color: #b9d5f5;
+}

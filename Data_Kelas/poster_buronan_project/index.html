@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WANTED - Fahri Wijayana | Buronan Kampus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700;900&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #f4ebd8;
+      --paper-dark: #e6d5b8;
+      --ink-black: #1e1812;
+      --ink-brown: #3b2b1d;
+      --stamp-red: #a31d1d;
+      --accent-gold: #8c6239;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #241f1c;
+      background-image: radial-gradient(#38302b 1px, transparent 1px);
+      background-size: 20px 20px;
+      font-family: 'Courier Prime', monospace;
+      color: var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px 60px;
+      min-height: 100vh;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 24px;
+      max-width: 780px;
+      width: 100%;
+    }
+
+    .btn {
+      background: #36291e;
+      color: #f4ebd8;
+      border: 2px solid #8c6239;
+      padding: 10px 16px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #140f0b;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background: #4e3b2b;
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #140f0b;
+    }
+
+    .btn-danger {
+      background: #7c1818;
+      border-color: #c24b4b;
+    }
+
+    .btn-danger:hover {
+      background: #991e1e;
+    }
+
+    .poster-wrapper {
+      position: relative;
+      max-width: 760px;
+      width: 100%;
+      background: var(--paper-bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(139, 101, 61, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(120, 82, 45, 0.16) 0%, transparent 50%),
+        linear-gradient(to bottom, rgba(255,255,255,0.25), rgba(180,150,110,0.2));
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      border: 1px solid #c9b595;
+    }
+
+    .poster-border {
+      border: 5px solid var(--ink-black);
+      padding: 4px;
+      position: relative;
+    }
+
+    .poster-inner {
+      border: 2px solid var(--ink-black);
+      padding: 24px 28px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .agency-header {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--ink-black);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .wanted-title-box {
+      text-align: center;
+      margin: 6px 0 14px;
+    }
+
+    .wanted-main {
+      font-family: 'Rye', 'Playfair Display', serif;
+      font-size: clamp(3.2rem, 8vw, 5.2rem);
+      line-height: 1;
+      letter-spacing: 6px;
+      color: var(--ink-black);
+      text-shadow: 2px 2px 0px rgba(140, 98, 57, 0.25);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease;
+    }
+
+    .wanted-main:hover {
+      transform: scale(1.015);
+    }
+
+    .wanted-sub {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      margin-top: 6px;
+      padding: 4px 12px;
+      background: var(--ink-black);
+      color: var(--paper-bg);
+      display: inline-block;
+    }
+
+    .mugshot-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 18px;
+    }
+
+    .mugshot-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      border: 4px solid var(--ink-black);
+      background: #dfd0b8;
+      box-shadow: 4px 4px 0 var(--ink-black);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .mugshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: contrast(1.06) sepia(0.1);
+      transition: filter 0.2s ease, transform 0.25s ease;
+    }
+
+    .mugshot-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .mugshot-hint {
+      background: rgba(30, 24, 18, 0.88);
+      color: #f4ebd8;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 5px 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .case-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(30, 24, 18, 0.08);
+      border-top: 2px solid var(--ink-black);
+      border-bottom: 2px solid var(--ink-black);
+      padding: 8px 12px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .case-badge {
+      cursor: pointer;
+      padding: 2px 8px;
+      border: 1px dashed var(--ink-black);
+      transition: background 0.15s;
+    }
+
+    .case-badge:hover {
+      background: var(--ink-black);
+      color: var(--paper-bg);
+    }
+
+    .section-heading {
+      background: var(--ink-black);
+      color: var(--paper-bg);
+      font-family: 'Special Elite', monospace;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      padding: 6px 12px;
+      margin: 16px 0 10px;
+      text-transform: uppercase;
+    }
+
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+    }
+
+    .dossier-table tr {
+      border-bottom: 1px dashed rgba(30, 24, 18, 0.45);
+      transition: background-color 0.15s ease;
+    }
+
+    .dossier-table tr.clickable-row {
+      cursor: pointer;
+    }
+
+    .dossier-table tr.clickable-row:hover {
+      background-color: rgba(140, 98, 57, 0.16);
+    }
+
+    .dossier-table td {
+      padding: 9px 6px;
+      vertical-align: top;
+      font-size: 0.96rem;
+      line-height: 1.4;
+    }
+
+    .dossier-table td.label {
+      width: 38%;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .dossier-table td.sep {
+      width: 4%;
+      font-weight: 700;
+    }
+
+    .dossier-table td.val {
+      width: 58%;
+      font-weight: 700;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      border: 1.5px solid var(--ink-black);
+      padding: 2px 7px;
+      margin: 2px 4px 2px 0;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tag-pill:hover {
+      background: var(--ink-black);
+      color: var(--paper-bg);
+    }
+
+    .reward-box {
+      margin-top: 20px;
+      border: 3px double var(--ink-black);
+      background: rgba(140, 98, 57, 0.12);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .reward-box:hover {
+      background: rgba(140, 98, 57, 0.22);
+      transform: scale(1.01);
+    }
+
+    .reward-amount {
+      font-family: 'Rye', 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 4.5vw, 2.35rem);
+      color: var(--ink-black);
+      margin-bottom: 4px;
+    }
+
+    .reward-desc {
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .warning-footer {
+      margin-top: 14px;
+      background: var(--ink-black);
+      color: var(--paper-bg);
+      text-align: center;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+
+    /* Stamp Overlay */
+    .captured-stamp {
+      position: absolute;
+      top: 26%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-14deg) scale(1.3);
+      border: 6px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-family: 'Special Elite', monospace;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      font-weight: 900;
+      padding: 10px 24px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      background: rgba(244, 235, 216, 0.85);
+      box-shadow: 0 0 0 3px rgba(163, 29, 29, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 20;
+      text-align: center;
+    }
+
+    .captured-stamp.active {
+      opacity: 0.94;
+      transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #1e1812;
+      color: #f4ebd8;
+      border: 2px solid #c59b6d;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      max-width: 340px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--paper-bg);
+      border: 4px solid var(--ink-black);
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    .modal-title {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.2rem;
+      border-bottom: 2px solid var(--ink-black);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-body {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar, .mugshot-hint, .toast {
+        display: none !important;
+      }
+      .poster-wrapper {
+        box-shadow: none;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn btn-danger" id="btnStamp">🚨 CAP TERTANGKAP</button>
+    <button class="btn" id="btnUpload">📷 GANTI FOTO MUGSHOT</button>
+    <button class="btn" id="btnTrace">📡 LACAK SINYAL</button>
+    <button class="btn" id="btnCopyPhone">📋 SALIN KONTAK</button>
+    <button class="btn" id="btnPrint">🖨️ CETAK POSTER</button>
+    <a href="../../Biodata.html" class="btn">Halaman Utama</a>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+  </div>
+
+  <div class="poster-wrapper" id="posterCard">
+    <div class="poster-border">
+      <div class="poster-inner">
+
+        <div class="captured-stamp" id="capturedStamp">TERTANGKAP!</div>
+
+        <div class="agency-header">BUREAU OF INVESTIGATION &amp; CYBER CRIME</div>
+
+        <div class="wanted-title-box">
+          <div class="wanted-main" id="wantedTitle" title="Klik untuk efek sirene">WANTED</div>
+          <div class="wanted-sub">DICARI / BURONAN KAMPUS</div>
+        </div>
+
+        <div class="mugshot-section">
+          <div class="mugshot-frame" id="mugshotFrame" title="Klik untuk mengganti foto mugshot">
+            <img src="12730.jpg" alt="Mugshot Fahri Wijayana" id="mugshotImg">
+            <div class="mugshot-hint">Klik foto untuk unggah foto asli / ganti mugshot</div>
+          </div>
+        </div>
+
+        <div class="case-bar">
+          <span class="case-badge" id="copyCaseBtn" title="Klik untuk salin nomor berkas">CASE FILE NO: 32601-035016</span>
+          <span id="liveStatusText">STATUS: BURON AKTIF</span>
+        </div>
+
+        <div class="section-heading">IDENTITAS SUBJEK / TARGET</div>
+        <table class="dossier-table">
+          <tr class="clickable-row" data-copy="FAHRI WIJAYANA" data-label="Nama Lengkap">
+            <td class="label">NAMA LENGKAP</td>
+            <td class="sep">:</td>
+            <td class="val">FAHRI WIJAYANA</td>
+          </tr>
+          <tr class="clickable-row" data-copy='"THE CODER" / KELAS 1B' data-label="Alias / Kode">
+            <td class="label">ALIAS / KODE</td>
+            <td class="sep">:</td>
+            <td class="val">"THE CODER" / KELAS 1B</td>
+          </tr>
+          <tr class="clickable-row" data-copy="2601035016" data-label="Nomor Induk (NIM)">
+            <td class="label">NOMOR INDUK (NIM)</td>
+            <td class="sep">:</td>
+            <td class="val">2601035016</td>
+          </tr>
+          <tr class="clickable-row" data-copy="LEBAK, 14 JANUARI 2008" data-label="Tempat, Tgl Lahir">
+            <td class="label">TEMPAT, TGL LAHIR</td>
+            <td class="sep">:</td>
+            <td class="val">LEBAK, 14 JANUARI 2008</td>
+          </tr>
+          <tr class="clickable-row" id="rowPhone" data-copy="0858-1967-7811" data-label="Kontak Lacak / HP">
+            <td class="label">KONTAK LACAK / HP</td>
+            <td class="sep">:</td>
+            <td class="val">0858-1967-7811 📞</td>
+          </tr>
+        </table>
+
+        <div class="section-heading">CATATAN &amp; KARAKTERISTIK</div>
+        <table class="dossier-table">
+          <tr class="clickable-row" id="rowStatus">
+            <td class="label">STATUS</td>
+            <td class="sep">:</td>
+            <td class="val" id="statusFieldVal">AKTIF BERKELIARAN (MAHASISWA)</td>
+          </tr>
+          <tr>
+            <td class="label">KEAHLIAN KHUSUS</td>
+            <td class="sep">:</td>
+            <td class="val">
+              <span class="tag-pill" data-skill="Algoritma">ALGORITMA</span>
+              <span class="tag-pill" data-skill="Java/C++">PEMROGRAMAN JAVA/C++</span>
+              <span class="tag-pill" data-skill="Futsal">FUTSAL</span>
+            </td>
+          </tr>
+          <tr class="clickable-row" id="rowCrime">
+            <td class="label">TINDAK PIDANA</td>
+            <td class="sep">:</td>
+            <td class="val">TERLALU JAGO NGODING &amp; BIKIN PUSING DOSEN</td>
+          </tr>
+        </table>
+
+        <div class="reward-box" id="rewardBox" title="Klik untuk klaim hadiah penangkapan">
+          <div class="reward-amount">REWARD: Rp 100.000.000,-</div>
+          <div class="reward-desc">BAGI SIAPA SAJA YANG BERHASIL MENEMUKAN SUBJEK DI KAMPUS</div>
+        </div>
+
+        <div class="warning-footer" id="warningFooter">
+          PERINGATAN: SUBJEK SANGAT BERBAHAYA DI LAPANGAN FUTSAL &amp; DEPAN IDE!
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Info / Klaim -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">LAPORAN INTELIJEN</div>
+      <div class="modal-body" id="modalBody">Detail informasi...</div>
+      <div class="modal-actions">
+        <button class="btn" id="modalActionBtn" style="display:none;">HUBUNGI VIA WA</button>
+        <button class="btn btn-danger" id="modalCloseBtn">TUTUP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

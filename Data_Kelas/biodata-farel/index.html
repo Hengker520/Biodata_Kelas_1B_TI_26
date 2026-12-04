@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAREL FADILLAH // CYBER DOSSIER [2603015008]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="matrix-bg"></canvas>
+  <div class="scanlines"></div>
+  <div id="toast" class="toast">NIM 2603015008 berhasil disalin ke clipboard!</div>
+
+  <main class="container">
+    <!-- LEFT PANEL: IDENTITY DOSSIER -->
+    <section class="cyber-panel">
+      <div class="panel-header">
+        <span>// DOSSIER_ID: 2603015008</span>
+        <span class="status-badge"><span class="pulse-dot"></span> ACTIVE ROAMER</span>
+      </div>
+
+      <div class="profile-top">
+        <div class="photo-box">
+          <img src="assets/farel.jpg" alt="Foto Farel Fadillah" />
+          <span class="avatar-tag">1B - TI</span>
+        </div>
+        <div>
+          <h1 class="name-title">FAREL FADILLAH</h1>
+          <div class="sub-title">&gt; Teknik Informatika // Angkatan 26</div>
+          <div class="owner-pill">★ Owner Basecamp TI 26</div>
+        </div>
+      </div>
+
+      <div class="data-list">
+        <div class="data-row">
+          <span class="data-label">NIM</span>
+          <span class="data-val copyable" onclick="copyNIM()" title="Klik buat copy NIM">2603015008 📋</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">TTL</span>
+          <span class="data-val">Bekasi, 22 September 2007</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Kelas</span>
+          <span class="data-val">1B Teknik Informatika</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">In-Game Role</span>
+          <span class="data-val accent-cyan">🛡️ ROAM (Open Map &amp; Badan)</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Hobi Utama</span>
+          <span class="data-val accent-green">🕌 Ibadah (Jalur Langit)</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Cita-Cita</span>
+          <span class="data-val">🚓 BRIMOB (Korps Brigade Mobil)</span>
+        </div>
+        <div class="data-row">
+          <span class="data-label">Markas</span>
+          <span class="data-val">Basecamp TI 26</span>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-header">
+            <span>IMAN &amp; IBADAH</span>
+            <span class="accent-green">100%</span>
+          </div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-header">
+            <span>MAP AWARENESS &amp; COVER TIM</span>
+            <span class="accent-cyan">96%</span>
+          </div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 96%;"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-header">
+            <span>FISIK &amp; MENTAL BRIMOB</span>
+            <span class="accent-green">94%</span>
+          </div>
+          <div class="stat-bar-bg"><div class="stat-bar-fill" style="width: 94%;"></div></div>
+        </div>
+      </div>
+
+      <a href="https://instagram.com/farelfdh_" target="_blank" rel="noopener noreferrer" class="ig-btn">
+        <span>[ CONNECT INSTAGRAM: @farelfdh_ ]</span>
+      </a>
+    </section>
+
+    <!-- RIGHT PANEL: INTERACTIVE HACKER TERMINAL -->
+    <section class="cyber-panel terminal-panel">
+      <div class="panel-header">
+        <span>// FARELL_OS v2.6 [ROOT ACCESS]</span>
+        <span class="muted">BEKASI_NODE</span>
+      </div>
+
+      <div class="terminal-window" id="term-output">
+        <div class="term-line term-sys">[SYSTEM] Booting Farel Fadillah Cyber Profile... OK</div>
+        <div class="term-line term-sys">[INFO] Koneksi aman terhubung ke Server Kelas 1B TI.</div>
+        <div class="term-line">Ketik <span class="term-warn">help</span> atau klik tombol perintah di bawah buat kepoin data gua:</div>
+      </div>
+
+      <div class="quick-cmds">
+        <button type="button" class="cmd-chip" onclick="runCommand('whoami')">whoami</button>
+        <button type="button" class="cmd-chip" onclick="runCommand('basecamp')">basecamp</button>
+        <button type="button" class="cmd-chip" onclick="runCommand('role')">role</button>
+        <button type="button" class="cmd-chip" onclick="runCommand('citacita')">citacita</button>
+        <button type="button" class="cmd-chip" onclick="runCommand('hobi')">hobi</button>
+        <button type="button" class="cmd-chip" onclick="runCommand('clear')">clear</button>
+      </div>
+
+      <form class="terminal-input-wrap" onsubmit="handleForm(event)">
+        <span>farel@1b-ti:~$</span>
+        <input type="text" id="term-input" placeholder="Ketik perintah (misal: help)..." autocomplete="off" />
+      </form>
+      <a href="../../Biodata.html" class="kembali">Kembali</a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

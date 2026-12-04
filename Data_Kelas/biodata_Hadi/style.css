@@ -1,0 +1,135 @@
+:root {
+  --bg-page: #f4f6f9;
+  --bg-card: #ffffff;
+  --text-main: #333333;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --border: #e5e7eb;
+}
+
+body.dark-mode {
+  --bg-page: #111827;
+  --bg-card: #1f2937;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --accent: #60a5fa;
+  --border: #374151;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  margin: 0;
+  padding: 30px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.biodata-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  padding: 24px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+  text-align: center;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.header img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+}
+
+.header h1 {
+  margin: 12px 0 4px;
+  font-size: 24px;
+}
+
+.header p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+td {
+  padding: 8px 6px;
+  vertical-align: top;
+}
+
+td.label {
+  width: 38%;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+ul {
+  margin-top: 4px;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}
+a{
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 20px;
+    background-color: navy;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+.tombol-kembali{
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: navy;
+    color: white;
+    margin: 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s; 
+}
+.tombol-kembali:hover{
+    background-color: #1053b9;
+    transform: scale(1.05) translateY(-5px);
+    transition: 0.3s;
+}

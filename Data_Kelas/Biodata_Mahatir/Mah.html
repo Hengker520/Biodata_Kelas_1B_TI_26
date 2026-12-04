@@ -1,0 +1,138 @@
+ <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata - Ciko awikwok</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: liear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        .card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 480px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            text-align: center;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 30px 20px 65px;
+            color: #ffffff;
+        }
+        .card-header h1 {
+            font-size: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #ffffff;
+            margin-top: -65px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            background-color: #f3f4f6;
+        }
+        .card-body {
+            padding: 20px 30px 30px;
+        }
+        .name-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        .badge {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 0.95rem;
+        }
+        td:first-child {
+            color: #6b7280;
+            width: 42%;
+        }
+        td:last-child {
+            color: #111827;
+            font-weight: 500;
+        }
+        .btn-kembali {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-kembali:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-header">
+            <h1>Biodata Diri</h1>
+        </div>
+        <img src="Mahatir.jpeg" alt="Foto Mahatir" class="profile-img">
+
+        <div class="card-body">
+            <div class="name-title">Mahatir </div>
+            <span class="badge">Gaming</span>
+
+            <table>
+                <tr>
+                    <td><strong>Nama Lengkap</strong></td>
+                    <td>: Mahatir Abdurrahman Saleh</td>
+                </tr>
+                <tr>
+                    <td><strong>Tempat, Tanggal Lahir</strong></td>
+                    <td>: Jakarta, 21 Februari 2007</td>
+                </tr>
+                <tr>
+                    <td><strong>Hobi</strong></td>
+                    <td>: Gaming</td>
+                </tr>
+            </table>
+
+            <a href="../../Biodata.html" class="btn-kembali">&larr; Kembali ke Daftar Nama</a>
+        </div>
+    </div>
+
+</body>
+</html>
