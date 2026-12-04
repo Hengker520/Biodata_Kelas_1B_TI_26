@@ -968,3 +968,25 @@ input {
         transform: translateY(0) scale(1);
     }
 }
+/* ANIMASI SELURUH AREA FOTO KELAS */
+.hero-visual {
+    animation: floatingHero 4s ease-in-out infinite !important;
+    transform-origin: center;
+    will-change: transform;
+}
+
+@keyframes floatingHero {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Menghentikan animasi foto saja */
+.class-image,
+.class-image img {
+    animation: none !important;
+}
