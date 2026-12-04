@@ -333,3 +333,13 @@ searchInput.addEventListener("input", function () {
 
   displayStudents(filteredStudents);
 });
+// Animasi foto muncul bergantian
+semuaKartu.forEach(function(kartu, index) {
+    kartu.style.setProperty(
+        "--photo-delay",
+        (index * 100) + "ms"
+    );
+
+    kartu.querySelector("img").style.animationDelay =
+        (index * 100) + "ms";
+});
