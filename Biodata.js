@@ -208,7 +208,7 @@ const students = [
   {
     name: "Hanan Samudra Riyadi",
     nim: "2603015094",
-    photo: "images/Hanan.jpg",
+    photo: "images/hanan.jpg",
     link: "https://biodata-uhamka1b.vercel.app/"
   }
 ];
