@@ -705,20 +705,26 @@
                     <a href="../../Biodata.html" class="kembali">Target Tertangkap, Segera Kembali</a>
                 </div>
                 <style>
-                    .tombol{
-                        display: flex;
-                        justify-content: auto;
-                        text-align: center;
-                    }
                     .kembali{
-                        display: inline-block;
-                        text-decoration: none;
-                        text-align: center;
+                        display: inline-flex;
+                        justify-content: flex-start;
+                        align-items: center;
+
+                        width: fit-content;
+                        max-width: 100%;
+
+                        padding: 12px 25px;
                         border: 2px solid white;
-                        width: 50%;
-                        height: 50%;
-                        padding: auto;
-                        margin: 15px;
+
+                        white-space: nowrap;
+                        text-align: center;
+                        box-sizing: border-box;
+                    }
+                    @media (max-width:600px){
+                        .kembali{
+                            font-size: 12px;
+                            padding: 10px 12px;
+                        }
                     }
                     .kembali:hover{
                         background-color: white;

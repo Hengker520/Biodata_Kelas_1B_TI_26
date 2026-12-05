@@ -179,7 +179,7 @@ const students = [
     name: "Fardhan Firmansyah",
     nim: "2603015084",
     photo: "Data_Kelas/Biodata_Fardhan/foto fardhan.jpg.jpeg",
-    link: "Data_Kelas/Biodata_Fardhan/index.html"
+    link: "https://portofolio-fardhanv5.vercel.app"
   },
   {
     name: "Salwa Nurul Triyani",
