@@ -94,7 +94,8 @@ const students = [
   {
     name: "Haikal Al Farizy",
     nim: "2603015052",
-    photo: "images/haikal.jpg",
+    photo: "Biodata_Kelas_1B_TI_26/images
+/haikal.jpg",
     link: "Data_Kelas/biodata-haikal/index.html"
   },
   {
