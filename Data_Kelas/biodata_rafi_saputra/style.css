@@ -647,6 +647,8 @@ body {
 .tombol{
   display: flex;
   justify-content: flex-end;
+  white-space: nowrap;
+  align-items: flex-end;
 }
 .kembali{
   display: inline-block;
@@ -656,10 +658,18 @@ body {
   margin: 15px;
   color: blue;
   background-color: white;
-  width: 40%;
-  height: 30%;
-  padding: 6px 12px;
+  width: 100%;
+  max-width: 200px;
+  height: 100%;
+  max-height: 100px;
+  padding: 12px 20px;
   border-radius: 8px;
+}
+@media(max-width:600px){
+  .kembali{
+    font-size: 12px;
+    padding: 10px 12px;
+  }
 }
 .kembali:hover{
   background-color: blue;

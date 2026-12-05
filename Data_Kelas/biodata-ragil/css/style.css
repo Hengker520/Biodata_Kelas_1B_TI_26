@@ -73,19 +73,28 @@ button:focus-visible {
   outline: 3px solid var(--mark);
   outline-offset: 3px
 }
+
+.tombol{
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
 .kembali{
+  display: inline-flex;
+  text-align: center;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
   background-color: none;
   margin: 12px, 10px;
   padding: 30px, 20px;
   color: var(--accent);
-  display: inline-block;
   border-radius: 2px;
   text-decoration: none;
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-  text-align: center;
-  height: 50%;
-  width: 20%;
+  height: 30px;
+  width: 100px;
 }
 .kembali:hover{
   background-color: var(--accent);

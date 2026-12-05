@@ -107,18 +107,32 @@
       border-radius: 999px;
     }
 
+    .tombol{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-sizing: border-box;
+      white-space: nowrap;
+    }
     .kembali{
       display: inline-block;
       text-align: center;
       background-color: #eef2ff;
       color: #4f46e5;
-      padding-bottom: 6px;
-      padding-top: 6px;
+      padding: 6px 12px;
       text-decoration: none;
       border-radius: 8px;
       outline: 3px solid #4f46e5;
-      height: 50%;
-      width: 20%;
+      height: 100%;
+      max-height: 70px;
+      width: 100%;
+      max-width: 150px;
+    }
+    @media(max-width:600px){
+      .kembali{
+        font-size: 12px;
+        padding: 6px 12px;
+      }
     }
     .kembali:hover{
       background-color: #4f46e5;
@@ -177,6 +191,6 @@
       <span class="badge">CSS</span>
       <span class="badge">UI Design</span>
     </div>
-    <a href="../../Biodata.html" class="kembali">Kembali</a>
+    <a href="../../Biodata.html#students" class="kembali">Kembali</a>
 </body>
 </html> 

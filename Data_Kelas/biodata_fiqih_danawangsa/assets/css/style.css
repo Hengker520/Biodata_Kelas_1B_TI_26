@@ -394,25 +394,33 @@
         width: 38%;
       }
     }
-.tombol{
-  display: flex;
-  justify-content: flex-start;
-}
-.kembali{
-  display: inline-block;
-  text-align: center;
+ .kembali{
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   text-decoration: none;
-  margin: 12px;
-  width: 20%;
-  height: 25%;
-  padding: 6px, 12px;
+
+  width: fit-content;
+  max-width: 100%;
   border-radius: 8px;
+
+  padding: 12px 25px;
   border: 2px solid #1a365d;
   color: #1a365d;
-}
+
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+  }
+  @media (max-width:600px){
+   .kembali{
+      font-size: 12px;
+      padding: 10px 12px;
+    }
+  }
 .kembali:hover{
   background-color: #1a365d;
   color: white;
   transform: scale(0.9);
   transition: 0.3s;
-}
+  }
