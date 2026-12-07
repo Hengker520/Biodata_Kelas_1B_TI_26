@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodata Alifa ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Latar belakang: hati & bunga melayang -->
+  <div id="bg" aria-hidden="true"></div>
+
+  <div class="topbar">
+    <button id="themeBtn" class="chip" type="button">🎨 Ganti Warna</button>
+  </div>
+
+  <main>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="photo-wrap" id="photoWrap">
+        <div class="bubble" id="bubble">Halo! 💕</div>
+        <div class="photo-frame" id="photoFrame" title="Klik aku!">
+          <img src="foto.jpeg" alt="Foto Alifa Nabila Meyzahra">
+        </div>
+        <span class="deco d1">🎀</span>
+        <span class="deco d2">🌸</span>
+        <span class="deco d3">✨</span>
+        <span class="deco d4">💖</span>
+      </div>
+
+      <div class="hero-text">
+        <p class="hi wave" data-wave>Hai, aku</p>
+        <h1 class="title wave" data-wave>Alifa Nabila Meyzahra</h1>
+        <p class="typing"><span id="typed"></span><span class="caret">|</span></p>
+        <a class="btn" href="#biodata" id="goBtn">Klik Biodataku ↓</a>
+      </div>
+    </section>
+
+    <!-- ===== TEKS BERJALAN ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✿ Informatika 1B ✿ Suka Berenang 🏊‍♀️ ✿ S1 Informatika 💻 ✿ NIM 2603015078 ✿ Girl Coder 🎀 ✿ Informatika 1B ✿ Suka Berenang 🏊‍♀️ ✿ S1 Informatika 💻 ✿ NIM 2603015078 ✿ Girl Coder 🎀</span>
+      </div>
+    </div>
+
+    <!-- ===== KARTU BIODATA ===== -->
+    <section id="biodata" class="section">
+      <h2 class="wave" data-wave>Klik Kartu untuk Buka Biodata ✨</h2>
+
+      <div class="progress" aria-live="polite">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <span id="counter">0 / 9 terbuka</span>
+      </div>
+
+      <div class="cards" id="cards"></div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="openAll">🌸 Buka Semua</button>
+        <button class="btn ghost" type="button" id="resetBtn">🔄 Tutup Lagi</button>
+        <a href="../../Biodata.html#students" class="btn ghost" type="button">Kembali</a>
+      </div>
+    </section>
+
+    <!-- ===== HASIL BIODATA ===== -->
+    <section id="hasil" class="section">
+      <h2 class="wave" data-wave>Hasil Biodataku 💌</h2>
+
+      <div class="idcard" id="idcard">
+        <div class="id-head">
+          <img src="foto.jpeg" alt="" class="id-photo">
+          <div>
+            <div class="id-name" id="idName">Biodata Mahasiswa</div>
+            <div class="id-sub">S1 Informatika · Informatika 1B ✿</div>
+          </div>
+        </div>
+        <ul class="result" id="resultList"></ul>
+        <p class="empty" id="emptyMsg">Belum ada yang dibuka… klik kartu di atas ya 💗</p>
+        <button class="btn small" type="button" id="copyBtn">📋 Salin Biodata</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,120 L0,120 Z"/>
+      <path class="w2" d="M0,80 C240,30 480,120 720,80 C960,40 1200,120 1440,80 L1440,120 L0,120 Z"/>
+    </svg>
+    <p class="wave" data-wave>Terima kasih sudah mampir 💖</p>
+    <small>Dibuat dengan cinta oleh Alifa ✿ 2026</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

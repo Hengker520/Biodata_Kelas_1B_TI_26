@@ -166,8 +166,8 @@ const students = [
   {
     name: "Alifa Nabila Meyzahra",
     nim: "2603015078",
-    photo: "images/Alifa.jpg",
-    link: "Data_Kelas/biodata-alifa/index.html"
+    photo: "Data_Kelas/biodata_alifa_referensi/foto.jpeg",
+    link: "Data_Kelas/biodata_alifa_referensi/index.html"
   },
   {
     name: "Fasha Anugrah Pratama",
