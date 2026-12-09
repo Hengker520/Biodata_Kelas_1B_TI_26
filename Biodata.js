@@ -184,7 +184,7 @@ const students = [
   {
     name: "Salwa Nurul Triyani",
     nim: "2603015086",
-    photo: "images/Salwa.jpg",
+    photo: "images/salwa.jpg",
     link: "Data_Kelas/biodata-salwa/index.html"
   },
   {
