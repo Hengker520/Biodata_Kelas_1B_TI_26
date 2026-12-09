@@ -160,7 +160,7 @@ const students = [
   {
     name: "Muhammad Enggal Zidni",
     nim: "2603015076",
-    photo: "images/Enggal.jpg",
+    photo: "images/enggal.jpg",
     link: "Data_Kelas/biodata-enggal/index.html"
   },
   {
