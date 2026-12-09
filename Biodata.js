@@ -203,7 +203,7 @@ const students = [
     name: "Pahwilul Ustadi",
     nim: "2603015092",
     photo: "Data_Kelas/Biodata_Ustadi/Ustadi.jpeg",
-    link: "Data_kelas/Biodata_Ustadi/index.html"
+    link: "Data_Kelas/Biodata_Ustadi/index.html"
   },
   {
     name: "Hanan Samudra Riyadi",
