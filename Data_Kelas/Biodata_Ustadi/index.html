@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biodata Pahwilul Ustadi</title>
+<meta name="claude:search" content="Halaman biodata pribadi satu halaman berbahasa Indonesia untuk mahasiswa Teknik Informatika, bertema kode dan laboratorium komputer dengan warna biru tua. Memuat foto diri, perkenalan singkat, nama, NIM, tempat dan tanggal lahir, alamat, universitas, program studi, hobi, riwayat pendidikan, bahasa yang sedang dipelajari (HTML dan CSS), cita-cita, motto Latin, serta kontak Instagram dan WhatsApp yang bisa disalin. Mirip kartu profil atau halaman portofolio perkenalan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: satu kolom ala kartu profil developer. Hero biru tua dengan grid halus dan simbol kode, lalu perkenalan, data diri, motto, kontak. */
+:root {
+  --bg: #EEF1F6;
+  --surface: #FFFFFF;
+  --fg: #131A2B;
+  --muted: #55607A;
+  --line: #CDD4E1;
+  --accent: #2150D0;
+  --accent-fg: #FFFFFF;
+  --hero-bg: #1A2133;
+  --hero-fg: #EDF1F9;
+  --hero-line: rgba(237, 241, 249, 0.09);
+  --hero-accent: #8FB0FF;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C101A;
+    --surface: #131A28;
+    --fg: #E8ECF5;
+    --muted: #9AA6BF;
+    --line: #232C40;
+    --accent: #8FB0FF;
+    --accent-fg: #0A1226;
+    --hero-bg: #141B2B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C101A;
+  --surface: #131A28;
+  --fg: #E8ECF5;
+  --muted: #9AA6BF;
+  --line: #232C40;
+  --accent: #8FB0FF;
+  --accent-fg: #0A1226;
+  --hero-bg: #141B2B;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2rem);
+  padding-bottom: 2.5rem;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--hero-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to left, #000 10%, transparent 85%);
+  mask-image: linear-gradient(to left, #000 10%, transparent 85%);
+}
+.hero .wrap { position: relative; z-index: 1; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+}
+.hero-text { min-width: 0; }
+.kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--hero-accent);
+}
+.glyph {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(3.75rem, 20vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--hero-accent);
+}
+h1 {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 10vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.nim {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+.chip {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--hero-accent);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--hero-accent);
+}
+.foto {
+  margin: 0;
+  width: min(100%, 280px);
+  justify-self: start;
+}
+.foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--hero-accent);
+  border-radius: 4px;
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.3);
+}
+@media (min-width: 640px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr) 280px; }
+  .foto { justify-self: end; }
+}
+
+/* Sections */
+main { padding-block: 2.25rem 1rem; display: grid; gap: 2.5rem; }
+section { min-width: 0; }
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+h2::before { content: "// "; opacity: 0.6; }
+.tentang {
+  margin: 0;
+  max-width: 65ch;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.sheet { margin: 0; border-top: 2px solid var(--fg); }
+.sheet div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 10rem) 1fr;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet dt { color: var(--muted); font-family: var(--font-mono); font-size: 0.82rem; padding-top: 0.1rem; }
+.sheet dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.sheet .num { font-variant-numeric: tabular-nums; }
+
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li {
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.motto {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.5rem 1.25rem;
+}
+.motto .latin {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.motto .arti { margin: 0.75rem 0 0; color: var(--muted); }
+
+.contacts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--fg); }
+.contacts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.contacts .info { min-width: 0; }
+.contacts .label { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.8rem; }
+.contacts .value {
+  display: block;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn:hover { filter: brightness(1.1); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+footer {
+  padding-block: 1.5rem 2rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="kicker">// biodata diri</p>
+      <p class="glyph" aria-hidden="true">&lt;/&gt;</p>
+      <h1>Pahwilul Ustadi</h1>
+      <p class="nim">NIM 2603015092</p>
+      <p class="chip">Teknik Informatika &middot; UHAMKA &middot; Angkatan 2026</p>
+    </div>
+    <figure class="foto">
+      <img src="Ustadi.jpeg" width="900" height="1200" alt="Pahwilul Ustadi berdiri bersilang tangan di Laboratorium Teknik Informatika">
+    </figure>
+  </div>
+</header>
+
+<div class="wrap">
+  <main>
+    <section aria-labelledby="h-tentang">
+      <h2 id="h-tentang">tentang saya</h2>
+      <p class="tentang">Halo, saya Pahwilul Ustadi, biasa dipanggil Ustadi. Saya berasal dari Batang Asai, Sarolangun, Jambi, dan sekarang kuliah Teknik Informatika di UHAMKA. Di luar kuliah, saya suka main sepak bola dan berpegang pada prinsip bahwa keberuntungan berpihak pada orang yang berani.</p>
+    </section>
+
+    <section aria-labelledby="h-data">
+      <h2 id="h-data">data diri</h2>
+      <dl class="sheet">
+        <div><dt>nama</dt><dd>Pahwilul Ustadi</dd></div>
+        <div><dt>nim</dt><dd class="num">2603015092</dd></div>
+        <div><dt>tempat_lahir</dt><dd>Padang Jering</dd></div>
+        <div><dt>tanggal_lahir</dt><dd class="num">11 Januari 2008</dd></div>
+        <div><dt>usia</dt><dd class="num" id="usia">18 tahun</dd></div>
+        <div><dt>alamat</dt><dd>Batang Asai, Sarolangun, Jambi</dd></div>
+        <div><dt>universitas</dt><dd>Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA)</dd></div>
+        <div><dt>program_studi</dt><dd>Teknik Informatika</dd></div>
+        <div><dt>hobi</dt><dd>Sepak bola</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-pendidikan">
+      <h2 id="h-pendidikan">pendidikan</h2>
+      <dl class="sheet">
+        <div><dt>kuliah</dt><dd>Universitas Muhammadiyah Prof. DR. HAMKA (UHAMKA), Teknik Informatika</dd></div>
+        <div><dt>angkatan</dt><dd class="num">2026</dd></div>
+        <div><dt>sekolah</dt><dd>MAS Nurul Falah</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-belajar">
+      <h2 id="h-belajar">sedang dipelajari</h2>
+      <ul class="tags">
+        <li>HTML</li>
+        <li>CSS</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-cita">
+      <h2 id="h-cita">cita-cita</h2>
+      <p class="tentang">Saya ingin menjadi orang yang ahli di bidang teknologi dan bermanfaat bagi keluarga serta masyarakat.</p>
+    </section>
+
+    <section aria-labelledby="h-motto">
+      <h2 id="h-motto">motto</h2>
+      <div class="motto">
+        <p class="latin">Fortis fortuna adiuvat</p>
+        <p class="arti">Keberuntungan berpihak pada orang yang berani.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-kontak">
+      <h2 id="h-kontak">kontak</h2>
+      <ul class="contacts">
+        <li>
+          <div class="info">
+            <span class="label">instagram</span>
+            <span class="value">@ustdei_11</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://www.instagram.com/ustdei_11" target="_blank" rel="noopener">Buka profil</a>
+          </div>
+        </li>
+        <li>
+          <div class="info">
+            <span class="label">whatsapp</span>
+            <span class="value" id="wa">082279441067</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://wa.me/6282279441067" target="_blank" rel="noopener">Kirim pesan</a>
+            <button class="btn" type="button" id="salin">Salin nomor</button>
+          </div>
+        </li>
+      </ul>
+      <div class="tombol">
+        <a href="../../Biodata.html" class="kembali">Kembali</a>
+      </div>
+      <style>
+        .tombol{
+          display: flex;
+          justify-content: end;
+          align-items: center;
+        }
+        .kembali{
+          display: inline-flex;
+          text-align: center;
+          padding: 8px 15px;
+          border: 1px solid var(--accent);
+          border-radius: 4px;
+          text-decoration: none;
+          color: var(--accent);
+          margin: 15px;
+          box-sizing: border-box;
+          width: fit-content;
+          max-width: 100%;
+        }
+        @media(max-widht:600px){
+          .kembali{
+            padding: 6px 10px;
+            font-size: 12px;
+          }
+        }
+        .kembali:hover{
+          transform: scale(0.9);
+          background-color: var(--accent);
+          color: var(--bg);
+        }
+      </style>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 Pahwilul Ustadi</footer>
+</div>
+
+<script>
+(function () {
+  // Usia dihitung dari tanggal lahir 11 Januari 2008.
+  var now = new Date();
+  var usia = now.getFullYear() - 2008;
+  if (now.getMonth() === 0 && now.getDate() < 11) usia -= 1;
+  var el = document.getElementById('usia');
+  if (el && usia > 0) el.textContent = usia + ' tahun';
+
+  var btn = document.getElementById('salin');
+  var wa = document.getElementById('wa');
+  function pilih() {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(wa);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  function kabar(teks) {
+    btn.textContent = teks;
+    setTimeout(function () { btn.textContent = 'Salin nomor'; }, 1800);
+  }
+  btn.addEventListener('click', function () {
+    var nomor = wa.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(nomor).then(
+        function () { kabar('Tersalin'); },
+        function () { pilih(); kabar('Pilih lalu salin'); }
+      );
+    } else {
+      pilih();
+      kabar('Pilih lalu salin');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
