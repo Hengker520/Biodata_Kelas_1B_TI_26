@@ -184,13 +184,8 @@ const students = [
   {
     name: "Salwa Nurul Triyani",
     nim: "2603015086",
-<<<<<<< HEAD
     photo: "Data_Kelas/Biodata_Salwa/Salwa.jpeg",
     link: "Data_Kelas/Biodata_Salwa/salwa_portofolio.html"
-=======
-    photo: "salwa.jpg",
-    link: "Data_Kelas/biodata-salwa/index.html"
->>>>>>> 6ba919e07a5dd01cad578d3780bca4c03404f68f
   },
   {
     name: "Muhammad Al-Aqso Panglia",
