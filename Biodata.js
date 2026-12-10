@@ -40,7 +40,7 @@ const students = [
   {
     name: "Muhammad Dzikran El Shirazy",
     nim: "2603015020",
-    photo: "images/Dzikran.jpg",
+    photo: "images/Dzikran.jpeg",
     link: "Data_Kelas/biodata-dzikran/index.html"
   },
   {
