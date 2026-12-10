@@ -100,8 +100,8 @@ const students = [
   {
     name: "Duta Eka Maulana",
     nim: "2603015054",
-    photo: "images/Duta.jpg",
-    link: "Data_Kelas/biodata-duta/index.html"
+    photo: "Data_Kelas/biodata_duta/duta.jpeg",
+    link: "Data_Kelas/biodata_duta/biodata (2).html"
   },
   {
     name: "Panca Restu Surahman",
