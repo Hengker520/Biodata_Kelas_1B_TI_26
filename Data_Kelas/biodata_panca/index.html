@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panca Restu Surahman – Biodata</title>
+
+  <!-- Font (butuh internet; jika gagal, otomatis pakai font cadangan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- ================= PROFIL UTAMA ================= -->
+    <header class="card hero">
+      <!-- FOTO PROFIL:
+           Simpan fotomu di folder "foto" dengan nama "profil.jpg".
+           Jika file belum ada, otomatis tampil monogram "PRS". -->
+      <div class="avatar" id="avatar">
+        <img src="foto/profil.jpg" alt="Foto Panca Restu Surahman" id="foto-profil">
+        <span class="avatar-fallback" aria-hidden="true">PRS</span>
+      </div>
+
+      <div class="hero-text">
+        <h1 class="name">Panca Restu Surahman</h1>
+        <p class="status">Mahasiswa Teknik Informatika, UHAMKA</p>
+        <p class="tagline">Belajar membangun sesuatu dari baris kode, satu masalah pada satu waktu.</p>
+        <a class="btn" href="#kontak">Hubungi saya</a>
+      </div>
+    </header>
+
+    <!-- ================= TENTANG SAYA ================= -->
+    <section class="card" id="tentang">
+      <h2>Tentang saya</h2>
+      <!-- Ganti paragraf ini dengan cerita versimu sendiri -->
+      <p>
+        Halo, saya Panca. Saya sedang menempuh kuliah Teknik Informatika di UHAMKA
+        dan tertarik pada dunia pemrograman, terutama pembuatan web. Di luar layar,
+        saya suka menyegarkan pikiran dengan bermain futsal dan billiard.
+      </p>
+    </section>
+
+    <!-- ================= DATA DIRI ================= -->
+    <section class="card" id="data-diri">
+      <h2>Data diri</h2>
+      <dl class="details">
+        <div class="row">
+          <dt>Nama lengkap</dt>
+          <dd>Panca Restu Surahman</dd>
+        </div>
+        <div class="row">
+          <dt>Tanggal lahir</dt>
+          <dd>10 Februari 2008 <small id="umur"></small></dd>
+        </div>
+        <div class="row">
+          <dt>Status</dt>
+          <dd>Mahasiswa <small>UHAMKA, Program Studi Teknik Informatika</small></dd>
+        </div>
+        <div class="row">
+          <dt>Hobi</dt>
+          <dd>Bermain futsal dan billiard</dd>
+        </div>
+        <div class="row">
+          <dt>Klub favorit</dt>
+          <dd>Real Madrid</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= KEAHLIAN ================= -->
+    <section class="card" id="keahlian">
+      <h2>Keahlian &amp; yang sedang dipelajari</h2>
+      <!-- Contoh isi. Tambah/hapus <li> sesuai kemampuanmu -->
+      <ul class="chips">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Logika pemrograman</li>
+        <li>Visual Studio Code</li>
+        <li>Git &amp; GitHub</li>
+      </ul>
+    </section>
+
+    <!-- ================= HOBI & MINAT ================= -->
+    <section class="card" id="minat">
+      <h2>Hobi &amp; minat</h2>
+      <div class="grid">
+        <article class="mini">
+          <h3>Futsal</h3>
+          <p>Olahraga cepat yang melatih kerja sama tim dan keputusan dalam hitungan detik.</p>
+        </article>
+        <article class="mini">
+          <h3>Billiard</h3>
+          <p>Permainan yang butuh ketenangan, perhitungan sudut, dan fokus penuh.</p>
+        </article>
+        <article class="mini">
+          <h3>Real Madrid</h3>
+          <p>Klub sepak bola favorit. Hala Madrid!</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PENDIDIKAN ================= -->
+    <section class="card" id="pendidikan">
+      <h2>Perjalanan pendidikan</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Universitas Muhammadiyah Prof. Dr. Hamka (UHAMKA)</h3>
+          <p>Program Studi Teknik Informatika &middot; Saat ini</p>
+        </li>
+        <li>
+          <!-- Isi dengan sekolah menengahmu -->
+          <h3>Sekolah menengah ponpes riyadhusholihin </h3>
+          <p>2026</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= KUTIPAN ================= -->
+    <section class="card quote-card" aria-label="Kutipan keinformatikan">
+      <blockquote class="quote" id="kutipan" aria-live="polite">
+        <p id="teks-kutipan"></p>
+      </blockquote>
+      <div class="quote-footer">
+        <span class="note">Kata-kata tentang logika dan koding</span>
+        <button class="btn btn-outline" id="tombol-kutipan" type="button">Kutipan lain</button>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section class="card" id="kontak">
+      <h2>Kontak</h2>
+      <!-- Ganti tanda "#" dengan link aslimu -->
+      <ul class="contacts">
+        <li><span>Email</span> <a href="mailto:pancarestu1002@gmail,com">pancarestu1002@gmail.com</a></li>
+        <li><span>Instagram</span> <a href="#">@ancarestt_</a></li>
+        <li><span>GitHub</span> <a href="#">github.com/usernamekamu</a></li>
+      </ul>
+    </section>
+    <div class="tombol">
+      <a href="../../Biodata.html#students" class="kembali">Kembali</a>
+    </div>
+
+    <footer class="footer">
+      &copy; <span id="tahun"></span> Panca Restu Surahman
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

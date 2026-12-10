@@ -107,7 +107,7 @@ const students = [
     name: "Panca Restu Surahman",
     nim: "2603015056",
     photo: "images/Panca.jpg",
-    link: "Data_Kelas/biodata-panca/index.html"
+    link: "Data_Kelas/biodata_panca/index.html"
   },
   {
     name: "Ibrahim Gathan Ramadhan",
@@ -118,8 +118,8 @@ const students = [
   {
     name: "Nadia Salsabilla Arsa Putri",
     nim: "2603015060",
-    photo: "images/Nadia.jpg",
-    link: "Data_Kelas/biodata-nadia/index.html"
+    photo: "Data_Kelas/wanted arsa/images/arsa.png",
+    link: "Data_Kelas/wanted arsa/index.html"
   },
   {
     name: "Yofan Pratama Debi",

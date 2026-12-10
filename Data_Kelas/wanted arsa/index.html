@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PERSONAL FILE OF ARSA | Edisi Spesial 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Rye&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- EFEK PEMBUKA SAAT WEBSITE DIBUKA -->
+    <div id="wantedSplash" class="wanted-splash" aria-hidden="true">
+        <div class="splash-poster">
+            <span class="splash-top">SPECIAL ARCHIVE • 2026</span>
+            <h2 class="splash-wanted">WANTED</h2>
+            <p class="splash-sub">THE PERSONAL FILE OF ARSA</p>
+        </div>
+    </div>
+
+    <div class="newspaper-wrapper">
+        <header class="masthead">
+            <div class="masthead-top">
+                <span>EDISI KHUSUS MAHASISWA INFORMATIKA</span>
+                <span>HARGA: SATU SENYUMAN & SEMANGAT</span>
+                <span>TAHUN TERBIT: 2026</span>
+            </div>
+            <h1 class="newspaper-title">THE PERSONAL FILE OF ARSA</h1>
+            <p class="masthead-sub">"ARSIP RESMI, REKAM JEJAK, DAN AMBISINYA DI DUNIA TEKNOLOGI"</p>
+        </header>
+
+        <div class="ticker-wrap">
+            <span class="ticker-badge">BREAKING NEWS</span>
+            <div class="ticker-move">
+                +++ BERITA UTAMA: NADIA SALSABILLA ARSA PUTRI (NIM: 2603015060) RESMI TERCATAT SEBAGAI MAHASISWI TEKNIK INFORMATIKA UHAMKA +++ TARGET UTAMA: MERAIH IPK 4.00, LULUS CUMLAUDE, DAN MENJADI ORANG KAYA +++ KEAHLIAN KHUSUS: MENONTON FILM, MENULIS CERITA, DAN BERBURU JAJANAN +++
+            </div>
+        </div>
+
+        <nav class="nav-bar" aria-label="Navigasi Halaman Koran">
+            <button type="button" class="nav-btn active" data-target="page-intro">1. Halaman Depan</button>
+            <button type="button" class="nav-btn" data-target="page-bio">2. Profil & Biodata</button>
+            <button type="button" class="nav-btn" data-target="page-hobbies">3. Rubrik Hobi</button>
+            <button type="button" class="nav-btn" data-target="page-dreams">4. Impian & Cita-Cita</button>
+            <button type="button" class="nav-btn music-btn" id="musicToggle" title="Putar atau Hentikan Musik Latar">🎵 Musik: OFF</button>
+        </nav>
+
+        <!-- 1. HALAMAN PEMBUKA -->
+        <section id="page-intro" class="page-section active">
+            <div class="wanted-poster">
+                <div class="wanted-header">WANTED</div>
+                <div class="wanted-sub">WANTED: THE MOST AMBITIOUS STUDENT</div>
+
+                <div class="photo-profile-box">
+                    <div class="wanted-portrait frame-archive">
+                        <img src="images/arsa.png" alt="Foto Arsa">
+                    </div>
+                </div>
+
+                <div class="typing-box">
+                    <span id="typing-text"></span><span class="cursor">&nbsp;</span>
+                </div>
+
+                <p class="wanted-desc">
+                    Dicari karena memiliki tekad baja dalam menaklukkan algoritma, mengejar kesempurnaan akademik, serta ambisi besar untuk meraih kesuksesan finansial di masa depan. Buka lembaran koran ini untuk memeriksa seluruh berkas rahasianya!
+                </p>
+
+                <button type="button" class="cta-btn"><a href="../../Biodata.html#students">⇐ BACK TO HOME</a></button>
+                
+                <button type="button" class="cta-btn" id="openNewspaperBtn">OPEN MY NEWSPAPER ⇒</button>
+            </div>
+        </section>
+
+        <!-- 2. HALAMAN BIODATA -->
+        <section id="page-bio" class="page-section">
+            <h2 class="article-headline">LAPORAN EKSKLUSIF: MENGENAL LEBIH DEKAT SOSOK ARSA</h2>
+            <p class="article-byline">Ditulis oleh Redaksi Kampus | Sumber Terverifikasi: Arsip Fakultas Teknik</p>
+
+            <div class="newspaper-columns">
+                <div class="col-left">
+                    <p class="drop-cap smooth-reveal">
+                        Di tengah hiruk-pikuk perkembangan teknologi digital yang semakin pesat, muncul satu nama yang patut menjadi sorotan di lingkungan akademik. Ia adalah <strong>Nadia Salsabilla Arsa Putri</strong>, atau yang akrab disapa <strong>Arsa</strong>. Tercatat dengan Nomor Induk Mahasiswa <strong>2603015060</strong>, ia kini tengah menempuh pendidikan tinggi pada Program Studi <strong>Teknik Informatika</strong> di <strong>Universitas Muhammadiyah Prof. Dr. Hamka (UHAMKA)</strong>.
+                    </p>
+                    <p>
+                        Sebagai mahasiswi Teknik Informatika, Arsa memadukan logika pemrograman dengan kreativitas tinggi. Di balik keseriusannya mempelajari baris demi baris kode komputer, ia dikenal sebagai pribadi yang hangat, penuh rasa ingin tahu, dan memiliki visi hidup yang jelas sejak dini.
+                    </p>
+
+                    <div class="archive-box">
+                        <h4>CATATAN REDAKSI & STATUS</h4>
+                        <p><strong>Status Akademik:</strong> Aktif Menimba Ilmu</p>
+                        <p><strong>Fokus Utama:</strong> Pengembangan Diri & Prestasi Kampus</p>
+                        <p><strong>Motto Hidup:</strong> "Kerja keras hari ini demi saldo rekening yang tenang di masa depan."</p>
+                    </div>
+                </div>
+
+                <div class="col-right">
+                    <h3 class="sub-section-title">DATA IDENTITAS RESMI</h3>
+                    <table class="bio-table">
+                        <tr>
+                            <th>Nama Lengkap</th>
+                            <td><strong>Nadia Salsabilla Arsa Putri</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Nama Panggilan</th>
+                            <td>Arsa</td>
+                        </tr>
+                        <tr>
+                            <th>NIM</th>
+                            <td>2603015060</td>
+                        </tr>
+                        <tr>
+                            <th>Program Studi</th>
+                            <td>Teknik Informatika</td>
+                        </tr>
+                        <tr>
+                            <th>Universitas</th>
+                            <td>Universitas Muhammadiyah Prof. Dr. Hamka</td>
+                        </tr>
+                        <tr>
+                            <th>Cita-Cita Utama</th>
+                            <td><span class="accent-goal">Menjadi Orang Kaya</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="page-footer-nav">
+                <button type="button" class="nav-btn" data-target="page-intro">⬅ Kembali ke Poster</button>
+                <button type="button" class="nav-btn" data-target="page-hobbies">Lanjut ke Rubrik Hobi ➔</button>
+            </div>
+        </section>
+
+        <!-- 3. HALAMAN HOBI -->
+        <section id="page-hobbies" class="page-section">
+            <h2 class="article-headline">RUBRIK GAYA HIDUP & HIBURAN</h2>
+            <p class="article-byline">Arahkan kursor atau ketuk potongan koran di bawah ini untuk membalik berita!</p>
+
+            <div class="hobbies-grid">
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="clipping-tag">KLIPING #01</span>
+                            <div class="hobby-icon">🎞️</div>
+                            <h3 class="hobby-title">Menonton Film</h3>
+                            <p>Mengisi waktu luang dengan menyelami berbagai alur cerita layar lebar.</p>
+                            <span class="flip-hint">[Sentuh / Arahkan kursor untuk detail]</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>BERITA SINEMA ARSA</h4>
+                            <p>
+                                Bagi Arsa, menonton film bukan sekadar hiburan pelepas penat setelah berkutat dengan tugas kuliah, melainkan sumber inspirasi visual, sudut pandang baru, dan cara terbaik mengapresiasi seni bercerita.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="clipping-tag">KLIPING #02</span>
+                            <div class="hobby-icon">✒️</div>
+                            <h3 class="hobby-title">Menulis Cerita</h3>
+                            <p>Merangkai kata menjadi kisah imajinatif yang penuh makna.</p>
+                            <span class="flip-hint">[Sentuh / Arahkan kursor untuk detail]</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>KOLOM SASTRA ARSA</h4>
+                            <p>
+                                Selain menulis kode program, Arsa gemar menuangkan ide, emosi, dan imajinasinya ke dalam bentuk tulisan cerita. Setiap paragraf adalah ruang kebebasan untuk menciptakan dunia versinya sendiri.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="clipping-tag">KLIPING #03</span>
+                            <div class="hobby-icon">🥐</div>
+                            <h3 class="hobby-title">Jajan</h3>
+                            <p>Eksplorasi kuliner ringan dan kudapan lezat di berbagai sudut kota.</p>
+                            <span class="flip-hint">[Sentuh / Arahkan kursor untuk detail]</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>JURNAL KULINER ARSA</h4>
+                            <p>
+                                Jajan adalah bentuk self-reward paling hakiki! Mulai dari jajanan tradisional hingga camilan kekinian, mencicipi rasa baru selalu berhasil mengembalikan mood dan energi untuk kembali produktif.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer-nav">
+                <button type="button" class="nav-btn" data-target="page-bio">⬅ Kembali ke Biodata</button>
+                <button type="button" class="nav-btn" data-target="page-dreams">Lanjut ke Impian & Cita-Cita ➔</button>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN IMPIAN & CITA-CITA -->
+        <section id="page-dreams" class="page-section">
+            <div class="dreams-container">
+                <div class="stamp-success">FUTURE SUCCESS</div>
+
+                <h2 class="article-headline dreams-headline">
+                    PROKLAMASI VISI & TARGET MASA DEPAN
+                </h2>
+                <p class="article-byline dreams-byline">
+                    Dokumen Resolusi Resmi — Nadia Salsabilla Arsa Putri
+                </p>
+
+                <div class="cita-banner">
+                    <div class="cita-label">CITA-CITA UTAMA YANG DIPERJUANGKAN</div>
+                    <div class="cita-text">“MENJADI ORANG KAYA”</div>
+                </div>
+
+                <h3 class="pillars-title">
+                    TIGA PILAR IMPIAN AKADEMIK:
+                </h3>
+
+                <ul class="dream-list">
+                    <li class="dream-item">
+                        <span class="dream-number">01.</span>
+                        <div class="dream-content">
+                            <h4>MENDAPATKAN IPK 4</h4>
+                            <p>Mencapai indeks prestasi kumulatif sempurna sebagai bukti dedikasi, ketekunan, dan penguasaan materi di bidang Teknik Informatika.</p>
+                        </div>
+                    </li>
+                    <li class="dream-item">
+                        <span class="dream-number">02.</span>
+                        <div class="dream-content">
+                            <h4>BISA MENGIKUTI SEMUA MATA KULIAH DENGAN BAIK</h4>
+                            <p>Menjalani setiap perkuliahan, praktikum, dan proyek pemrograman dengan pemahaman mendalam serta manajemen waktu yang disiplin.</p>
+                        </div>
+                    </li>
+                    <li class="dream-item">
+                        <span class="dream-number">03.</span>
+                        <div class="dream-content">
+                            <h4>LULUS DENGAN PREDIKAT CUMLAUDE</h4>
+                            <p>Menyelesaikan studi di Universitas Muhammadiyah Prof. Dr. Hamka tepat waktu dengan predikat pujian tertinggi sebagai gerbang menuju kesuksesan finansial.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="page-footer-nav">
+                <button type="button" class="nav-btn" data-target="page-hobbies">⬅ Kembali ke Rubrik Hobi</button>
+                <button type="button" class="nav-btn" data-target="page-intro">Kembali ke Halaman Depan ↺</button>
+            </div>
+        </section>
+
+        <footer class="newspaper-bottom">
+            <p>© 2026 THE PERSONAL FILE OF ARSA — Diterbitkan oleh Nadia Salsabilla Arsa Putri (2603015060) | Teknik Informatika UHAMKA</p>
+        </footer>
+    </div>
+
+    <audio id="bgMusic" src="assets/audio/Merry Christmas.mp3" preload="auto" loop></audio>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+/* =========================================================
+   1. WARNA & FONT (ubah di sini agar mudah)
+   ========================================================= */
+:root {
+  --bg:        #f4f6f9;
+  --card:      #ffffff;
+  --ink:       #172036;
+  --muted:     #5d6678;
+  --line:      #e3e7ee;
+  --accent:    #9a7b3f;
+  --accent-bg: #f3ede0;
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans:  "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Mode gelap otomatis mengikuti pengaturan perangkat */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #0f1523;
+    --card:      #171f33;
+    --ink:       #e9edf5;
+    --muted:     #9aa5ba;
+    --line:      #26304a;
+    --accent:    #d0b27a;
+    --accent-bg: #231f18;
+  }
+}
+
+/* =========================================================
+   2. DASAR
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3 { margin: 0; font-family: var(--font-serif); font-weight: 500; }
+p { margin: 0; }
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 40px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* =========================================================
+   3. KARTU
+   ========================================================= */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 40px;
+  box-shadow: 0 10px 32px rgba(23, 32, 54, 0.05);
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 14px;
+}
+
+/* =========================================================
+   4. PROFIL UTAMA (hero) + FOTO
+   ========================================================= */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 40px;
+}
+
+.avatar {
+  position: relative;
+  flex: none;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent-bg);
+  border: 3px solid var(--card);
+  outline: 1px solid var(--line);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* foto dipotong rapi menjadi bulat */
+  z-index: 1;
+}
+
+.avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 44px;
+  letter-spacing: 0.04em;
+}
+
+/* Jika foto gagal dimuat, JS menambahkan class ini */
+.avatar.no-photo img { display: none; }
+
+.name {
+  font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.status { margin-top: 6px; color: var(--muted); }
+
+.tagline {
+  margin: 14px 0 22px;
+  max-width: 46ch;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   5. TOMBOL
+   ========================================================= */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--card);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 8px 22px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.btn:hover { opacity: 0.88; }
+
+.btn-outline { background: transparent; color: var(--accent); }
+.btn-outline:hover { opacity: 1; background: var(--accent); color: var(--card); }
+
+.btn:focus-visible,
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* =========================================================
+   6. DATA DIRI
+   ========================================================= */
+.details { margin: 0; }
+
+.row {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.row dt { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+.row dd { margin: 0; font-weight: 500; }
+.row small { display: block; color: var(--muted); font-weight: 400; font-size: 0.92rem; }
+
+/* =========================================================
+   7. KEAHLIAN (chip)
+   ========================================================= */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+
+/* =========================================================
+   8. HOBI & MINAT
+   ========================================================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.mini {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.mini h3 { font-size: 1.15rem; margin-bottom: 6px; }
+.mini p  { color: var(--muted); font-size: 0.93rem; line-height: 1.6; }
+
+/* =========================================================
+   9. PENDIDIKAN (timeline)
+   ========================================================= */
+.timeline {
+  margin: 0;
+  padding: 0 0 0 22px;
+  list-style: none;
+  border-left: 2px solid var(--line);
+}
+.timeline li { position: relative; padding-bottom: 22px; }
+.timeline li:last-child { padding-bottom: 0; }
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -29px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--card);
+}
+.timeline h3 { font-size: 1.15rem; }
+.timeline p  { color: var(--muted); font-size: 0.93rem; }
+
+/* =========================================================
+   10. KUTIPAN
+   ========================================================= */
+.quote-card { background: var(--accent-bg); }
+
+.quote {
+  margin: 0;
+  max-width: 60ch;
+  transition: opacity 0.4s ease;   /* pudar halus saat ganti kutipan */
+}
+.quote.is-hidden { opacity: 0; }
+
+.quote p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.3rem, 3vw, 1.65rem);
+  line-height: 1.5;
+}
+
+.quote-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* =========================================================
+   11. KONTAK & FOOTER
+   ========================================================= */
+.contacts { margin: 0; padding: 0; list-style: none; }
+.contacts li {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 4px 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contacts li:last-child { border-bottom: 0; }
+.contacts span { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+.contacts a { color: var(--ink); text-underline-offset: 3px; }
+.contacts a:hover { color: var(--accent); }
+
+.tombol{
+  display: flex;
+  justify-content: end;
+  align-items: center;
+}
+.kembali{
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid white;
+  border-radius: 50px;
+  color: white;
+  padding: 8px 20px;
+  margin: 6px;
+  width: fit-content;
+  max-width: 100%;
+}
+@media(max-width:600){
+  .kembali{
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+.kembali:hover{
+  transition: 0.3s;
+  background-color: white;
+  color: rgb(1, 1, 95);
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 8px 0;
+}
+
+/* =========================================================
+   12. RESPONSIF (HP & layar kecil)
+   ========================================================= */
+@media (max-width: 680px) {
+  .page { padding: 20px 14px; gap: 14px; }
+  .card { padding: 24px; }
+
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 24px;
+  }
+  .avatar { width: 128px; height: 128px; }
+
+  .row, .contacts li { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr; }
+  .quote-footer { flex-direction: column; align-items: flex-start; }
+}
+
+/* Hormati pengguna yang mematikan animasi */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .quote, .btn { transition: none; }
+}
