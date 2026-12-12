@@ -17,7 +17,7 @@ ul{
     justify-content: center;
 }
 li{
-    width: 300px;
+    width: 500px;
     min-height: 300px;
     padding: 15px;
     border: 2px black solid;
@@ -32,11 +32,12 @@ li{
     background-color: white;
     padding: 20px;
     margin: 20px auto;
-    width: 300px;
+    width: 500px;
     border-color: 12px;
     box-shadow: 2px 2px 8px black;
     text-align: left;
     border-radius: 12px;
+    font-size: 20px;
 }
 .detail-biodata p{
     margin: 12px 0;
@@ -57,8 +58,8 @@ li{
     transition: 0.3s;
 }
 img{
-    width: 200px;
-    height: 200px;
+    width: 300px;
+    height: 300px;
     border-radius: 12px;
     object-fit: cover;
 }
