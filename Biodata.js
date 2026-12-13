@@ -187,7 +187,7 @@ const students = [
     driveLink: "https://drive.google.com/drive/folders/1EQENARgxrl-FdC8ZIJHbeJNuCzl5vWxI?usp=sharing",
     nim: "2603015076",
     photo: "images/zidni1.jpeg",
-    link: "Biodata_Kelas_1B_TI_26/Data_Kelas/zidni/zidni.html"
+    link: "Data_Kelas/zidni/zidni.html"
   },
   {
     name: "Alifa Nabila Meyzahra",
