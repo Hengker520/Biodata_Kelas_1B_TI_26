@@ -16,7 +16,7 @@ const students = [
   },
   {
     name: "Rafi Putra Riandy",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1NL2BRyYtfFVhaBKu9T8j3H3N2G9vSM9_?usp=sharing",
     nim: "2603015012",
     photo: "Data_Kelas/biodata-rafi/foto.jpg",
     link: "Data_Kelas/biodata-rafi/index.html"
@@ -58,14 +58,14 @@ const students = [
   },
   {
     name: "Muhammad Rafi Saputra",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1Xgcvt7ReCmNzDqvMcrn8NG8WoXgHP81L?usp=sharing",
     nim: "2603015030",
     photo: "Data_Kelas/biodata_rafi_saputra/assets/foto-profil.jpg",
     link: "Data_Kelas/biodata_rafi_saputra/index.html"
   },
   {
     name: "Sulthan Fathir Affandi",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/15K4gv-e5UIFv1ONfj35Or4i_OEs-UOz0?usp=sharing",
     nim: "2603015036",
     photo: "images/Sulthan.jpg",
     link: "Data_Kelas/biodata-sulthan/index.html"
@@ -79,28 +79,28 @@ const students = [
   },
   {
     name: "Muhammad Hadi",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1q95YId-7HHgJtKJJzFfGgD2QlYzM7V9A?usp=sharing",
     nim: "2603015040",
     photo: "Data_Kelas/biodata_Hadi/profil.jpeg",
     link: "Data_Kelas/biodata_Hadi/index.html"
   },
   {
     name: "Ragil Prasetyo",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1RiaNwXuZTeIBsaB_9HEMv3XA8F0XIH93?usp=sharing",
     nim: "2603015042",
     photo: "Data_Kelas/biodata-ragil/img/foto-profil.jpeg",
     link: "Data_Kelas/biodata-ragil/index.html"
   },
   {
     name: "Yusuf Yudhistira",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1gV_BBNQ9AkOs4vsf2LR4Geiuba5fXFJO?usp=sharing",
     nim: "2603015044",
     photo: "Data_Kelas/Biodata_Yudhis/foto.jpg",
     link: "Data_Kelas/Biodata_Yudhis/Yudhis.html"
   },
   {
     name: "Nafisha Desty Arafah Pasaribu",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1T5DbDLMjK2-TtkY3AkIDKeRE_qHCwg_Y?usp=sharing",
     nim: "2603015048",
     photo: "images/Nafisha.jpg",
     link: "Data_Kelas/biodata-nafisha/index.html"
@@ -121,7 +121,7 @@ const students = [
   },
   {
     name: "Panca Restu Surahman",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1hWvgqjSf5sVo0fTOpaeu3nfdWDKlyS6P?usp=sharing",
     nim: "2603015056",
     photo: "images/Panca.jpg",
     link: "Data_Kelas/biodata_panca/index.html"
@@ -135,21 +135,21 @@ const students = [
   },
   {
     name: "Nadia Salsabilla Arsa Putri",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1UYpEMK8w3YXS3akDJ3T6HwYuDlBQ7qEW?usp=sharing",
     nim: "2603015060",
     photo: "Data_Kelas/wanted arsa/images/arsa.png",
     link: "Data_Kelas/wanted arsa/index.html"
   },
   {
     name: "Yofan Pratama Debi",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1u8L1-CzsHB6zysBMLhaaU-xSHBYwZNXF?usp=sharing",
     nim: "2603015062",
     photo: "Data_Kelas/Website Biodata Yofan/YofanImage.jpeg",
     link: "Data_Kelas/Website Biodata Yofan/Yofan.html"
   },
   {
     name: "Radit Mulya Saputra",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/15yIrzT7mOPvLoDODSW0IVKkiEPDrk9lZ?usp=sharing",
     nim: "2603015066",
     photo: "images/foto-radit.jpg",
     link: "https://raditt-gamma.vercel.app/"
@@ -184,7 +184,7 @@ const students = [
   },
   {
     name: "Muhammad Enggal Zidni",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1EQENARgxrl-FdC8ZIJHbeJNuCzl5vWxI?usp=sharing",
     nim: "2603015076",
     photo: "images/enggal.jpg",
     link: "Data_Kelas/biodata-enggal/index.html"
@@ -212,7 +212,7 @@ const students = [
   },
   {
     name: "Salwa Nurul Triyani",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1lsSgfDZkw6_wHbB0JU5jl9FE4m2k_3TG?usp=sharing",
     nim: "2603015086",
     photo: "Data_Kelas/Biodata_Salwa/Salwa.jpeg",
     link: "Data_Kelas/Biodata_Salwa/salwa_portofolio.html"
@@ -226,14 +226,14 @@ const students = [
   },
   {
     name: "Syahril Ardiansyah",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1t4yVZbeOrj-uh8fZq_dGn2ISeTmq25HL?usp=sharing",
     nim: "2603015090",
     photo: "Data_Kelas/biodata_syahril_1b/assets/foto.jpg",
     link: "Data_Kelas/biodata_syahril_1b/index.html"
   },
   {
     name: "Pahwilul Ustadi",
-    driveLink: "",
+    driveLink: "https://drive.google.com/drive/folders/1NXwFSsge2pkpTBX1mu00Tmh8VsPBulxq?usp=sharing",
     nim: "2603015092",
     photo: "Data_Kelas/Biodata_Ustadi/Ustadi.jpeg",
     link: "Data_Kelas/Biodata_Ustadi/index.html"
