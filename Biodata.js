@@ -109,7 +109,7 @@ const students = [
     name: "Haikal Al Farizy",
     driveLink: "https://drive.google.com/drive/folders/1_Oom5MGwnMF4IjbKLrUhxWGHyjwMA9XM?usp=sharing",
     nim: "2603015052",
-    photo: "haikal.jpg",
+    photo: "images/haikal.jpg",
     link: "https://tuanrum12-3.github.io/alfarizy/"
   },
   {
